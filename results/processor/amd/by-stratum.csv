@@ -1,0 +1,7 @@
+processor,vendor,stratum,outcomes,both,only-kraken,only-rattle,neither,not-run,not-judged,outside-kraken,outside-kraken-but-it-refuses,other-outcome-on-repeat
+AMD EPYC 9R14 (25-17-1),amd,bsr-zero,2000,2000,0,0,0,0,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,divide,4000,4000,0,0,0,0,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,main,129276,128520,0,0,0,756,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,rights,5200,0,0,5200,0,0,0,5200,0,0
+AMD EPYC 9R14 (25-17-1),amd,rip,15000,15000,0,0,0,0,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,unmapped,13600,13600,0,0,0,0,0,0,0,0

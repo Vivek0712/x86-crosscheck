@@ -18,8 +18,14 @@
 
 ## Results so far
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/answers-dark.svg">
+  <img alt="The results on one card, each with its limit" src="docs/img/answers-light.svg">
+</picture>
+
 - **The decoders agree** on all 62,626 instructions of Doppio's program.
 - **102 of 171 forms are proved:** for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
+- **On real chips, no result fell outside both models:** the same 168,320 cases ran on an Intel Xeon Platinum 8488C and an AMD EPYC 9R14. 5,200 results on each fit Rattle only. All are writes to read-only memory, which [Doppio's README](https://github.com/leanprover/doppio#what-you-trust) leaves out of its description on purpose, because such a write ends the process.
 - **One form has a possible hole:** `bsrl` with a zero input, under Intel's rules. Doppio's notes say its program never does this, and Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
 - **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish.
 

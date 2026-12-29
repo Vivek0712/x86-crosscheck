@@ -29,3 +29,4 @@ No locked rule changed. After a small trial stopped with an error, `compare/gen_
 ## 29 December 2026, after the preliminary sweep
 
 - **H3 is reported as refuted as written.** Each case set missed one or two of the 77 planted errors, so "100% caught" fails for each set alone. The union catching all 77 is reported beside it and does not change the verdict.
+- **C7 (H1), no dilution. Written 2026-12-29T06:59:43Z, while the release run was going and before any of its results were seen.** Ten times more random cases make the share of unfinished cases smaller without finishing one of them. So the 69 pairs above the 1% limit in the preliminary run stay undecided (`results/undecided_preliminary.json`), whatever their share in the release run, unless their unfinished cases are finished. Any new pair above 1% is added. Stricter.

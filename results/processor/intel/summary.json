@@ -1,0 +1,30 @@
+{
+ "processor": "Intel(R) Xeon(R) Platinum 8488C (6-143-8)",
+ "cpu": {
+  "engine": "ptrace",
+  "vendor": "intel",
+  "brand": "Intel(R) Xeon(R) Platinum 8488C",
+  "family": 6,
+  "model": 143,
+  "stepping": 8,
+  "hypervisor": true,
+  "hypervisor_name": "KVMKVMKVM"
+ },
+ "emulated": false,
+ "records_of_this_vendor": 169076,
+ "outcomes": 169076,
+ "both": 163120,
+ "only-kraken": 0,
+ "only-rattle": 5200,
+ "neither": 0,
+ "not-run": 756,
+ "not-judged": 0,
+ "outside-kraken": 5200,
+ "outside-kraken-but-it-refuses": 0,
+ "other-outcome-on-repeat": 0,
+ "forms_judged": 170,
+ "forms_never_judged": 1,
+ "planted_caught": 4149,
+ "planted_missed": 0,
+ "planted_not_applicable": 441
+}

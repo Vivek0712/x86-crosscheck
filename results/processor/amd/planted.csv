@@ -1,0 +1,1536 @@
+form,planted error,result,times
+"adcq imm,r64",DF flipped,caught,3
+"adcq imm,r64",a defined flag flipped,caught,3
+"adcq imm,r64",a stray byte,caught,3
+"adcq imm,r64",a write lost,not applicable,3
+"adcq imm,r64",fault instead of the end,caught,3
+"adcq imm,r64",frame changed,caught,3
+"adcq imm,r64",one bit of rax,caught,3
+"adcq imm,r64",one bit of rsp,caught,3
+"adcq imm,r64",rip one too far,caught,3
+"adcq m64,r64",DF flipped,caught,3
+"adcq m64,r64",a defined flag flipped,caught,3
+"adcq m64,r64",a stray byte,caught,3
+"adcq m64,r64",a write lost,not applicable,3
+"adcq m64,r64",fault instead of the end,caught,3
+"adcq m64,r64",frame changed,caught,3
+"adcq m64,r64",one bit of rax,caught,3
+"adcq m64,r64",one bit of rsp,caught,3
+"adcq m64,r64",rip one too far,caught,3
+"adcq r64,m64",DF flipped,caught,3
+"adcq r64,m64",a defined flag flipped,caught,3
+"adcq r64,m64",a stray byte,caught,3
+"adcq r64,m64",a write lost,caught,3
+"adcq r64,m64",fault instead of the end,caught,3
+"adcq r64,m64",frame changed,caught,3
+"adcq r64,m64",one bit of rax,caught,3
+"adcq r64,m64",one bit of rsp,caught,3
+"adcq r64,m64",rip one too far,caught,3
+"adcq r64,r64",DF flipped,caught,3
+"adcq r64,r64",a defined flag flipped,caught,3
+"adcq r64,r64",a stray byte,caught,3
+"adcq r64,r64",a write lost,not applicable,3
+"adcq r64,r64",fault instead of the end,caught,3
+"adcq r64,r64",frame changed,caught,3
+"adcq r64,r64",one bit of rax,caught,3
+"adcq r64,r64",one bit of rsp,caught,3
+"adcq r64,r64",rip one too far,caught,3
+"addl imm,m32",DF flipped,caught,3
+"addl imm,m32",a defined flag flipped,caught,3
+"addl imm,m32",a stray byte,caught,3
+"addl imm,m32",a write lost,caught,3
+"addl imm,m32",fault instead of the end,caught,3
+"addl imm,m32",frame changed,caught,3
+"addl imm,m32",one bit of rax,caught,3
+"addl imm,m32",one bit of rsp,caught,3
+"addl imm,m32",rip one too far,caught,3
+"addl imm,r32",DF flipped,caught,3
+"addl imm,r32",a defined flag flipped,caught,3
+"addl imm,r32",a stray byte,caught,3
+"addl imm,r32",a write lost,not applicable,3
+"addl imm,r32",fault instead of the end,caught,3
+"addl imm,r32",frame changed,caught,3
+"addl imm,r32",one bit of rax,caught,3
+"addl imm,r32",one bit of rsp,caught,3
+"addl imm,r32",rip one too far,caught,3
+"addl r32,m32",DF flipped,caught,3
+"addl r32,m32",a defined flag flipped,caught,3
+"addl r32,m32",a stray byte,caught,3
+"addl r32,m32",a write lost,caught,3
+"addl r32,m32",fault instead of the end,caught,3
+"addl r32,m32",frame changed,caught,3
+"addl r32,m32",one bit of rax,caught,3
+"addl r32,m32",one bit of rsp,caught,3
+"addl r32,m32",rip one too far,caught,3
+"addl r32,r32",DF flipped,caught,3
+"addl r32,r32",a defined flag flipped,caught,3
+"addl r32,r32",a stray byte,caught,3
+"addl r32,r32",a write lost,not applicable,3
+"addl r32,r32",fault instead of the end,caught,3
+"addl r32,r32",frame changed,caught,3
+"addl r32,r32",one bit of rax,caught,3
+"addl r32,r32",one bit of rsp,caught,3
+"addl r32,r32",rip one too far,caught,3
+"addq imm,m64",DF flipped,caught,3
+"addq imm,m64",a defined flag flipped,caught,3
+"addq imm,m64",a stray byte,caught,3
+"addq imm,m64",a write lost,caught,2
+"addq imm,m64",a write lost,not applicable,1
+"addq imm,m64",fault instead of the end,caught,3
+"addq imm,m64",frame changed,caught,3
+"addq imm,m64",one bit of rax,caught,3
+"addq imm,m64",one bit of rsp,caught,3
+"addq imm,m64",rip one too far,caught,3
+"addq imm,r64",DF flipped,caught,3
+"addq imm,r64",a defined flag flipped,caught,3
+"addq imm,r64",a stray byte,caught,3
+"addq imm,r64",a write lost,not applicable,3
+"addq imm,r64",fault instead of the end,caught,3
+"addq imm,r64",frame changed,caught,3
+"addq imm,r64",one bit of rax,caught,3
+"addq imm,r64",one bit of rsp,caught,3
+"addq imm,r64",rip one too far,caught,3
+"addq m64,r64",DF flipped,caught,3
+"addq m64,r64",a defined flag flipped,caught,3
+"addq m64,r64",a stray byte,caught,3
+"addq m64,r64",a write lost,not applicable,3
+"addq m64,r64",fault instead of the end,caught,3
+"addq m64,r64",frame changed,caught,3
+"addq m64,r64",one bit of rax,caught,3
+"addq m64,r64",one bit of rsp,caught,3
+"addq m64,r64",rip one too far,caught,3
+"addq r64,m64",DF flipped,caught,3
+"addq r64,m64",a defined flag flipped,caught,3
+"addq r64,m64",a stray byte,caught,3
+"addq r64,m64",a write lost,caught,3
+"addq r64,m64",fault instead of the end,caught,3
+"addq r64,m64",frame changed,caught,3
+"addq r64,m64",one bit of rax,caught,3
+"addq r64,m64",one bit of rsp,caught,3
+"addq r64,m64",rip one too far,caught,3
+"addq r64,r64",DF flipped,caught,3
+"addq r64,r64",a defined flag flipped,caught,3
+"addq r64,r64",a stray byte,caught,3
+"addq r64,r64",a write lost,not applicable,3
+"addq r64,r64",fault instead of the end,caught,3
+"addq r64,r64",frame changed,caught,3
+"addq r64,r64",one bit of rax,caught,3
+"addq r64,r64",one bit of rsp,caught,3
+"addq r64,r64",rip one too far,caught,3
+"addw imm,r16",DF flipped,caught,3
+"addw imm,r16",a defined flag flipped,caught,3
+"addw imm,r16",a stray byte,caught,3
+"addw imm,r16",a write lost,not applicable,3
+"addw imm,r16",fault instead of the end,caught,3
+"addw imm,r16",frame changed,caught,3
+"addw imm,r16",one bit of rax,caught,3
+"addw imm,r16",one bit of rsp,caught,3
+"addw imm,r16",rip one too far,caught,3
+"andb imm,m8",DF flipped,caught,3
+"andb imm,m8",a defined flag flipped,caught,3
+"andb imm,m8",a stray byte,caught,3
+"andb imm,m8",a write lost,caught,2
+"andb imm,m8",a write lost,not applicable,1
+"andb imm,m8",fault instead of the end,caught,3
+"andb imm,m8",frame changed,caught,3
+"andb imm,m8",one bit of rax,caught,3
+"andb imm,m8",one bit of rsp,caught,3
+"andb imm,m8",rip one too far,caught,3
+"andl imm,r32",DF flipped,caught,3
+"andl imm,r32",a defined flag flipped,caught,3
+"andl imm,r32",a stray byte,caught,3
+"andl imm,r32",a write lost,not applicable,3
+"andl imm,r32",fault instead of the end,caught,3
+"andl imm,r32",frame changed,caught,3
+"andl imm,r32",one bit of rax,caught,3
+"andl imm,r32",one bit of rsp,caught,3
+"andl imm,r32",rip one too far,caught,3
+"andl m32,r32",DF flipped,caught,3
+"andl m32,r32",a defined flag flipped,caught,3
+"andl m32,r32",a stray byte,caught,3
+"andl m32,r32",a write lost,not applicable,3
+"andl m32,r32",fault instead of the end,caught,3
+"andl m32,r32",frame changed,caught,3
+"andl m32,r32",one bit of rax,caught,3
+"andl m32,r32",one bit of rsp,caught,3
+"andl m32,r32",rip one too far,caught,3
+"andl r32,m32",DF flipped,caught,3
+"andl r32,m32",a defined flag flipped,caught,3
+"andl r32,m32",a stray byte,caught,3
+"andl r32,m32",a write lost,caught,1
+"andl r32,m32",a write lost,not applicable,2
+"andl r32,m32",fault instead of the end,caught,3
+"andl r32,m32",frame changed,caught,3
+"andl r32,m32",one bit of rax,caught,3
+"andl r32,m32",one bit of rsp,caught,3
+"andl r32,m32",rip one too far,caught,3
+"andl r32,r32",DF flipped,caught,3
+"andl r32,r32",a defined flag flipped,caught,3
+"andl r32,r32",a stray byte,caught,3
+"andl r32,r32",a write lost,not applicable,3
+"andl r32,r32",fault instead of the end,caught,3
+"andl r32,r32",frame changed,caught,3
+"andl r32,r32",one bit of rax,caught,3
+"andl r32,r32",one bit of rsp,caught,3
+"andl r32,r32",rip one too far,caught,3
+"andq imm,r64",DF flipped,caught,3
+"andq imm,r64",a defined flag flipped,caught,3
+"andq imm,r64",a stray byte,caught,3
+"andq imm,r64",a write lost,not applicable,3
+"andq imm,r64",fault instead of the end,caught,3
+"andq imm,r64",frame changed,caught,3
+"andq imm,r64",one bit of rax,caught,3
+"andq imm,r64",one bit of rsp,caught,3
+"andq imm,r64",rip one too far,caught,3
+"andq m64,r64",DF flipped,caught,3
+"andq m64,r64",a defined flag flipped,caught,3
+"andq m64,r64",a stray byte,caught,3
+"andq m64,r64",a write lost,not applicable,3
+"andq m64,r64",fault instead of the end,caught,3
+"andq m64,r64",frame changed,caught,3
+"andq m64,r64",one bit of rax,caught,3
+"andq m64,r64",one bit of rsp,caught,3
+"andq m64,r64",rip one too far,caught,3
+"andq r64,r64",DF flipped,caught,3
+"andq r64,r64",a defined flag flipped,caught,3
+"andq r64,r64",a stray byte,caught,3
+"andq r64,r64",a write lost,not applicable,3
+"andq r64,r64",fault instead of the end,caught,3
+"andq r64,r64",frame changed,caught,3
+"andq r64,r64",one bit of rax,caught,3
+"andq r64,r64",one bit of rsp,caught,3
+"andq r64,r64",rip one too far,caught,3
+"bsrl r32,r32",DF flipped,caught,3
+"bsrl r32,r32",a defined flag flipped,caught,3
+"bsrl r32,r32",a stray byte,caught,3
+"bsrl r32,r32",a write lost,not applicable,3
+"bsrl r32,r32",fault instead of the end,caught,3
+"bsrl r32,r32",frame changed,caught,3
+"bsrl r32,r32",one bit of rax,caught,3
+"bsrl r32,r32",one bit of rsp,caught,3
+"bsrl r32,r32",rip one too far,caught,3
+"bsrq r64,r64",DF flipped,caught,3
+"bsrq r64,r64",a defined flag flipped,caught,3
+"bsrq r64,r64",a stray byte,caught,3
+"bsrq r64,r64",a write lost,not applicable,3
+"bsrq r64,r64",fault instead of the end,caught,3
+"bsrq r64,r64",frame changed,caught,3
+"bsrq r64,r64",one bit of rax,caught,3
+"bsrq r64,r64",one bit of rsp,caught,3
+"bsrq r64,r64",rip one too far,caught,3
+bswapl r32,DF flipped,caught,3
+bswapl r32,a defined flag flipped,caught,3
+bswapl r32,a stray byte,caught,3
+bswapl r32,a write lost,not applicable,3
+bswapl r32,fault instead of the end,caught,3
+bswapl r32,frame changed,caught,3
+bswapl r32,one bit of rax,caught,3
+bswapl r32,one bit of rsp,caught,3
+bswapl r32,rip one too far,caught,3
+bswapq r64,DF flipped,caught,3
+bswapq r64,a defined flag flipped,caught,3
+bswapq r64,a stray byte,caught,3
+bswapq r64,a write lost,not applicable,3
+bswapq r64,fault instead of the end,caught,3
+bswapq r64,frame changed,caught,3
+bswapq r64,one bit of rax,caught,3
+bswapq r64,one bit of rsp,caught,3
+bswapq r64,rip one too far,caught,3
+callq label,DF flipped,caught,3
+callq label,a defined flag flipped,caught,3
+callq label,a stray byte,caught,3
+callq label,a write lost,caught,3
+callq label,fault instead of the end,caught,3
+callq label,frame changed,caught,3
+callq label,one bit of rax,caught,3
+callq label,one bit of rsp,caught,3
+callq label,rip one too far,caught,3
+"cmovael r32,r32",DF flipped,caught,3
+"cmovael r32,r32",a defined flag flipped,caught,3
+"cmovael r32,r32",a stray byte,caught,3
+"cmovael r32,r32",a write lost,not applicable,3
+"cmovael r32,r32",fault instead of the end,caught,3
+"cmovael r32,r32",frame changed,caught,3
+"cmovael r32,r32",one bit of rax,caught,3
+"cmovael r32,r32",one bit of rsp,caught,3
+"cmovael r32,r32",rip one too far,caught,3
+"cmovaeq r64,r64",DF flipped,caught,3
+"cmovaeq r64,r64",a defined flag flipped,caught,3
+"cmovaeq r64,r64",a stray byte,caught,3
+"cmovaeq r64,r64",a write lost,not applicable,3
+"cmovaeq r64,r64",fault instead of the end,caught,3
+"cmovaeq r64,r64",frame changed,caught,3
+"cmovaeq r64,r64",one bit of rax,caught,3
+"cmovaeq r64,r64",one bit of rsp,caught,3
+"cmovaeq r64,r64",rip one too far,caught,3
+"cmoval r32,r32",DF flipped,caught,3
+"cmoval r32,r32",a defined flag flipped,caught,3
+"cmoval r32,r32",a stray byte,caught,3
+"cmoval r32,r32",a write lost,not applicable,3
+"cmoval r32,r32",fault instead of the end,caught,3
+"cmoval r32,r32",frame changed,caught,3
+"cmoval r32,r32",one bit of rax,caught,3
+"cmoval r32,r32",one bit of rsp,caught,3
+"cmoval r32,r32",rip one too far,caught,3
+"cmovaq r64,r64",DF flipped,caught,3
+"cmovaq r64,r64",a defined flag flipped,caught,3
+"cmovaq r64,r64",a stray byte,caught,3
+"cmovaq r64,r64",a write lost,not applicable,3
+"cmovaq r64,r64",fault instead of the end,caught,3
+"cmovaq r64,r64",frame changed,caught,3
+"cmovaq r64,r64",one bit of rax,caught,3
+"cmovaq r64,r64",one bit of rsp,caught,3
+"cmovaq r64,r64",rip one too far,caught,3
+"cmovbl m32,r32",DF flipped,caught,3
+"cmovbl m32,r32",a defined flag flipped,caught,3
+"cmovbl m32,r32",a stray byte,caught,3
+"cmovbl m32,r32",a write lost,not applicable,3
+"cmovbl m32,r32",fault instead of the end,caught,3
+"cmovbl m32,r32",frame changed,caught,3
+"cmovbl m32,r32",one bit of rax,caught,3
+"cmovbl m32,r32",one bit of rsp,caught,3
+"cmovbl m32,r32",rip one too far,caught,3
+"cmovbl r32,r32",DF flipped,caught,3
+"cmovbl r32,r32",a defined flag flipped,caught,3
+"cmovbl r32,r32",a stray byte,caught,3
+"cmovbl r32,r32",a write lost,not applicable,3
+"cmovbl r32,r32",fault instead of the end,caught,3
+"cmovbl r32,r32",frame changed,caught,3
+"cmovbl r32,r32",one bit of rax,caught,3
+"cmovbl r32,r32",one bit of rsp,caught,3
+"cmovbl r32,r32",rip one too far,caught,3
+"cmovbq r64,r64",DF flipped,caught,3
+"cmovbq r64,r64",a defined flag flipped,caught,3
+"cmovbq r64,r64",a stray byte,caught,3
+"cmovbq r64,r64",a write lost,not applicable,3
+"cmovbq r64,r64",fault instead of the end,caught,3
+"cmovbq r64,r64",frame changed,caught,3
+"cmovbq r64,r64",one bit of rax,caught,3
+"cmovbq r64,r64",one bit of rsp,caught,3
+"cmovbq r64,r64",rip one too far,caught,3
+"cmovel r32,r32",DF flipped,caught,3
+"cmovel r32,r32",a defined flag flipped,caught,3
+"cmovel r32,r32",a stray byte,caught,3
+"cmovel r32,r32",a write lost,not applicable,3
+"cmovel r32,r32",fault instead of the end,caught,3
+"cmovel r32,r32",frame changed,caught,3
+"cmovel r32,r32",one bit of rax,caught,3
+"cmovel r32,r32",one bit of rsp,caught,3
+"cmovel r32,r32",rip one too far,caught,3
+"cmoveq m64,r64",DF flipped,caught,3
+"cmoveq m64,r64",a defined flag flipped,caught,3
+"cmoveq m64,r64",a stray byte,caught,3
+"cmoveq m64,r64",a write lost,not applicable,3
+"cmoveq m64,r64",fault instead of the end,caught,3
+"cmoveq m64,r64",frame changed,caught,3
+"cmoveq m64,r64",one bit of rax,caught,3
+"cmoveq m64,r64",one bit of rsp,caught,3
+"cmoveq m64,r64",rip one too far,caught,3
+"cmoveq r64,r64",DF flipped,caught,3
+"cmoveq r64,r64",a defined flag flipped,caught,3
+"cmoveq r64,r64",a stray byte,caught,3
+"cmoveq r64,r64",a write lost,not applicable,3
+"cmoveq r64,r64",fault instead of the end,caught,3
+"cmoveq r64,r64",frame changed,caught,3
+"cmoveq r64,r64",one bit of rax,caught,3
+"cmoveq r64,r64",one bit of rsp,caught,3
+"cmoveq r64,r64",rip one too far,caught,3
+"cmovnel r32,r32",DF flipped,caught,3
+"cmovnel r32,r32",a defined flag flipped,caught,3
+"cmovnel r32,r32",a stray byte,caught,3
+"cmovnel r32,r32",a write lost,not applicable,3
+"cmovnel r32,r32",fault instead of the end,caught,3
+"cmovnel r32,r32",frame changed,caught,3
+"cmovnel r32,r32",one bit of rax,caught,3
+"cmovnel r32,r32",one bit of rsp,caught,3
+"cmovnel r32,r32",rip one too far,caught,3
+"cmovneq r64,r64",DF flipped,caught,3
+"cmovneq r64,r64",a defined flag flipped,caught,3
+"cmovneq r64,r64",a stray byte,caught,3
+"cmovneq r64,r64",a write lost,not applicable,3
+"cmovneq r64,r64",fault instead of the end,caught,3
+"cmovneq r64,r64",frame changed,caught,3
+"cmovneq r64,r64",one bit of rax,caught,3
+"cmovneq r64,r64",one bit of rsp,caught,3
+"cmovneq r64,r64",rip one too far,caught,3
+"cmpb imm,m8",DF flipped,caught,3
+"cmpb imm,m8",a defined flag flipped,caught,3
+"cmpb imm,m8",a stray byte,caught,3
+"cmpb imm,m8",a write lost,not applicable,3
+"cmpb imm,m8",fault instead of the end,caught,3
+"cmpb imm,m8",frame changed,caught,3
+"cmpb imm,m8",one bit of rax,caught,3
+"cmpb imm,m8",one bit of rsp,caught,3
+"cmpb imm,m8",rip one too far,caught,3
+"cmpb imm,r8",DF flipped,caught,3
+"cmpb imm,r8",a defined flag flipped,caught,3
+"cmpb imm,r8",a stray byte,caught,3
+"cmpb imm,r8",a write lost,not applicable,3
+"cmpb imm,r8",fault instead of the end,caught,3
+"cmpb imm,r8",frame changed,caught,3
+"cmpb imm,r8",one bit of rax,caught,3
+"cmpb imm,r8",one bit of rsp,caught,3
+"cmpb imm,r8",rip one too far,caught,3
+"cmpb m8,r8",DF flipped,caught,3
+"cmpb m8,r8",a defined flag flipped,caught,3
+"cmpb m8,r8",a stray byte,caught,3
+"cmpb m8,r8",a write lost,not applicable,3
+"cmpb m8,r8",fault instead of the end,caught,3
+"cmpb m8,r8",frame changed,caught,3
+"cmpb m8,r8",one bit of rax,caught,3
+"cmpb m8,r8",one bit of rsp,caught,3
+"cmpb m8,r8",rip one too far,caught,3
+"cmpb r8,m8",DF flipped,caught,3
+"cmpb r8,m8",a defined flag flipped,caught,3
+"cmpb r8,m8",a stray byte,caught,3
+"cmpb r8,m8",a write lost,not applicable,3
+"cmpb r8,m8",fault instead of the end,caught,3
+"cmpb r8,m8",frame changed,caught,3
+"cmpb r8,m8",one bit of rax,caught,3
+"cmpb r8,m8",one bit of rsp,caught,3
+"cmpb r8,m8",rip one too far,caught,3
+"cmpb r8,r8",DF flipped,caught,3
+"cmpb r8,r8",a defined flag flipped,caught,3
+"cmpb r8,r8",a stray byte,caught,3
+"cmpb r8,r8",a write lost,not applicable,3
+"cmpb r8,r8",fault instead of the end,caught,3
+"cmpb r8,r8",frame changed,caught,3
+"cmpb r8,r8",one bit of rax,caught,3
+"cmpb r8,r8",one bit of rsp,caught,3
+"cmpb r8,r8",rip one too far,caught,3
+"cmpl imm,m32",DF flipped,caught,3
+"cmpl imm,m32",a defined flag flipped,caught,3
+"cmpl imm,m32",a stray byte,caught,3
+"cmpl imm,m32",a write lost,not applicable,3
+"cmpl imm,m32",fault instead of the end,caught,3
+"cmpl imm,m32",frame changed,caught,3
+"cmpl imm,m32",one bit of rax,caught,3
+"cmpl imm,m32",one bit of rsp,caught,3
+"cmpl imm,m32",rip one too far,caught,3
+"cmpl imm,r32",DF flipped,caught,3
+"cmpl imm,r32",a defined flag flipped,caught,3
+"cmpl imm,r32",a stray byte,caught,3
+"cmpl imm,r32",a write lost,not applicable,3
+"cmpl imm,r32",fault instead of the end,caught,3
+"cmpl imm,r32",frame changed,caught,3
+"cmpl imm,r32",one bit of rax,caught,3
+"cmpl imm,r32",one bit of rsp,caught,3
+"cmpl imm,r32",rip one too far,caught,3
+"cmpl m32,r32",DF flipped,caught,3
+"cmpl m32,r32",a defined flag flipped,caught,3
+"cmpl m32,r32",a stray byte,caught,3
+"cmpl m32,r32",a write lost,not applicable,3
+"cmpl m32,r32",fault instead of the end,caught,3
+"cmpl m32,r32",frame changed,caught,3
+"cmpl m32,r32",one bit of rax,caught,3
+"cmpl m32,r32",one bit of rsp,caught,3
+"cmpl m32,r32",rip one too far,caught,3
+"cmpl r32,m32",DF flipped,caught,3
+"cmpl r32,m32",a defined flag flipped,caught,3
+"cmpl r32,m32",a stray byte,caught,3
+"cmpl r32,m32",a write lost,not applicable,3
+"cmpl r32,m32",fault instead of the end,caught,3
+"cmpl r32,m32",frame changed,caught,3
+"cmpl r32,m32",one bit of rax,caught,3
+"cmpl r32,m32",one bit of rsp,caught,3
+"cmpl r32,m32",rip one too far,caught,3
+"cmpl r32,r32",DF flipped,caught,3
+"cmpl r32,r32",a defined flag flipped,caught,3
+"cmpl r32,r32",a stray byte,caught,3
+"cmpl r32,r32",a write lost,not applicable,3
+"cmpl r32,r32",fault instead of the end,caught,3
+"cmpl r32,r32",frame changed,caught,3
+"cmpl r32,r32",one bit of rax,caught,3
+"cmpl r32,r32",one bit of rsp,caught,3
+"cmpl r32,r32",rip one too far,caught,3
+"cmpq imm,m64",DF flipped,caught,3
+"cmpq imm,m64",a defined flag flipped,caught,3
+"cmpq imm,m64",a stray byte,caught,3
+"cmpq imm,m64",a write lost,not applicable,3
+"cmpq imm,m64",fault instead of the end,caught,3
+"cmpq imm,m64",frame changed,caught,3
+"cmpq imm,m64",one bit of rax,caught,3
+"cmpq imm,m64",one bit of rsp,caught,3
+"cmpq imm,m64",rip one too far,caught,3
+"cmpq imm,r64",DF flipped,caught,3
+"cmpq imm,r64",a defined flag flipped,caught,3
+"cmpq imm,r64",a stray byte,caught,3
+"cmpq imm,r64",a write lost,not applicable,3
+"cmpq imm,r64",fault instead of the end,caught,3
+"cmpq imm,r64",frame changed,caught,3
+"cmpq imm,r64",one bit of rax,caught,3
+"cmpq imm,r64",one bit of rsp,caught,3
+"cmpq imm,r64",rip one too far,caught,3
+"cmpq m64,r64",DF flipped,caught,3
+"cmpq m64,r64",a defined flag flipped,caught,3
+"cmpq m64,r64",a stray byte,caught,3
+"cmpq m64,r64",a write lost,not applicable,3
+"cmpq m64,r64",fault instead of the end,caught,3
+"cmpq m64,r64",frame changed,caught,3
+"cmpq m64,r64",one bit of rax,caught,3
+"cmpq m64,r64",one bit of rsp,caught,3
+"cmpq m64,r64",rip one too far,caught,3
+"cmpq r64,m64",DF flipped,caught,3
+"cmpq r64,m64",a defined flag flipped,caught,3
+"cmpq r64,m64",a stray byte,caught,3
+"cmpq r64,m64",a write lost,not applicable,3
+"cmpq r64,m64",fault instead of the end,caught,3
+"cmpq r64,m64",frame changed,caught,3
+"cmpq r64,m64",one bit of rax,caught,3
+"cmpq r64,m64",one bit of rsp,caught,3
+"cmpq r64,m64",rip one too far,caught,3
+"cmpq r64,r64",DF flipped,caught,3
+"cmpq r64,r64",a defined flag flipped,caught,3
+"cmpq r64,r64",a stray byte,caught,3
+"cmpq r64,r64",a write lost,not applicable,3
+"cmpq r64,r64",fault instead of the end,caught,3
+"cmpq r64,r64",frame changed,caught,3
+"cmpq r64,r64",one bit of rax,caught,3
+"cmpq r64,r64",one bit of rsp,caught,3
+"cmpq r64,r64",rip one too far,caught,3
+"cmpw imm,m16",DF flipped,caught,3
+"cmpw imm,m16",a defined flag flipped,caught,3
+"cmpw imm,m16",a stray byte,caught,3
+"cmpw imm,m16",a write lost,not applicable,3
+"cmpw imm,m16",fault instead of the end,caught,3
+"cmpw imm,m16",frame changed,caught,3
+"cmpw imm,m16",one bit of rax,caught,3
+"cmpw imm,m16",one bit of rsp,caught,3
+"cmpw imm,m16",rip one too far,caught,3
+"cmpw imm,r16",DF flipped,caught,3
+"cmpw imm,r16",a defined flag flipped,caught,3
+"cmpw imm,r16",a stray byte,caught,3
+"cmpw imm,r16",a write lost,not applicable,3
+"cmpw imm,r16",fault instead of the end,caught,3
+"cmpw imm,r16",frame changed,caught,3
+"cmpw imm,r16",one bit of rax,caught,3
+"cmpw imm,r16",one bit of rsp,caught,3
+"cmpw imm,r16",rip one too far,caught,3
+"cmpw r16,m16",DF flipped,caught,3
+"cmpw r16,m16",a defined flag flipped,caught,3
+"cmpw r16,m16",a stray byte,caught,3
+"cmpw r16,m16",a write lost,not applicable,3
+"cmpw r16,m16",fault instead of the end,caught,3
+"cmpw r16,m16",frame changed,caught,3
+"cmpw r16,m16",one bit of rax,caught,3
+"cmpw r16,m16",one bit of rsp,caught,3
+"cmpw r16,m16",rip one too far,caught,3
+"cmpw r16,r16",DF flipped,caught,3
+"cmpw r16,r16",a defined flag flipped,caught,3
+"cmpw r16,r16",a stray byte,caught,3
+"cmpw r16,r16",a write lost,not applicable,3
+"cmpw r16,r16",fault instead of the end,caught,3
+"cmpw r16,r16",frame changed,caught,3
+"cmpw r16,r16",one bit of rax,caught,3
+"cmpw r16,r16",one bit of rsp,caught,3
+"cmpw r16,r16",rip one too far,caught,3
+decq m64,DF flipped,caught,3
+decq m64,a defined flag flipped,caught,3
+decq m64,a stray byte,caught,3
+decq m64,a write lost,caught,3
+decq m64,fault instead of the end,caught,3
+decq m64,frame changed,caught,3
+decq m64,one bit of rax,caught,3
+decq m64,one bit of rsp,caught,3
+decq m64,rip one too far,caught,3
+decq r64,DF flipped,caught,3
+decq r64,a defined flag flipped,caught,3
+decq r64,a stray byte,caught,3
+decq r64,a write lost,not applicable,3
+decq r64,fault instead of the end,caught,3
+decq r64,frame changed,caught,3
+decq r64,one bit of rax,caught,3
+decq r64,one bit of rsp,caught,3
+decq r64,rip one too far,caught,3
+divl r32,DF flipped,caught,3
+divl r32,a defined flag flipped,not applicable,3
+divl r32,a stray byte,caught,3
+divl r32,a write lost,not applicable,3
+divl r32,fault instead of the end,caught,3
+divl r32,frame changed,caught,3
+divl r32,one bit of rax,caught,3
+divl r32,one bit of rsp,caught,3
+divl r32,rip one too far,caught,3
+divq r64,DF flipped,caught,3
+divq r64,a defined flag flipped,not applicable,3
+divq r64,a stray byte,caught,3
+divq r64,a write lost,not applicable,3
+divq r64,fault instead of the end,caught,3
+divq r64,frame changed,caught,3
+divq r64,one bit of rax,caught,3
+divq r64,one bit of rsp,caught,3
+divq r64,rip one too far,caught,3
+"imull imm,r32,r32",DF flipped,caught,3
+"imull imm,r32,r32",a defined flag flipped,caught,3
+"imull imm,r32,r32",a stray byte,caught,3
+"imull imm,r32,r32",a write lost,not applicable,3
+"imull imm,r32,r32",fault instead of the end,caught,3
+"imull imm,r32,r32",frame changed,caught,3
+"imull imm,r32,r32",one bit of rax,caught,3
+"imull imm,r32,r32",one bit of rsp,caught,3
+"imull imm,r32,r32",rip one too far,caught,3
+"imulq imm,m64,r64",DF flipped,caught,3
+"imulq imm,m64,r64",a defined flag flipped,caught,3
+"imulq imm,m64,r64",a stray byte,caught,3
+"imulq imm,m64,r64",a write lost,not applicable,3
+"imulq imm,m64,r64",fault instead of the end,caught,3
+"imulq imm,m64,r64",frame changed,caught,3
+"imulq imm,m64,r64",one bit of rax,caught,3
+"imulq imm,m64,r64",one bit of rsp,caught,3
+"imulq imm,m64,r64",rip one too far,caught,3
+"imulq imm,r64,r64",DF flipped,caught,3
+"imulq imm,r64,r64",a defined flag flipped,caught,3
+"imulq imm,r64,r64",a stray byte,caught,3
+"imulq imm,r64,r64",a write lost,not applicable,3
+"imulq imm,r64,r64",fault instead of the end,caught,3
+"imulq imm,r64,r64",frame changed,caught,3
+"imulq imm,r64,r64",one bit of rax,caught,3
+"imulq imm,r64,r64",one bit of rsp,caught,3
+"imulq imm,r64,r64",rip one too far,caught,3
+"imulq m64,r64",DF flipped,caught,3
+"imulq m64,r64",a defined flag flipped,caught,3
+"imulq m64,r64",a stray byte,caught,3
+"imulq m64,r64",a write lost,not applicable,3
+"imulq m64,r64",fault instead of the end,caught,3
+"imulq m64,r64",frame changed,caught,3
+"imulq m64,r64",one bit of rax,caught,3
+"imulq m64,r64",one bit of rsp,caught,3
+"imulq m64,r64",rip one too far,caught,3
+"imulq r64,r64",DF flipped,caught,3
+"imulq r64,r64",a defined flag flipped,caught,3
+"imulq r64,r64",a stray byte,caught,3
+"imulq r64,r64",a write lost,not applicable,3
+"imulq r64,r64",fault instead of the end,caught,3
+"imulq r64,r64",frame changed,caught,3
+"imulq r64,r64",one bit of rax,caught,3
+"imulq r64,r64",one bit of rsp,caught,3
+"imulq r64,r64",rip one too far,caught,3
+incq r64,DF flipped,caught,3
+incq r64,a defined flag flipped,caught,3
+incq r64,a stray byte,caught,3
+incq r64,a write lost,not applicable,3
+incq r64,fault instead of the end,caught,3
+incq r64,frame changed,caught,3
+incq r64,one bit of rax,caught,3
+incq r64,one bit of rsp,caught,3
+incq r64,rip one too far,caught,3
+ja label,DF flipped,caught,3
+ja label,a defined flag flipped,caught,3
+ja label,a stray byte,caught,3
+ja label,a write lost,not applicable,3
+ja label,fault instead of the end,caught,3
+ja label,frame changed,caught,3
+ja label,one bit of rax,caught,3
+ja label,one bit of rsp,caught,3
+ja label,rip one too far,caught,3
+jae label,DF flipped,caught,3
+jae label,a defined flag flipped,caught,3
+jae label,a stray byte,caught,3
+jae label,a write lost,not applicable,3
+jae label,fault instead of the end,caught,3
+jae label,frame changed,caught,3
+jae label,one bit of rax,caught,3
+jae label,one bit of rsp,caught,3
+jae label,rip one too far,caught,3
+jb label,DF flipped,caught,3
+jb label,a defined flag flipped,caught,3
+jb label,a stray byte,caught,3
+jb label,a write lost,not applicable,3
+jb label,fault instead of the end,caught,3
+jb label,frame changed,caught,3
+jb label,one bit of rax,caught,3
+jb label,one bit of rsp,caught,3
+jb label,rip one too far,caught,3
+jbe label,DF flipped,caught,3
+jbe label,a defined flag flipped,caught,3
+jbe label,a stray byte,caught,3
+jbe label,a write lost,not applicable,3
+jbe label,fault instead of the end,caught,3
+jbe label,frame changed,caught,3
+jbe label,one bit of rax,caught,3
+jbe label,one bit of rsp,caught,3
+jbe label,rip one too far,caught,3
+je label,DF flipped,caught,3
+je label,a defined flag flipped,caught,3
+je label,a stray byte,caught,3
+je label,a write lost,not applicable,3
+je label,fault instead of the end,caught,3
+je label,frame changed,caught,3
+je label,one bit of rax,caught,3
+je label,one bit of rsp,caught,3
+je label,rip one too far,caught,3
+jg label,DF flipped,caught,3
+jg label,a defined flag flipped,caught,3
+jg label,a stray byte,caught,3
+jg label,a write lost,not applicable,3
+jg label,fault instead of the end,caught,3
+jg label,frame changed,caught,3
+jg label,one bit of rax,caught,3
+jg label,one bit of rsp,caught,3
+jg label,rip one too far,caught,3
+jge label,DF flipped,caught,3
+jge label,a defined flag flipped,caught,3
+jge label,a stray byte,caught,3
+jge label,a write lost,not applicable,3
+jge label,fault instead of the end,caught,3
+jge label,frame changed,caught,3
+jge label,one bit of rax,caught,3
+jge label,one bit of rsp,caught,3
+jge label,rip one too far,caught,3
+jl label,DF flipped,caught,3
+jl label,a defined flag flipped,caught,3
+jl label,a stray byte,caught,3
+jl label,a write lost,not applicable,3
+jl label,fault instead of the end,caught,3
+jl label,frame changed,caught,3
+jl label,one bit of rax,caught,3
+jl label,one bit of rsp,caught,3
+jl label,rip one too far,caught,3
+jle label,DF flipped,caught,3
+jle label,a defined flag flipped,caught,3
+jle label,a stray byte,caught,3
+jle label,a write lost,not applicable,3
+jle label,fault instead of the end,caught,3
+jle label,frame changed,caught,3
+jle label,one bit of rax,caught,3
+jle label,one bit of rsp,caught,3
+jle label,rip one too far,caught,3
+jmp label,DF flipped,caught,3
+jmp label,a defined flag flipped,caught,3
+jmp label,a stray byte,caught,3
+jmp label,a write lost,not applicable,3
+jmp label,fault instead of the end,caught,3
+jmp label,frame changed,caught,3
+jmp label,one bit of rax,caught,3
+jmp label,one bit of rsp,caught,3
+jmp label,rip one too far,caught,3
+jne label,DF flipped,caught,3
+jne label,a defined flag flipped,caught,3
+jne label,a stray byte,caught,3
+jne label,a write lost,not applicable,3
+jne label,fault instead of the end,caught,3
+jne label,frame changed,caught,3
+jne label,one bit of rax,caught,3
+jne label,one bit of rsp,caught,3
+jne label,rip one too far,caught,3
+jns label,DF flipped,caught,3
+jns label,a defined flag flipped,caught,3
+jns label,a stray byte,caught,3
+jns label,a write lost,not applicable,3
+jns label,fault instead of the end,caught,3
+jns label,frame changed,caught,3
+jns label,one bit of rax,caught,3
+jns label,one bit of rsp,caught,3
+jns label,rip one too far,caught,3
+js label,DF flipped,caught,3
+js label,a defined flag flipped,caught,3
+js label,a stray byte,caught,3
+js label,a write lost,not applicable,3
+js label,fault instead of the end,caught,3
+js label,frame changed,caught,3
+js label,one bit of rax,caught,3
+js label,one bit of rsp,caught,3
+js label,rip one too far,caught,3
+"leal m32,r32",DF flipped,caught,3
+"leal m32,r32",a defined flag flipped,caught,3
+"leal m32,r32",a stray byte,caught,3
+"leal m32,r32",a write lost,not applicable,3
+"leal m32,r32",fault instead of the end,caught,3
+"leal m32,r32",frame changed,caught,3
+"leal m32,r32",one bit of rax,caught,3
+"leal m32,r32",one bit of rsp,caught,3
+"leal m32,r32",rip one too far,caught,3
+"leaq m64,r64",DF flipped,caught,3
+"leaq m64,r64",a defined flag flipped,caught,3
+"leaq m64,r64",a stray byte,caught,3
+"leaq m64,r64",a write lost,not applicable,3
+"leaq m64,r64",fault instead of the end,caught,3
+"leaq m64,r64",frame changed,caught,3
+"leaq m64,r64",one bit of rax,caught,3
+"leaq m64,r64",one bit of rsp,caught,3
+"leaq m64,r64",rip one too far,caught,3
+"movabsq imm64,r64",DF flipped,caught,3
+"movabsq imm64,r64",a defined flag flipped,caught,3
+"movabsq imm64,r64",a stray byte,caught,3
+"movabsq imm64,r64",a write lost,not applicable,3
+"movabsq imm64,r64",fault instead of the end,caught,3
+"movabsq imm64,r64",frame changed,caught,3
+"movabsq imm64,r64",one bit of rax,caught,3
+"movabsq imm64,r64",one bit of rsp,caught,3
+"movabsq imm64,r64",rip one too far,caught,3
+"movb imm,m8",DF flipped,caught,3
+"movb imm,m8",a defined flag flipped,caught,3
+"movb imm,m8",a stray byte,caught,3
+"movb imm,m8",a write lost,caught,3
+"movb imm,m8",fault instead of the end,caught,3
+"movb imm,m8",frame changed,caught,3
+"movb imm,m8",one bit of rax,caught,3
+"movb imm,m8",one bit of rsp,caught,3
+"movb imm,m8",rip one too far,caught,3
+"movb m8,r8",DF flipped,caught,3
+"movb m8,r8",a defined flag flipped,caught,3
+"movb m8,r8",a stray byte,caught,3
+"movb m8,r8",a write lost,not applicable,3
+"movb m8,r8",fault instead of the end,caught,3
+"movb m8,r8",frame changed,caught,3
+"movb m8,r8",one bit of rax,caught,3
+"movb m8,r8",one bit of rsp,caught,3
+"movb m8,r8",rip one too far,caught,3
+"movb r8,m8",DF flipped,caught,3
+"movb r8,m8",a defined flag flipped,caught,3
+"movb r8,m8",a stray byte,caught,3
+"movb r8,m8",a write lost,caught,3
+"movb r8,m8",fault instead of the end,caught,3
+"movb r8,m8",frame changed,caught,3
+"movb r8,m8",one bit of rax,caught,3
+"movb r8,m8",one bit of rsp,caught,3
+"movb r8,m8",rip one too far,caught,3
+"movl imm,m32",DF flipped,caught,3
+"movl imm,m32",a defined flag flipped,caught,3
+"movl imm,m32",a stray byte,caught,3
+"movl imm,m32",a write lost,caught,3
+"movl imm,m32",fault instead of the end,caught,3
+"movl imm,m32",frame changed,caught,3
+"movl imm,m32",one bit of rax,caught,3
+"movl imm,m32",one bit of rsp,caught,3
+"movl imm,m32",rip one too far,caught,3
+"movl imm,r32",DF flipped,caught,3
+"movl imm,r32",a defined flag flipped,caught,3
+"movl imm,r32",a stray byte,caught,3
+"movl imm,r32",a write lost,not applicable,3
+"movl imm,r32",fault instead of the end,caught,3
+"movl imm,r32",frame changed,caught,3
+"movl imm,r32",one bit of rax,caught,3
+"movl imm,r32",one bit of rsp,caught,3
+"movl imm,r32",rip one too far,caught,3
+"movl m32,r32",DF flipped,caught,3
+"movl m32,r32",a defined flag flipped,caught,3
+"movl m32,r32",a stray byte,caught,3
+"movl m32,r32",a write lost,not applicable,3
+"movl m32,r32",fault instead of the end,caught,3
+"movl m32,r32",frame changed,caught,3
+"movl m32,r32",one bit of rax,caught,3
+"movl m32,r32",one bit of rsp,caught,3
+"movl m32,r32",rip one too far,caught,3
+"movl r32,m32",DF flipped,caught,3
+"movl r32,m32",a defined flag flipped,caught,3
+"movl r32,m32",a stray byte,caught,3
+"movl r32,m32",a write lost,caught,2
+"movl r32,m32",a write lost,not applicable,1
+"movl r32,m32",fault instead of the end,caught,3
+"movl r32,m32",frame changed,caught,3
+"movl r32,m32",one bit of rax,caught,3
+"movl r32,m32",one bit of rsp,caught,3
+"movl r32,m32",rip one too far,caught,3
+"movl r32,r32",DF flipped,caught,3
+"movl r32,r32",a defined flag flipped,caught,3
+"movl r32,r32",a stray byte,caught,3
+"movl r32,r32",a write lost,not applicable,3
+"movl r32,r32",fault instead of the end,caught,3
+"movl r32,r32",frame changed,caught,3
+"movl r32,r32",one bit of rax,caught,3
+"movl r32,r32",one bit of rsp,caught,3
+"movl r32,r32",rip one too far,caught,3
+"movq imm,m64",DF flipped,caught,3
+"movq imm,m64",a defined flag flipped,caught,3
+"movq imm,m64",a stray byte,caught,3
+"movq imm,m64",a write lost,caught,3
+"movq imm,m64",fault instead of the end,caught,3
+"movq imm,m64",frame changed,caught,3
+"movq imm,m64",one bit of rax,caught,3
+"movq imm,m64",one bit of rsp,caught,3
+"movq imm,m64",rip one too far,caught,3
+"movq imm,r64",DF flipped,caught,3
+"movq imm,r64",a defined flag flipped,caught,3
+"movq imm,r64",a stray byte,caught,3
+"movq imm,r64",a write lost,not applicable,3
+"movq imm,r64",fault instead of the end,caught,3
+"movq imm,r64",frame changed,caught,3
+"movq imm,r64",one bit of rax,caught,3
+"movq imm,r64",one bit of rsp,caught,3
+"movq imm,r64",rip one too far,caught,3
+"movq m64,r64",DF flipped,caught,3
+"movq m64,r64",a defined flag flipped,caught,3
+"movq m64,r64",a stray byte,caught,3
+"movq m64,r64",a write lost,not applicable,3
+"movq m64,r64",fault instead of the end,caught,3
+"movq m64,r64",frame changed,caught,3
+"movq m64,r64",one bit of rax,caught,3
+"movq m64,r64",one bit of rsp,caught,3
+"movq m64,r64",rip one too far,caught,3
+"movq r64,m64",DF flipped,caught,3
+"movq r64,m64",a defined flag flipped,caught,3
+"movq r64,m64",a stray byte,caught,3
+"movq r64,m64",a write lost,caught,3
+"movq r64,m64",fault instead of the end,caught,3
+"movq r64,m64",frame changed,caught,3
+"movq r64,m64",one bit of rax,caught,3
+"movq r64,m64",one bit of rsp,caught,3
+"movq r64,m64",rip one too far,caught,3
+"movq r64,r64",DF flipped,caught,3
+"movq r64,r64",a defined flag flipped,caught,3
+"movq r64,r64",a stray byte,caught,3
+"movq r64,r64",a write lost,not applicable,3
+"movq r64,r64",fault instead of the end,caught,3
+"movq r64,r64",frame changed,caught,3
+"movq r64,r64",one bit of rax,caught,3
+"movq r64,r64",one bit of rsp,caught,3
+"movq r64,r64",rip one too far,caught,3
+"movslq m32,r64",DF flipped,caught,3
+"movslq m32,r64",a defined flag flipped,caught,3
+"movslq m32,r64",a stray byte,caught,3
+"movslq m32,r64",a write lost,not applicable,3
+"movslq m32,r64",fault instead of the end,caught,3
+"movslq m32,r64",frame changed,caught,3
+"movslq m32,r64",one bit of rax,caught,3
+"movslq m32,r64",one bit of rsp,caught,3
+"movslq m32,r64",rip one too far,caught,3
+"movw imm,m16",DF flipped,caught,3
+"movw imm,m16",a defined flag flipped,caught,3
+"movw imm,m16",a stray byte,caught,3
+"movw imm,m16",a write lost,caught,3
+"movw imm,m16",fault instead of the end,caught,3
+"movw imm,m16",frame changed,caught,3
+"movw imm,m16",one bit of rax,caught,3
+"movw imm,m16",one bit of rsp,caught,3
+"movw imm,m16",rip one too far,caught,3
+"movw r16,m16",DF flipped,caught,3
+"movw r16,m16",a defined flag flipped,caught,3
+"movw r16,m16",a stray byte,caught,3
+"movw r16,m16",a write lost,caught,3
+"movw r16,m16",fault instead of the end,caught,3
+"movw r16,m16",frame changed,caught,3
+"movw r16,m16",one bit of rax,caught,3
+"movw r16,m16",one bit of rsp,caught,3
+"movw r16,m16",rip one too far,caught,3
+"movw r16,r16",DF flipped,caught,3
+"movw r16,r16",a defined flag flipped,caught,3
+"movw r16,r16",a stray byte,caught,3
+"movw r16,r16",a write lost,not applicable,3
+"movw r16,r16",fault instead of the end,caught,3
+"movw r16,r16",frame changed,caught,3
+"movw r16,r16",one bit of rax,caught,3
+"movw r16,r16",one bit of rsp,caught,3
+"movw r16,r16",rip one too far,caught,3
+"movzbl m8,r32",DF flipped,caught,3
+"movzbl m8,r32",a defined flag flipped,caught,3
+"movzbl m8,r32",a stray byte,caught,3
+"movzbl m8,r32",a write lost,not applicable,3
+"movzbl m8,r32",fault instead of the end,caught,3
+"movzbl m8,r32",frame changed,caught,3
+"movzbl m8,r32",one bit of rax,caught,3
+"movzbl m8,r32",one bit of rsp,caught,3
+"movzbl m8,r32",rip one too far,caught,3
+"movzbl r8,r32",DF flipped,caught,3
+"movzbl r8,r32",a defined flag flipped,caught,3
+"movzbl r8,r32",a stray byte,caught,3
+"movzbl r8,r32",a write lost,not applicable,3
+"movzbl r8,r32",fault instead of the end,caught,3
+"movzbl r8,r32",frame changed,caught,3
+"movzbl r8,r32",one bit of rax,caught,3
+"movzbl r8,r32",one bit of rsp,caught,3
+"movzbl r8,r32",rip one too far,caught,3
+"movzwl m16,r32",DF flipped,caught,3
+"movzwl m16,r32",a defined flag flipped,caught,3
+"movzwl m16,r32",a stray byte,caught,3
+"movzwl m16,r32",a write lost,not applicable,3
+"movzwl m16,r32",fault instead of the end,caught,3
+"movzwl m16,r32",frame changed,caught,3
+"movzwl m16,r32",one bit of rax,caught,3
+"movzwl m16,r32",one bit of rsp,caught,3
+"movzwl m16,r32",rip one too far,caught,3
+"movzwl r16,r32",DF flipped,caught,3
+"movzwl r16,r32",a defined flag flipped,caught,3
+"movzwl r16,r32",a stray byte,caught,3
+"movzwl r16,r32",a write lost,not applicable,3
+"movzwl r16,r32",fault instead of the end,caught,3
+"movzwl r16,r32",frame changed,caught,3
+"movzwl r16,r32",one bit of rax,caught,3
+"movzwl r16,r32",one bit of rsp,caught,3
+"movzwl r16,r32",rip one too far,caught,3
+mulq m64,DF flipped,caught,3
+mulq m64,a defined flag flipped,caught,3
+mulq m64,a stray byte,caught,3
+mulq m64,a write lost,not applicable,3
+mulq m64,fault instead of the end,caught,3
+mulq m64,frame changed,caught,3
+mulq m64,one bit of rax,caught,3
+mulq m64,one bit of rsp,caught,3
+mulq m64,rip one too far,caught,3
+mulq r64,DF flipped,caught,3
+mulq r64,a defined flag flipped,caught,3
+mulq r64,a stray byte,caught,3
+mulq r64,a write lost,not applicable,3
+mulq r64,fault instead of the end,caught,3
+mulq r64,frame changed,caught,3
+mulq r64,one bit of rax,caught,3
+mulq r64,one bit of rsp,caught,3
+mulq r64,rip one too far,caught,3
+negl r32,DF flipped,caught,3
+negl r32,a defined flag flipped,caught,3
+negl r32,a stray byte,caught,3
+negl r32,a write lost,not applicable,3
+negl r32,fault instead of the end,caught,3
+negl r32,frame changed,caught,3
+negl r32,one bit of rax,caught,3
+negl r32,one bit of rsp,caught,3
+negl r32,rip one too far,caught,3
+negq r64,DF flipped,caught,3
+negq r64,a defined flag flipped,caught,3
+negq r64,a stray byte,caught,3
+negq r64,a write lost,not applicable,3
+negq r64,fault instead of the end,caught,3
+negq r64,frame changed,caught,3
+negq r64,one bit of rax,caught,3
+negq r64,one bit of rsp,caught,3
+negq r64,rip one too far,caught,3
+notl r32,DF flipped,caught,3
+notl r32,a defined flag flipped,caught,3
+notl r32,a stray byte,caught,3
+notl r32,a write lost,not applicable,3
+notl r32,fault instead of the end,caught,3
+notl r32,frame changed,caught,3
+notl r32,one bit of rax,caught,3
+notl r32,one bit of rsp,caught,3
+notl r32,rip one too far,caught,3
+notq r64,DF flipped,caught,3
+notq r64,a defined flag flipped,caught,3
+notq r64,a stray byte,caught,3
+notq r64,a write lost,not applicable,3
+notq r64,fault instead of the end,caught,3
+notq r64,frame changed,caught,3
+notq r64,one bit of rax,caught,3
+notq r64,one bit of rsp,caught,3
+notq r64,rip one too far,caught,3
+"orl imm,r32",DF flipped,caught,3
+"orl imm,r32",a defined flag flipped,caught,3
+"orl imm,r32",a stray byte,caught,3
+"orl imm,r32",a write lost,not applicable,3
+"orl imm,r32",fault instead of the end,caught,3
+"orl imm,r32",frame changed,caught,3
+"orl imm,r32",one bit of rax,caught,3
+"orl imm,r32",one bit of rsp,caught,3
+"orl imm,r32",rip one too far,caught,3
+"orl m32,r32",DF flipped,caught,3
+"orl m32,r32",a defined flag flipped,caught,3
+"orl m32,r32",a stray byte,caught,3
+"orl m32,r32",a write lost,not applicable,3
+"orl m32,r32",fault instead of the end,caught,3
+"orl m32,r32",frame changed,caught,3
+"orl m32,r32",one bit of rax,caught,3
+"orl m32,r32",one bit of rsp,caught,3
+"orl m32,r32",rip one too far,caught,3
+"orl r32,m32",DF flipped,caught,3
+"orl r32,m32",a defined flag flipped,caught,3
+"orl r32,m32",a stray byte,caught,3
+"orl r32,m32",a write lost,caught,3
+"orl r32,m32",fault instead of the end,caught,3
+"orl r32,m32",frame changed,caught,3
+"orl r32,m32",one bit of rax,caught,3
+"orl r32,m32",one bit of rsp,caught,3
+"orl r32,m32",rip one too far,caught,3
+"orl r32,r32",DF flipped,caught,3
+"orl r32,r32",a defined flag flipped,caught,3
+"orl r32,r32",a stray byte,caught,3
+"orl r32,r32",a write lost,not applicable,3
+"orl r32,r32",fault instead of the end,caught,3
+"orl r32,r32",frame changed,caught,3
+"orl r32,r32",one bit of rax,caught,3
+"orl r32,r32",one bit of rsp,caught,3
+"orl r32,r32",rip one too far,caught,3
+"orq imm,m64",DF flipped,caught,3
+"orq imm,m64",a defined flag flipped,caught,3
+"orq imm,m64",a stray byte,caught,3
+"orq imm,m64",a write lost,caught,3
+"orq imm,m64",fault instead of the end,caught,3
+"orq imm,m64",frame changed,caught,3
+"orq imm,m64",one bit of rax,caught,3
+"orq imm,m64",one bit of rsp,caught,3
+"orq imm,m64",rip one too far,caught,3
+"orq imm,r64",DF flipped,caught,3
+"orq imm,r64",a defined flag flipped,caught,3
+"orq imm,r64",a stray byte,caught,3
+"orq imm,r64",a write lost,not applicable,3
+"orq imm,r64",fault instead of the end,caught,3
+"orq imm,r64",frame changed,caught,3
+"orq imm,r64",one bit of rax,caught,3
+"orq imm,r64",one bit of rsp,caught,3
+"orq imm,r64",rip one too far,caught,3
+"orq m64,r64",DF flipped,caught,3
+"orq m64,r64",a defined flag flipped,caught,3
+"orq m64,r64",a stray byte,caught,3
+"orq m64,r64",a write lost,not applicable,3
+"orq m64,r64",fault instead of the end,caught,3
+"orq m64,r64",frame changed,caught,3
+"orq m64,r64",one bit of rax,caught,3
+"orq m64,r64",one bit of rsp,caught,3
+"orq m64,r64",rip one too far,caught,3
+"orq r64,m64",DF flipped,caught,3
+"orq r64,m64",a defined flag flipped,caught,3
+"orq r64,m64",a stray byte,caught,3
+"orq r64,m64",a write lost,caught,2
+"orq r64,m64",a write lost,not applicable,1
+"orq r64,m64",fault instead of the end,caught,3
+"orq r64,m64",frame changed,caught,3
+"orq r64,m64",one bit of rax,caught,3
+"orq r64,m64",one bit of rsp,caught,3
+"orq r64,m64",rip one too far,caught,3
+"orq r64,r64",DF flipped,caught,3
+"orq r64,r64",a defined flag flipped,caught,3
+"orq r64,r64",a stray byte,caught,3
+"orq r64,r64",a write lost,not applicable,3
+"orq r64,r64",fault instead of the end,caught,3
+"orq r64,r64",frame changed,caught,3
+"orq r64,r64",one bit of rax,caught,3
+"orq r64,r64",one bit of rsp,caught,3
+"orq r64,r64",rip one too far,caught,3
+"orw m16,r16",DF flipped,caught,3
+"orw m16,r16",a defined flag flipped,caught,3
+"orw m16,r16",a stray byte,caught,3
+"orw m16,r16",a write lost,not applicable,3
+"orw m16,r16",fault instead of the end,caught,3
+"orw m16,r16",frame changed,caught,3
+"orw m16,r16",one bit of rax,caught,3
+"orw m16,r16",one bit of rsp,caught,3
+"orw m16,r16",rip one too far,caught,3
+popq r64,DF flipped,caught,3
+popq r64,a defined flag flipped,caught,3
+popq r64,a stray byte,caught,3
+popq r64,a write lost,not applicable,3
+popq r64,fault instead of the end,caught,3
+popq r64,frame changed,caught,3
+popq r64,one bit of rax,caught,3
+popq r64,one bit of rsp,caught,3
+popq r64,rip one too far,caught,3
+prefetcht0 m8,DF flipped,caught,3
+prefetcht0 m8,a defined flag flipped,caught,3
+prefetcht0 m8,a stray byte,caught,3
+prefetcht0 m8,a write lost,not applicable,3
+prefetcht0 m8,fault instead of the end,caught,3
+prefetcht0 m8,frame changed,caught,3
+prefetcht0 m8,one bit of rax,caught,3
+prefetcht0 m8,one bit of rsp,caught,3
+prefetcht0 m8,rip one too far,caught,3
+pushq imm,DF flipped,caught,3
+pushq imm,a defined flag flipped,caught,3
+pushq imm,a stray byte,caught,3
+pushq imm,a write lost,caught,3
+pushq imm,fault instead of the end,caught,3
+pushq imm,frame changed,caught,3
+pushq imm,one bit of rax,caught,3
+pushq imm,one bit of rsp,caught,3
+pushq imm,rip one too far,caught,3
+pushq m64,DF flipped,caught,3
+pushq m64,a defined flag flipped,caught,3
+pushq m64,a stray byte,caught,3
+pushq m64,a write lost,caught,3
+pushq m64,fault instead of the end,caught,3
+pushq m64,frame changed,caught,3
+pushq m64,one bit of rax,caught,3
+pushq m64,one bit of rsp,caught,3
+pushq m64,rip one too far,caught,3
+pushq r64,DF flipped,caught,3
+pushq r64,a defined flag flipped,caught,3
+pushq r64,a stray byte,caught,3
+pushq r64,a write lost,caught,3
+pushq r64,fault instead of the end,caught,3
+pushq r64,frame changed,caught,3
+pushq r64,one bit of rax,caught,3
+pushq r64,one bit of rsp,caught,3
+pushq r64,rip one too far,caught,3
+retq -,DF flipped,caught,3
+retq -,a defined flag flipped,caught,3
+retq -,a stray byte,caught,3
+retq -,a write lost,not applicable,3
+retq -,fault instead of the end,caught,3
+retq -,frame changed,caught,3
+retq -,one bit of rax,caught,3
+retq -,one bit of rsp,caught,3
+retq -,rip one too far,caught,3
+"sarq imm,r64",DF flipped,caught,3
+"sarq imm,r64",a defined flag flipped,caught,3
+"sarq imm,r64",a stray byte,caught,3
+"sarq imm,r64",a write lost,not applicable,3
+"sarq imm,r64",fault instead of the end,caught,3
+"sarq imm,r64",frame changed,caught,3
+"sarq imm,r64",one bit of rax,caught,3
+"sarq imm,r64",one bit of rsp,caught,3
+"sarq imm,r64",rip one too far,caught,3
+"sbbq imm,r64",DF flipped,caught,3
+"sbbq imm,r64",a defined flag flipped,caught,3
+"sbbq imm,r64",a stray byte,caught,3
+"sbbq imm,r64",a write lost,not applicable,3
+"sbbq imm,r64",fault instead of the end,caught,3
+"sbbq imm,r64",frame changed,caught,3
+"sbbq imm,r64",one bit of rax,caught,3
+"sbbq imm,r64",one bit of rsp,caught,3
+"sbbq imm,r64",rip one too far,caught,3
+"sbbq m64,r64",DF flipped,caught,3
+"sbbq m64,r64",a defined flag flipped,caught,3
+"sbbq m64,r64",a stray byte,caught,3
+"sbbq m64,r64",a write lost,not applicable,3
+"sbbq m64,r64",fault instead of the end,caught,3
+"sbbq m64,r64",frame changed,caught,3
+"sbbq m64,r64",one bit of rax,caught,3
+"sbbq m64,r64",one bit of rsp,caught,3
+"sbbq m64,r64",rip one too far,caught,3
+"sbbq r64,r64",DF flipped,caught,3
+"sbbq r64,r64",a defined flag flipped,caught,3
+"sbbq r64,r64",a stray byte,caught,3
+"sbbq r64,r64",a write lost,not applicable,3
+"sbbq r64,r64",fault instead of the end,caught,3
+"sbbq r64,r64",frame changed,caught,3
+"sbbq r64,r64",one bit of rax,caught,3
+"sbbq r64,r64",one bit of rsp,caught,3
+"sbbq r64,r64",rip one too far,caught,3
+setb r8,DF flipped,caught,3
+setb r8,a defined flag flipped,caught,3
+setb r8,a stray byte,caught,3
+setb r8,a write lost,not applicable,3
+setb r8,fault instead of the end,caught,3
+setb r8,frame changed,caught,3
+setb r8,one bit of rax,caught,3
+setb r8,one bit of rsp,caught,3
+setb r8,rip one too far,caught,3
+sete r8,DF flipped,caught,3
+sete r8,a defined flag flipped,caught,3
+sete r8,a stray byte,caught,3
+sete r8,a write lost,not applicable,3
+sete r8,fault instead of the end,caught,3
+sete r8,frame changed,caught,3
+sete r8,one bit of rax,caught,3
+sete r8,one bit of rsp,caught,3
+sete r8,rip one too far,caught,3
+setne r8,DF flipped,caught,3
+setne r8,a defined flag flipped,caught,3
+setne r8,a stray byte,caught,3
+setne r8,a write lost,not applicable,3
+setne r8,fault instead of the end,caught,3
+setne r8,frame changed,caught,3
+setne r8,one bit of rax,caught,3
+setne r8,one bit of rsp,caught,3
+setne r8,rip one too far,caught,3
+"shll cl,r32",DF flipped,caught,3
+"shll cl,r32",a defined flag flipped,caught,3
+"shll cl,r32",a stray byte,caught,3
+"shll cl,r32",a write lost,not applicable,3
+"shll cl,r32",fault instead of the end,caught,3
+"shll cl,r32",frame changed,caught,3
+"shll cl,r32",one bit of rax,caught,3
+"shll cl,r32",one bit of rsp,caught,3
+"shll cl,r32",rip one too far,caught,3
+"shll imm,r32",DF flipped,caught,3
+"shll imm,r32",a defined flag flipped,caught,3
+"shll imm,r32",a stray byte,caught,3
+"shll imm,r32",a write lost,not applicable,3
+"shll imm,r32",fault instead of the end,caught,3
+"shll imm,r32",frame changed,caught,3
+"shll imm,r32",one bit of rax,caught,3
+"shll imm,r32",one bit of rsp,caught,3
+"shll imm,r32",rip one too far,caught,3
+"shlq cl,r64",DF flipped,caught,3
+"shlq cl,r64",a defined flag flipped,caught,3
+"shlq cl,r64",a stray byte,caught,3
+"shlq cl,r64",a write lost,not applicable,3
+"shlq cl,r64",fault instead of the end,caught,3
+"shlq cl,r64",frame changed,caught,3
+"shlq cl,r64",one bit of rax,caught,3
+"shlq cl,r64",one bit of rsp,caught,3
+"shlq cl,r64",rip one too far,caught,3
+"shlq imm,r64",DF flipped,caught,3
+"shlq imm,r64",a defined flag flipped,caught,3
+"shlq imm,r64",a stray byte,caught,3
+"shlq imm,r64",a write lost,not applicable,3
+"shlq imm,r64",fault instead of the end,caught,3
+"shlq imm,r64",frame changed,caught,3
+"shlq imm,r64",one bit of rax,caught,3
+"shlq imm,r64",one bit of rsp,caught,3
+"shlq imm,r64",rip one too far,caught,3
+"shrl imm,r32",DF flipped,caught,3
+"shrl imm,r32",a defined flag flipped,caught,3
+"shrl imm,r32",a stray byte,caught,3
+"shrl imm,r32",a write lost,not applicable,3
+"shrl imm,r32",fault instead of the end,caught,3
+"shrl imm,r32",frame changed,caught,3
+"shrl imm,r32",one bit of rax,caught,3
+"shrl imm,r32",one bit of rsp,caught,3
+"shrl imm,r32",rip one too far,caught,3
+shrl r32,DF flipped,caught,3
+shrl r32,a defined flag flipped,caught,3
+shrl r32,a stray byte,caught,3
+shrl r32,a write lost,not applicable,3
+shrl r32,fault instead of the end,caught,3
+shrl r32,frame changed,caught,3
+shrl r32,one bit of rax,caught,3
+shrl r32,one bit of rsp,caught,3
+shrl r32,rip one too far,caught,3
+"shrq cl,r64",DF flipped,caught,3
+"shrq cl,r64",a defined flag flipped,caught,3
+"shrq cl,r64",a stray byte,caught,3
+"shrq cl,r64",a write lost,not applicable,3
+"shrq cl,r64",fault instead of the end,caught,3
+"shrq cl,r64",frame changed,caught,3
+"shrq cl,r64",one bit of rax,caught,3
+"shrq cl,r64",one bit of rsp,caught,3
+"shrq cl,r64",rip one too far,caught,3
+"shrq imm,r64",DF flipped,caught,3
+"shrq imm,r64",a defined flag flipped,caught,3
+"shrq imm,r64",a stray byte,caught,3
+"shrq imm,r64",a write lost,not applicable,3
+"shrq imm,r64",fault instead of the end,caught,3
+"shrq imm,r64",frame changed,caught,3
+"shrq imm,r64",one bit of rax,caught,3
+"shrq imm,r64",one bit of rsp,caught,3
+"shrq imm,r64",rip one too far,caught,3
+shrq r64,DF flipped,caught,3
+shrq r64,a defined flag flipped,caught,3
+shrq r64,a stray byte,caught,3
+shrq r64,a write lost,not applicable,3
+shrq r64,fault instead of the end,caught,3
+shrq r64,frame changed,caught,3
+shrq r64,one bit of rax,caught,3
+shrq r64,one bit of rsp,caught,3
+shrq r64,rip one too far,caught,3
+"subl imm,m32",DF flipped,caught,3
+"subl imm,m32",a defined flag flipped,caught,3
+"subl imm,m32",a stray byte,caught,3
+"subl imm,m32",a write lost,caught,3
+"subl imm,m32",fault instead of the end,caught,3
+"subl imm,m32",frame changed,caught,3
+"subl imm,m32",one bit of rax,caught,3
+"subl imm,m32",one bit of rsp,caught,3
+"subl imm,m32",rip one too far,caught,3
+"subl imm,r32",DF flipped,caught,3
+"subl imm,r32",a defined flag flipped,caught,3
+"subl imm,r32",a stray byte,caught,3
+"subl imm,r32",a write lost,not applicable,3
+"subl imm,r32",fault instead of the end,caught,3
+"subl imm,r32",frame changed,caught,3
+"subl imm,r32",one bit of rax,caught,3
+"subl imm,r32",one bit of rsp,caught,3
+"subl imm,r32",rip one too far,caught,3
+"subl m32,r32",DF flipped,caught,3
+"subl m32,r32",a defined flag flipped,caught,3
+"subl m32,r32",a stray byte,caught,3
+"subl m32,r32",a write lost,not applicable,3
+"subl m32,r32",fault instead of the end,caught,3
+"subl m32,r32",frame changed,caught,3
+"subl m32,r32",one bit of rax,caught,3
+"subl m32,r32",one bit of rsp,caught,3
+"subl m32,r32",rip one too far,caught,3
+"subl r32,r32",DF flipped,caught,3
+"subl r32,r32",a defined flag flipped,caught,3
+"subl r32,r32",a stray byte,caught,3
+"subl r32,r32",a write lost,not applicable,3
+"subl r32,r32",fault instead of the end,caught,3
+"subl r32,r32",frame changed,caught,3
+"subl r32,r32",one bit of rax,caught,3
+"subl r32,r32",one bit of rsp,caught,3
+"subl r32,r32",rip one too far,caught,3
+"subq imm,m64",DF flipped,caught,3
+"subq imm,m64",a defined flag flipped,caught,3
+"subq imm,m64",a stray byte,caught,3
+"subq imm,m64",a write lost,caught,3
+"subq imm,m64",fault instead of the end,caught,3
+"subq imm,m64",frame changed,caught,3
+"subq imm,m64",one bit of rax,caught,3
+"subq imm,m64",one bit of rsp,caught,3
+"subq imm,m64",rip one too far,caught,3
+"subq imm,r64",DF flipped,caught,3
+"subq imm,r64",a defined flag flipped,caught,3
+"subq imm,r64",a stray byte,caught,3
+"subq imm,r64",a write lost,not applicable,3
+"subq imm,r64",fault instead of the end,caught,3
+"subq imm,r64",frame changed,caught,3
+"subq imm,r64",one bit of rax,caught,3
+"subq imm,r64",one bit of rsp,caught,3
+"subq imm,r64",rip one too far,caught,3
+"subq m64,r64",DF flipped,caught,3
+"subq m64,r64",a defined flag flipped,caught,3
+"subq m64,r64",a stray byte,caught,3
+"subq m64,r64",a write lost,not applicable,3
+"subq m64,r64",fault instead of the end,caught,3
+"subq m64,r64",frame changed,caught,3
+"subq m64,r64",one bit of rax,caught,3
+"subq m64,r64",one bit of rsp,caught,3
+"subq m64,r64",rip one too far,caught,3
+"subq r64,m64",DF flipped,caught,3
+"subq r64,m64",a defined flag flipped,caught,3
+"subq r64,m64",a stray byte,caught,3
+"subq r64,m64",a write lost,caught,3
+"subq r64,m64",fault instead of the end,caught,3
+"subq r64,m64",frame changed,caught,3
+"subq r64,m64",one bit of rax,caught,3
+"subq r64,m64",one bit of rsp,caught,3
+"subq r64,m64",rip one too far,caught,3
+"subq r64,r64",DF flipped,caught,3
+"subq r64,r64",a defined flag flipped,caught,3
+"subq r64,r64",a stray byte,caught,3
+"subq r64,r64",a write lost,not applicable,3
+"subq r64,r64",fault instead of the end,caught,3
+"subq r64,r64",frame changed,caught,3
+"subq r64,r64",one bit of rax,caught,3
+"subq r64,r64",one bit of rsp,caught,3
+"subq r64,r64",rip one too far,caught,3
+"testb imm,m8",DF flipped,caught,3
+"testb imm,m8",a defined flag flipped,caught,3
+"testb imm,m8",a stray byte,caught,3
+"testb imm,m8",a write lost,not applicable,3
+"testb imm,m8",fault instead of the end,caught,3
+"testb imm,m8",frame changed,caught,3
+"testb imm,m8",one bit of rax,caught,3
+"testb imm,m8",one bit of rsp,caught,3
+"testb imm,m8",rip one too far,caught,3
+"testb imm,r8",DF flipped,caught,3
+"testb imm,r8",a defined flag flipped,caught,3
+"testb imm,r8",a stray byte,caught,3
+"testb imm,r8",a write lost,not applicable,3
+"testb imm,r8",fault instead of the end,caught,3
+"testb imm,r8",frame changed,caught,3
+"testb imm,r8",one bit of rax,caught,3
+"testb imm,r8",one bit of rsp,caught,3
+"testb imm,r8",rip one too far,caught,3
+"testb r8,r8",DF flipped,caught,3
+"testb r8,r8",a defined flag flipped,caught,3
+"testb r8,r8",a stray byte,caught,3
+"testb r8,r8",a write lost,not applicable,3
+"testb r8,r8",fault instead of the end,caught,3
+"testb r8,r8",frame changed,caught,3
+"testb r8,r8",one bit of rax,caught,3
+"testb r8,r8",one bit of rsp,caught,3
+"testb r8,r8",rip one too far,caught,3
+"testl imm,m32",DF flipped,caught,3
+"testl imm,m32",a defined flag flipped,caught,3
+"testl imm,m32",a stray byte,caught,3
+"testl imm,m32",a write lost,not applicable,3
+"testl imm,m32",fault instead of the end,caught,3
+"testl imm,m32",frame changed,caught,3
+"testl imm,m32",one bit of rax,caught,3
+"testl imm,m32",one bit of rsp,caught,3
+"testl imm,m32",rip one too far,caught,3
+"testl imm,r32",DF flipped,caught,3
+"testl imm,r32",a defined flag flipped,caught,3
+"testl imm,r32",a stray byte,caught,3
+"testl imm,r32",a write lost,not applicable,3
+"testl imm,r32",fault instead of the end,caught,3
+"testl imm,r32",frame changed,caught,3
+"testl imm,r32",one bit of rax,caught,3
+"testl imm,r32",one bit of rsp,caught,3
+"testl imm,r32",rip one too far,caught,3
+"testl r32,m32",DF flipped,caught,3
+"testl r32,m32",a defined flag flipped,caught,3
+"testl r32,m32",a stray byte,caught,3
+"testl r32,m32",a write lost,not applicable,3
+"testl r32,m32",fault instead of the end,caught,3
+"testl r32,m32",frame changed,caught,3
+"testl r32,m32",one bit of rax,caught,3
+"testl r32,m32",one bit of rsp,caught,3
+"testl r32,m32",rip one too far,caught,3
+"testl r32,r32",DF flipped,caught,3
+"testl r32,r32",a defined flag flipped,caught,3
+"testl r32,r32",a stray byte,caught,3
+"testl r32,r32",a write lost,not applicable,3
+"testl r32,r32",fault instead of the end,caught,3
+"testl r32,r32",frame changed,caught,3
+"testl r32,r32",one bit of rax,caught,3
+"testl r32,r32",one bit of rsp,caught,3
+"testl r32,r32",rip one too far,caught,3
+"testq imm,r64",DF flipped,caught,3
+"testq imm,r64",a defined flag flipped,caught,3
+"testq imm,r64",a stray byte,caught,3
+"testq imm,r64",a write lost,not applicable,3
+"testq imm,r64",fault instead of the end,caught,3
+"testq imm,r64",frame changed,caught,3
+"testq imm,r64",one bit of rax,caught,3
+"testq imm,r64",one bit of rsp,caught,3
+"testq imm,r64",rip one too far,caught,3
+"testq r64,m64",DF flipped,caught,3
+"testq r64,m64",a defined flag flipped,caught,3
+"testq r64,m64",a stray byte,caught,3
+"testq r64,m64",a write lost,not applicable,3
+"testq r64,m64",fault instead of the end,caught,3
+"testq r64,m64",frame changed,caught,3
+"testq r64,m64",one bit of rax,caught,3
+"testq r64,m64",one bit of rsp,caught,3
+"testq r64,m64",rip one too far,caught,3
+"testq r64,r64",DF flipped,caught,3
+"testq r64,r64",a defined flag flipped,caught,3
+"testq r64,r64",a stray byte,caught,3
+"testq r64,r64",a write lost,not applicable,3
+"testq r64,r64",fault instead of the end,caught,3
+"testq r64,r64",frame changed,caught,3
+"testq r64,r64",one bit of rax,caught,3
+"testq r64,r64",one bit of rsp,caught,3
+"testq r64,r64",rip one too far,caught,3
+"testw r16,r16",DF flipped,caught,3
+"testw r16,r16",a defined flag flipped,caught,3
+"testw r16,r16",a stray byte,caught,3
+"testw r16,r16",a write lost,not applicable,3
+"testw r16,r16",fault instead of the end,caught,3
+"testw r16,r16",frame changed,caught,3
+"testw r16,r16",one bit of rax,caught,3
+"testw r16,r16",one bit of rsp,caught,3
+"testw r16,r16",rip one too far,caught,3
+"xchgq r64,r64",DF flipped,caught,3
+"xchgq r64,r64",a defined flag flipped,caught,3
+"xchgq r64,r64",a stray byte,caught,3
+"xchgq r64,r64",a write lost,not applicable,3
+"xchgq r64,r64",fault instead of the end,caught,3
+"xchgq r64,r64",frame changed,caught,3
+"xchgq r64,r64",one bit of rax,caught,3
+"xchgq r64,r64",one bit of rsp,caught,3
+"xchgq r64,r64",rip one too far,caught,3
+"xorb r8,r8",DF flipped,caught,3
+"xorb r8,r8",a defined flag flipped,caught,3
+"xorb r8,r8",a stray byte,caught,3
+"xorb r8,r8",a write lost,not applicable,3
+"xorb r8,r8",fault instead of the end,caught,3
+"xorb r8,r8",frame changed,caught,3
+"xorb r8,r8",one bit of rax,caught,3
+"xorb r8,r8",one bit of rsp,caught,3
+"xorb r8,r8",rip one too far,caught,3
+"xorl imm,r32",DF flipped,caught,3
+"xorl imm,r32",a defined flag flipped,caught,3
+"xorl imm,r32",a stray byte,caught,3
+"xorl imm,r32",a write lost,not applicable,3
+"xorl imm,r32",fault instead of the end,caught,3
+"xorl imm,r32",frame changed,caught,3
+"xorl imm,r32",one bit of rax,caught,3
+"xorl imm,r32",one bit of rsp,caught,3
+"xorl imm,r32",rip one too far,caught,3
+"xorl r32,r32",DF flipped,caught,3
+"xorl r32,r32",a defined flag flipped,caught,3
+"xorl r32,r32",a stray byte,caught,3
+"xorl r32,r32",a write lost,not applicable,3
+"xorl r32,r32",fault instead of the end,caught,3
+"xorl r32,r32",frame changed,caught,3
+"xorl r32,r32",one bit of rax,caught,3
+"xorl r32,r32",one bit of rsp,caught,3
+"xorl r32,r32",rip one too far,caught,3
+"xorq imm,r64",DF flipped,caught,3
+"xorq imm,r64",a defined flag flipped,caught,3
+"xorq imm,r64",a stray byte,caught,3
+"xorq imm,r64",a write lost,not applicable,3
+"xorq imm,r64",fault instead of the end,caught,3
+"xorq imm,r64",frame changed,caught,3
+"xorq imm,r64",one bit of rax,caught,3
+"xorq imm,r64",one bit of rsp,caught,3
+"xorq imm,r64",rip one too far,caught,3
+"xorq m64,r64",DF flipped,caught,3
+"xorq m64,r64",a defined flag flipped,caught,3
+"xorq m64,r64",a stray byte,caught,3
+"xorq m64,r64",a write lost,not applicable,3
+"xorq m64,r64",fault instead of the end,caught,3
+"xorq m64,r64",frame changed,caught,3
+"xorq m64,r64",one bit of rax,caught,3
+"xorq m64,r64",one bit of rsp,caught,3
+"xorq m64,r64",rip one too far,caught,3
+"xorq r64,r64",DF flipped,caught,3
+"xorq r64,r64",a defined flag flipped,caught,3
+"xorq r64,r64",a stray byte,caught,3
+"xorq r64,r64",a write lost,not applicable,3
+"xorq r64,r64",fault instead of the end,caught,3
+"xorq r64,r64",frame changed,caught,3
+"xorq r64,r64",one bit of rax,caught,3
+"xorq r64,r64",one bit of rsp,caught,3
+"xorq r64,r64",rip one too far,caught,3

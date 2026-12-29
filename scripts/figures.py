@@ -4,7 +4,7 @@
     scripts/figures.py            SVG, light and dark, into docs/img
     scripts/figures.py --png      also PNG of the light ones, with Chrome or Chromium
 """
-import csv, html, os, pathlib, shutil, subprocess, sys, tempfile
+import csv, html, json, os, pathlib, shutil, subprocess, sys, tempfile
 from collections import defaultdict
 
 W = pathlib.Path(__file__).resolve().parent.parent
@@ -41,11 +41,12 @@ def pairs():
               if r["status"] == "proved for all states"}
     norm = lambda f: f.replace(",", " ").replace("  ", " ").strip()
     proved = {norm(p) for p in proved}
+    kept = set(json.load(open(W / "results/undecided_preliminary.json")))
     out = {}
     for (f, v), c in n.items():
         if c["rattle_allows_more"] + c["conflict"]: s = "hole"
         elif norm(f) in proved: s = "proved"
-        elif 100 * c["not_compared"] >= c["cases"]: s = "undecided"
+        elif 100 * c["not_compared"] >= c["cases"] or f"{f} | {v}" in kept: s = "undecided"  # rule change C7
         else: s = "tested"
         out[f, v] = s
     return out
@@ -120,6 +121,27 @@ def cloud(c):
     return svg(1000, 456, "A local launcher puts one bundle in S3; new Intel and AMD EC2 machines fetch it, run, store results in S3 and terminate", b, c["bg"])
 
 
+def answers(c):
+    """The results on one card. Each row: number, what it counts, and the limit that belongs to it."""
+    import numbers_ as N
+    n = N.numbers()
+    rows = [("62,626", "instructions of Doppio's program, read the same way by both decoders", "every instruction in the file; 200 of 200 planted misreadings were reported", "s1"),
+            ("102", "of 171 instruction forms proved in Lean: Kraken allows whatever Rattle allows", "all register values and flags, one direction; two known kinds of state left out", "s1")]
+    if "chip_total" in n:
+        chips = [v for v in ("intel", "amd") if f"{v}_ran" in n]
+        rows.append((n["chip_total"], "cases run on " + " and ".join({"intel": "Intel", "amd": "AMD"}[v] for v in chips) + " chips: every result allowed by a model",
+                     f"{n['chip_outside']} fit Rattle only, all writes to read-only memory", "s3"))
+    rows += [(n["h1_answers"], f"comparisons of the two models, {n['h1_same_pct']}% identical", f"in {n['h1_more']} Kraken allows more, which is harmless; {n['h1_open']} did not finish; {n['holes']} are the bsrl case below", "s1"),
+             (str(n["hole_pairs"]), "form where Kraken forbids a result that Rattle allows: bsrl of zero, Intel rules", "Doppio's notes say its program never runs it with zero", "bad"),
+             (str(n["undecided"]), "of 340 form and vendor pairs still undecided", "1% or more of their cases were too large to finish", "none")]
+    b = [text(40, 50, "Doppio's processor model against a second one: the answers", c["ink"], 23, 600)]
+    for i, (big, what, limit, col) in enumerate(rows):
+        y = 78 + i * 74
+        b += [f'<path d="M40 {y}H960" stroke="{c["grid"]}"/>', f'<rect x="40" y="{y + 15}" width="6" height="44" rx="3" fill="{c[col]}"/>',
+              text(62, y + 49, big, c["ink"], 32, 600), text(250, y + 32, what, c["ink"], 16, 600), text(250, y + 55, limit, c["soft"], 14)]
+    return svg(1000, 78 + len(rows) * 74 + 16, "; ".join(f"{r[0]} {r[1]} ({r[2]})" for r in rows), b, c["bg"])
+
+
 def terminal(cmd, out):
     def draw(c):
         lines = ["$ " + cmd] + out.rstrip().split("\n")
@@ -161,7 +183,7 @@ def png(src, dst):
 if __name__ == "__main__":
     out = W / "docs/terminal-bsrl.txt"
     cmd, body = out.read_text().split("\n", 1)
-    figs = {"agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": cover}
+    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": cover}
     for name, f in figs.items():
         for m, c in MODES.items():
             if name in ("cover", "terminal-bsrl") and m == "dark": continue

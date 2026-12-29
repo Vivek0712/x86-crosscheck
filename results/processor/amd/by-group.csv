@@ -1,0 +1,5 @@
+processor,vendor,group,outcomes,both,only-kraken,only-rattle,neither,not-run,not-judged,outside-kraken,outside-kraken-but-it-refuses,other-outcome-on-repeat
+AMD EPYC 9R14 (25-17-1),amd,conflict,5200,0,0,5200,0,0,0,5200,0,0
+AMD EPYC 9R14 (25-17-1),amd,kraken-allows-more,206,206,0,0,0,0,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,not-compared,756,0,0,0,0,756,0,0,0,0
+AMD EPYC 9R14 (25-17-1),amd,same,162914,162914,0,0,0,0,0,0,0,0
