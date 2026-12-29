@@ -1,0 +1,16 @@
+$ ./try.py "0f bd c3" rax=0xffffffffffffffff rbx=0
+instruction   0f bd c3   bsr.32 eax, ebx
+before        rax=0xffffffffffffffff  rbx=0x0
+
+INTEL
+  kraken  allows no register change           cf=* pf=* af=* zf=1 sf=* of=*
+  rattle  allows no register change           cf=0 pf=* af=0 zf=1 sf=0 of=0
+          or     rax=0xffffffff               cf=0 pf=* af=0 zf=1 sf=0 of=0
+  -> CONFLICT: each model allows an outcome that the other forbids
+
+AMD
+  kraken  allows no register change           cf=* pf=* af=* zf=1 sf=* of=*
+  rattle  allows no register change           cf=* pf=* af=* zf=1 sf=* of=*
+  -> SAME: both models allow the same outcomes
+
+* = either value is allowed (each flag is shown on its own)

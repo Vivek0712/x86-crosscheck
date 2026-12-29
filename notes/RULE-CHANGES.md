@@ -25,3 +25,7 @@ No locked rule changed. After a small trial stopped with an error, `compare/gen_
 ## Set 2: 29 Dec 2026, after the preliminary results were seen
 - **C6 (H1), full read-back.** The release run reads back all mapped memory for every case, without `--fast`. Reason: planted errors K12 and K19 showed that `--fast` sees fewer stray writes (notes/HARNESS-BUGS.md, B1). Stricter.
 - **The 1% limit on not-compared cases stays.** 69 of 340 pairs are above it, all through unaligned accesses in the stratum `shape`. They are reported as undecided, not as supported.
+
+## 29 December 2026, after the preliminary sweep
+
+- **H3 is reported as refuted as written.** Each case set missed one or two of the 77 planted errors, so "100% caught" fails for each set alone. The union catching all 77 is reported beside it and does not change the verdict.

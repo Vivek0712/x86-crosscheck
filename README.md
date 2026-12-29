@@ -14,7 +14,23 @@
 </picture>
 
 > [!NOTE]
-> **No results yet.** The rules and hypotheses are fixed. The comparison is being built, and this page will not show a number before it has been checked.
+> **Preliminary results.** The full-size run and an independent review are in progress, and numbers here may change. Every change to the rules is dated in [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md).
+
+## Results so far
+
+- **The decoders agree** on all 62,626 instructions of Doppio's program.
+- **102 of 171 forms are proved:** for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
+- **One form has a possible hole:** `bsrl` with a zero input, under Intel's rules. Doppio's notes say its program never does this, and Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
+- **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/agreement-dark.svg">
+  <img alt="Map of 340 form and vendor pairs: 203 proved and tested, 67 tested, 69 undecided, 1 possible hole" src="docs/img/agreement-light.svg">
+</picture>
+
+The one possible hole, in one command:
+
+<img alt="Terminal: try.py shows that Rattle allows a cleared upper half after bsrl of zero on Intel, and Kraken does not" src="docs/img/terminal-bsrl-light.svg">
 
 ## The question
 
@@ -42,23 +58,39 @@ Each hypothesis has a threshold and a way to refute it, fixed before the main co
 
 | | Hypothesis | Refuted by | Status |
 |---|---|---|---|
-| **H1** | Kraken covers Rattle on every form | one outcome Rattle allows and Kraken forbids | pending |
-| **H2** | Doppio's decoder and Rattle's agree on Doppio's real binary | one instruction read differently | pending |
-| **H3** | The harness catches every planted error | one planted error missed | pending |
+| **H1** | Kraken covers Rattle on every form | one outcome Rattle allows and Kraken forbids | **refuted** by `bsrl` of zero on Intel; 69 other pairs undecided |
+| **H2** | Doppio's decoder and Rattle's agree on Doppio's real binary | one instruction read differently | supported |
+| **H3** | The harness catches every planted error | one planted error missed | **refuted**: each of three case sets missed 1 or 2 of 77; together they caught all 77 |
 | **H4** | Building Rattle on a newer Lean changed no result | one result that differs | pending |
-| **H5** | The cases reach inputs that Doppio's own processor test leaves out | one listed input class not reached | pending |
+| **H5** | The cases reach inputs that Doppio's own processor test leaves out | one listed input class not reached | supported |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/detection-dark.svg">
+  <img alt="Line chart: with 300 cases for each form, the tests catch 76 of 77 planted errors" src="docs/img/detection-light.svg">
+</picture>
+
+Two differences were placed outside H1 before any case ran, because they follow from how Doppio uses Kraken: writes to read-only memory, and accesses to invalid addresses. They are in every results table. [notes/HARNESS-BUGS.md](notes/HARNESS-BUGS.md) lists the known faults of our own harness.
 
 ## Check it yourself
 
-What works today: fetch both models at the pinned commits.
+You need Python 3, git, a C compiler and [Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) on your `PATH`.
 
 ```sh
 git clone https://github.com/Vivek0712/x86-crosscheck
 cd x86-crosscheck
-scripts/fetch-models.sh
+scripts/fetch-models.sh                               # both models and Doppio's program, pinned and hash-checked
+scripts/build.sh                                      # builds both models and the harness, about 5 minutes
+./try.py "0f bd c3" rax=0xffffffffffffffff rbx=0      # ask both models about one instruction
 ```
 
-A single command that reruns every case, proof and control comes with the results, together with one that takes any instruction and starting state and shows what each model allows.
+| To check | Run |
+|---|---|
+| the proofs | `proofs/check.sh` |
+| the decoders on Doppio's program | `python3 compare/decode_all.py` |
+| the comparison | `python3 compare/sweep.py --read-all --main 1000`, then `python3 compare/sweep_table.py` |
+| the planted errors | `planted/run_planted.sh` |
+| your own processor | [cpu/README.md](cpu/README.md) |
+| all of it on a new cloud machine | [cloud/](cloud) |
 
 **Found a case where we are wrong?** That is the most useful thing you can send. Open a [counterexample](.github/ISSUE_TEMPLATE/counterexample.yml).
 
@@ -78,8 +110,13 @@ A single command that reruns every case, proof and control comes with the result
 | [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md) | Every change to the rules, with its time and reason |
 | [notes/PRIOR-ART.md](notes/PRIOR-ART.md) | Earlier work, usable test sets, and how independent the models are |
 | [harness/Common.lean](harness/Common.lean) | The comparison itself, which imports neither model |
+| [compare/](compare) | Case generators, the sweep and the decoder comparison |
+| [planted/](planted) | The errors planted to test the tests |
+| [cpu/](cpu) | Runs the same cases on a real processor |
 | [proofs/](proofs) | Theorems over both models |
+| [results/](results) | Tables and raw records |
 | [cloud/](cloud) | The scripts that run a job on a fresh machine |
+| [scripts/figures.py](scripts/figures.py) | Draws every figure from `results/` |
 
 ## Pinned versions
 
@@ -90,5 +127,7 @@ A single command that reruns every case, proof and control comes with the result
 | [Rattle](https://github.com/anthropics/rattle) x86 model | `3237c14` | Apache-2.0 |
 
 ## Licence and citation
+
+Built with Claude, an AI model from Anthropic, which also publishes Rattle. The proofs are checked by Lean and everything else can be rerun.
 
 Apache-2.0. See [NOTICE](NOTICE) for the parts that come from other projects and [CITATION.cff](CITATION.cff) to cite this work. This project is not affiliated with the authors of Doppio, Kraken or Rattle.
