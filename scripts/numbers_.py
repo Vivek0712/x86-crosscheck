@@ -22,6 +22,7 @@ def numbers():
             out |= {f"{v}_ran": f(ran), f"{v}_both": f(r["both"]), f"{v}_only_rattle": f(r["only-rattle"]), f"{v}_only_kraken": f(r["only-kraken"]),
                     f"{v}_neither": f(r["neither"]), f"{v}_forms": r["forms_judged"], f"{v}_planted": f(r["planted_caught"])}
             out["chip_total"] = f(int(out["chip_total"].replace(",", "")) + ran) if "chip_total" in out else f(ran)
+    if 'chip_total' in out: out['chip_neither'] = f(sum(int(out[f'{v}_neither'].replace(',', '')) for v in ('intel', 'amd') if f'{v}_ran' in out))
     if 'chip_total' in out: out['chip_outside'] = f(sum(int(out[f'{v}_only_rattle'].replace(',', '')) for v in ('intel', 'amd') if f'{v}_ran' in out))
     return out
 

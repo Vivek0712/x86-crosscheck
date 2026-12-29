@@ -125,20 +125,19 @@ def answers(c):
     """The results on one card. Each row: number, what it counts, and the limit that belongs to it."""
     import numbers_ as N
     n = N.numbers()
-    rows = [("62,626", "instructions of Doppio's program, read the same way by both decoders", "every instruction in the file; 200 of 200 planted misreadings were reported", "s1"),
-            ("102", "of 171 forms (all without memory operands) proved in Lean: Kraken covers Rattle", "all register values and flags, one direction; two known kinds of state left out", "s1")]
-    if "chip_total" in n:
-        chips = [v for v in ("intel", "amd") if f"{v}_ran" in n]
-        rows.append((n["chip_total"], "cases run on " + " and ".join({"intel": "Intel", "amd": "AMD"}[v] for v in chips) + " chips: every result allowed by a model",
-                     f"{n['chip_outside']} fit Rattle only, all writes to read-only memory", "s3"))
-    rows += [(n["h1_answers"], f"comparisons of the two models, {n['h1_same_pct']}% with the same answer", f"in {n['h1_more']} Kraken allows more, which is harmless; {n['h1_open']} did not finish; {n['holes']} are the bsrl case below", "s1"),
-             (str(n["hole_pairs"]), "form where Kraken forbids a result that Rattle allows: bsrl of zero, Intel rules", "documented by Intel for some older chips; Doppio's program never runs it with zero", "bad"),
-             (str(n["undecided"]), "of 340 form and vendor pairs still undecided", "1% or more of their cases were too large to finish", "none")]
-    b = [text(40, 50, "Doppio's processor model against a second one: the answers", c["ink"], 23, 600)]
+    chips = "chip_total" in n
+    rows = [("1 gap", "found in Kraken, and Doppio never hits it", "bsrl with a zero input; Intel documents the missing result for some older chips", "bad"),
+            ("100%", "of Doppio's instructions are read the same way by both models", "62,626 of 62,626", "s1"),
+            ("102 of 171", "instruction forms are proved: Kraken allows everything Rattle allows", "all without memory operands; every register value and flag, two listed exceptions", "s1")]
+    if chips:
+        rows.append((n["chip_neither"], "chip results fell outside both models", f"{n['chip_total']} runs on Intel and AMD; Kraken does not allow {n['chip_outside']}, all writes to read-only memory", "s3"))
+    rows += [(f"{n['h1_same_pct']}%", "of model comparisons gave the same answer", f"of {n['h1_answers']}; in {n['h1_more']} Kraken allows more, {n['h1_open']} did not finish, {n['holes']} are the gap", "s1"),
+             (f"{n['undecided']} of 340", "form and vendor pairs are still undecided", "1% or more of their cases did not finish, all of them memory accesses", "none")]
+    b = [text(40, 50, "What the check of Doppio's CPU model found", c["ink"], 23, 600)]
     for i, (big, what, limit, col) in enumerate(rows):
         y = 78 + i * 74
         b += [f'<path d="M40 {y}H960" stroke="{c["grid"]}"/>', f'<rect x="40" y="{y + 15}" width="6" height="44" rx="3" fill="{c[col]}"/>',
-              text(62, y + 49, big, c["ink"], 32, 600), text(250, y + 32, what, c["ink"], 16, 600), text(250, y + 55, limit, c["soft"], 14)]
+              text(62, y + 48, big, c["ink"], 30, 600), text(250, y + 32, what, c["ink"], 16, 600), text(250, y + 55, limit, c["soft"], 14)]
     return svg(1000, 78 + len(rows) * 74 + 16, "; ".join(f"{r[0]} {r[1]} ({r[2]})" for r in rows), b, c["bg"])
 
 
@@ -166,16 +165,16 @@ def poster(w, h, name):
         sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{Y(y)}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
         b += [sp(64, 82, "A CHECK FROM DOPPIO'S NEXT-STEPS LIST", "#ffb648", 18, 700, 2),
               f'<rect x="892" y="{Y(54)}" width="244" height="38" rx="19" fill="none" stroke="#7fc4ff" stroke-width="2"/>', sp(1014, 54 + 24.5 / k, "INDEPENDENT CHECK", "#a9d7ff", 15, 700, 1.5, "middle"),
-              sp(61, 176, "How I tested AWS Doppio's", "#ffffff", 72, 800, -2), sp(61, 254, "CPU model with Anthropic's Rattle", "url(#t)", 62, 800, -2)]
-        tiles = [("62,626", "instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"), (str(102), "instruction forms", "proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"),
-                 (n["chip_total"], "runs on real Intel", "and AMD chips", "#ffb21f", "#e08600", "#241500"), ("1", "gap between models,", "never hit by Doppio", "#17283c", "#101d2d", "#ffffff")]
+              sp(61, 176, "AWS Doppio's CPU model,", "#ffffff", 66, 800, -2), sp(61, 252, "checked with Anthropic's Rattle", "url(#t)", 66, 800, -2)]
+        tiles = [("1 gap", "found, and Doppio", "never hits it", "#ffb21f", "#e08600", "#241500"), ("100%", "of instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"),
+                 ("102", "of 171 instruction", "forms proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"), (n["chip_neither"], "Intel or AMD results", "outside both models", "#17283c", "#101d2d", "#ffffff")]
         for i, (big, l1, l2, a, z, ink) in enumerate(tiles):
             x = 64 + i * 270
             b += [f'<defs><linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs>',
                   f'<rect x="{x}" y="{Y(310)}" width="256" height="{Y(200)}" rx="22" fill="url(#t{i})"' + (' stroke="#3a5674" stroke-width="1.5"' if i == 3 else "") + "/>",
                   sp(x + 24, 398, big, ink, 58, 800, -1.5), sp(x + 24, 446, l1, ink, 20, 600), sp(x + 24, 474, l2, ink, 20, 600)]
         b += [sp(64, 612, "Vivek Raja", "#ffffff", 22, 700), sp(182, 612, "AWS AI Hero", "#9fb3c8", 18, 400), sp(1136, 612, "Kraken against Rattle, on Amazon EC2", "#9fb3c8", 17, 400, 0, "end")]
-        return svg(w, h, "How I tested AWS Doppio's CPU model with Anthropic's Rattle: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
+        return svg(w, h, "AWS Doppio's CPU model, checked with Anthropic's Rattle: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
     return draw
 
 

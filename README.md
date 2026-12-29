@@ -23,10 +23,10 @@
   <img alt="The results on one card, each with its limit" src="docs/img/answers-light.svg">
 </picture>
 
+- **One gap in Kraken, and Doppio never hits it:** `bsrl` with a zero input, under Intel's rules. [Intel's manual](https://cdrdv2.intel.com/v1/dl/getContent/671199) (volume 2A, page 3-109, note 1) says some older processors behave as Rattle allows. Doppio is not affected: its program has four `bsrl`, and [at each the input is never zero](notes/REVIEW.md#claim-3-bsrl-of-zero-in-doppio). Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
 - **The decoders agree** on all 62,626 instructions of Doppio's program.
 - **102 of 171 forms are proved,** those without a memory operand: for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
 - **On real chips, no result fell outside both models:** the same 168,320 cases ran on an Intel Xeon Platinum 8488C and an AMD EPYC 9R14. 5,200 results on each fit Rattle only. All are writes to read-only memory, which [Doppio's README](https://github.com/leanprover/doppio#what-you-trust) leaves out of its description on purpose, because such a write ends the process.
-- **One form has a possible hole:** `bsrl` with a zero input, under Intel's rules. [Intel's manual](https://cdrdv2.intel.com/v1/dl/getContent/671199) (volume 2A, page 3-109, note 1) says some older processors behave as Rattle allows. Doppio is not affected: its program has four `bsrl`, and [at each the input is never zero](notes/REVIEW.md#claim-3-bsrl-of-zero-in-doppio). Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
 - **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish.
 
 <picture>
