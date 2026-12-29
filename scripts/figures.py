@@ -56,7 +56,7 @@ def agreement(c):
     st = pairs(); forms = sorted({f for f, _ in st})
     order = ["proved", "tested", "undecided", "hole"]
     name = {"proved": "Proved for every input, and tested", "tested": "Tested, no possible hole found",
-            "undecided": "Undecided: 1% or more of the cases too large to finish", "hole": "Possible hole found"}
+            "undecided": "Undecided: too many memory cases did not finish", "hole": "Possible hole found"}
     col = {"proved": c["s1"], "tested": c["tint"], "undecided": c["none"], "hole": c["bad"]}
     count = {k: sum(v == k for v in st.values()) for k in order}
     b = [text(40, 48, "One square for each instruction form", c["ink"], 22, 600),
@@ -132,7 +132,7 @@ def answers(c):
     if chips:
         rows.append((n["chip_neither"], "chip results fell outside both models", f"{n['chip_total']} runs on Intel and AMD; Kraken does not allow {n['chip_outside']}, all writes to read-only memory", "s3"))
     rows += [(f"{n['h1_same_pct']}%", "of model comparisons gave the same answer", f"of {n['h1_answers']}; in {n['h1_more']} Kraken allows more, {n['h1_open']} did not finish, {n['holes']} are the gap", "s1"),
-             (f"{n['undecided']} of 340", "form and vendor pairs are still undecided", "1% or more of their cases did not finish, all of them memory accesses", "none")]
+             (f"{n['undecided']} of 340", "form and vendor pairs are still undecided", "some of their memory cases were too large to finish", "none")]
     b = [text(40, 50, "What the check of Doppio's CPU model found", c["ink"], 23, 600)]
     for i, (big, what, limit, col) in enumerate(rows):
         y = 78 + i * 74
