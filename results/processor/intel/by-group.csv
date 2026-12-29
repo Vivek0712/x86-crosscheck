@@ -1,0 +1,5 @@
+processor,vendor,group,outcomes,both,only-kraken,only-rattle,neither,not-run,not-judged,outside-kraken,outside-kraken-but-it-refuses,other-outcome-on-repeat
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,conflict,5764,564,0,5200,0,0,0,5200,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,kraken-allows-more,2948,2948,0,0,0,0,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,not-compared,756,0,0,0,0,756,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,same,159608,159608,0,0,0,0,0,0,0,0

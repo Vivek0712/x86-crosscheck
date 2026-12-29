@@ -23,7 +23,9 @@
  "outside-kraken-but-it-refuses": 0,
  "other-outcome-on-repeat": 0,
  "forms_judged": 170,
- "forms_never_judged": 1,
+ "forms_never_judged": [
+  "syscall -"
+ ],
  "planted_caught": 4149,
  "planted_missed": 0,
  "planted_not_applicable": 441

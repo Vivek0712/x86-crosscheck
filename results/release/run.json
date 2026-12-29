@@ -1,0 +1,51 @@
+{
+ "name": "release",
+ "options": [
+  "--main",
+  "10000"
+ ],
+ "read_all": true,
+ "jobs": 4,
+ "seconds_generate": 44.4,
+ "seconds_run": 1290.1,
+ "system": "Linux x86_64",
+ "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "sources_sha256": {
+  "harness/Common.lean": "180983bf8419bb5ed9dfe96298c8dc565ee3efa5511c749d1cdf2a45a3c1b59c",
+  "harness/DoppioDecode.lean": "228bca372bfc3e6ba46b4f99b70c3e2e95e0810e01b47595086b20338ead95f6",
+  "harness/KrakenSide.lean": "992f052e89b89f72a71d295ee4e39f443b29e83bdb4ecae1de0de87247b362e5",
+  "harness/RattleSide.lean": "f287e142d98696f5839c8fb31d20498bb4239f5f2fa7217f8ba733349cb7d4e3",
+  "harness/Run.lean": "ca79896ea9cf6c95661468bd6c1f3a53ad9901f480737564951962d2673c24b0",
+  "compare/gen_sweep.py": "04eafd60d652d9081c6d82db7a04370b879a5dbcc6ba2207a939c2100c834d92",
+  "compare/x86enc.py": "07eb91623c3feba0ab9bd7cbd5d523a5c00a234b992cde9b114fd08ec2b2e275",
+  "notes/FORMS.tsv": "fa7654f676d878130866ca048f88dd23891873bd6bd02d17bdb9be7ffafbb0ec"
+ },
+ "parts": [
+  {
+   "cases": 456669,
+   "cases_sha256": "2325166f66b4ded8522ba7155fb2feece8d69b65454ef9e7e06b4872bd76a8ee",
+   "records_sha256": "4e4ad28248af433ab9461d3784e1e1823bd5a85cbb3db3f5748cd9735dcc6cbb",
+   "counts": "same 895672, kraken-allows-more 5554, rattle-allows-more 19, conflict 6080, not-compared 6013, unreadable lines 0"
+  },
+  {
+   "cases": 456669,
+   "cases_sha256": "21606bc3b71b7c3ec30b461f00e41bd83db52086d893df2c6857fd789f6cd551",
+   "records_sha256": "b7117c3241b4ab3061a051a2ea9a1d8c114295bb3444db2a753c2a9ef4f69406",
+   "counts": "same 895726, kraken-allows-more 5552, rattle-allows-more 14, conflict 6033, not-compared 6013, unreadable lines 0"
+  },
+  {
+   "cases": 456669,
+   "cases_sha256": "86971a49429b935a7cabe217c37218946170c8977a53312ad97d2e89659e7513",
+   "records_sha256": "c27d8ea32a51c1396e79b3cdf38cd1df0199c78beadac968c4cfbeab72e9cc94",
+   "counts": "same 895752, kraken-allows-more 5553, rattle-allows-more 23, conflict 5997, not-compared 6013, unreadable lines 0"
+  },
+  {
+   "cases": 456669,
+   "cases_sha256": "31d45bc91bce0225f7b68bb3585f93305aadb4b8c460ecbb9c79887ae5dd034a",
+   "records_sha256": "2b5a85e42da3b0ba41a245bd123d237ac432bbc2a75b7836fe5051bcd19f6d24",
+   "counts": "same 895648, kraken-allows-more 5564, rattle-allows-more 18, conflict 6095, not-compared 6013, unreadable lines 0"
+  }
+ ],
+ "read_back_sample": 1992,
+ "read_back_equal": true
+}

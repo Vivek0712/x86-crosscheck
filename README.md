@@ -3,7 +3,7 @@
 <p align="center"><b>Do two formal models of x86-64 agree on the instructions a verified program depends on?</b></p>
 
 <p align="center">
-<img alt="status: in progress" src="https://img.shields.io/badge/status-in_progress-bf8700">
+<img alt="status: results out" src="https://img.shields.io/badge/status-results_out-1a7f37">
 <img alt="Lean 4.37.0" src="https://img.shields.io/badge/Lean-4.37.0-0969da">
 <a href="LICENSE"><img alt="licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache_2.0-59636e"></a>
 </p>
@@ -14,9 +14,9 @@
 </picture>
 
 > [!NOTE]
-> **Preliminary results.** The full-size run and an independent review are in progress, and numbers here may change. Every change to the rules is dated in [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md).
+> **Results of 29 December 2026.** The full-size run is done and every claim has been through one [adversarial review](notes/REVIEW.md) by a separate AI agent. H4 is still open. Every change to the rules is dated in [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md).
 
-## Results so far
+## Results
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/answers-dark.svg">
@@ -27,7 +27,7 @@
 - **The decoders agree** on all 62,626 instructions of Doppio's program.
 - **102 of 171 forms are proved,** those without a memory operand: for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
 - **On real chips, no result fell outside both models:** the same 168,320 cases ran on an Intel Xeon Platinum 8488C and an AMD EPYC 9R14. 5,200 results on each fit Rattle only. All are writes to read-only memory, which [Doppio's README](https://github.com/leanprover/doppio#what-you-trust) leaves out of its description on purpose, because such a write ends the process.
-- **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish.
+- **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish. In the release run their share fell below our 1% limit only because there were more easy cases, so [rule C7](notes/RULE-CHANGES.md) keeps them undecided.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/agreement-dark.svg">
@@ -93,7 +93,7 @@ scripts/build.sh                                      # builds both models and t
 |---|---|
 | the proofs | `proofs/check.sh` |
 | the decoders on Doppio's program | `python3 compare/decode_all.py` |
-| the comparison | `python3 compare/sweep.py --read-all --main 1000`, then `python3 compare/sweep_table.py` |
+| the comparison | `python3 compare/sweep.py --name release --read-all --main 10000`, then `python3 compare/sweep_table.py release` (22 minutes on 4 threads) |
 | the planted errors | `planted/run_planted.sh` |
 | your own processor | [cpu/README.md](cpu/README.md) |
 | all of it on a new cloud machine | [cloud/](cloud) |

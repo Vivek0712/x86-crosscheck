@@ -1,6 +1,6 @@
 # Findings log
 
-Kept as findings arrive. Nothing here is final until the review stage has tried to break it.
+Reviewed on 29 December 2026 (`notes/REVIEW.md`).
 
 ## F1. `bsrl` with a zero source, Intel (seen 29 Dec 2026, in hand-made smoke cases)
 
@@ -30,3 +30,8 @@ Kept as findings arrive. Nothing here is final until the review stage has tried 
 ## F4. Kraken's issue 375 against this comparison
 
 Checked item by item in `notes/REVIEW.md`, claim 7. `bsr` of zero (KB-17) is on that list, so F1 is not new. We see it for the 32-bit form only, because for the 64-bit form both models make the same choice. KB-27 (state changed before a faulting store) cannot be seen here, because the state at a fault is not compared. The other x86-64 items do not concern Doppio's forms or make no difference in the way Doppio uses Kraken.
+
+## F5. The release run (OBSERVED, 29 December 2026)
+
+1,826,676 cases, 10,000 random ones for each form, all mapped memory read back, on an m7i.xlarge. In the strata that count for H1: 3,590,040 comparisons, 3,563,780 the same, 22,127 where Kraken allows more, 3,540 not finished, 593 conflicts. All 593 are F1. Without rule C7 no pair would be above the 1% limit any more, although the same 3,540 comparisons are unfinished as in the preliminary run.
+Not in this run: `popq` with the stack pointer at the very top of memory (`notes/HARNESS-BUGS.md`).

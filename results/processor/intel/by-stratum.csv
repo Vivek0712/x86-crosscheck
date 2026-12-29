@@ -1,0 +1,7 @@
+processor,vendor,stratum,outcomes,both,only-kraken,only-rattle,neither,not-run,not-judged,outside-kraken,outside-kraken-but-it-refuses,other-outcome-on-repeat
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,bsr-zero,2000,2000,0,0,0,0,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,divide,4000,4000,0,0,0,0,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,main,129276,128520,0,0,0,756,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,rights,5200,0,0,5200,0,0,0,5200,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,rip,15000,15000,0,0,0,0,0,0,0,0
+Intel(R) Xeon(R) Platinum 8488C (6-143-8),intel,unmapped,13600,13600,0,0,0,0,0,0,0,0
