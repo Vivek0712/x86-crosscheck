@@ -14,6 +14,8 @@
 </picture>
 
 > [!NOTE]
+> **Read the article:** [Checking Kraken, the CPU Model in AWS's Doppio, Against Anthropic's Rattle](https://builder.aws.com/content/3O8dj19m9CjNqcSbEAiPeLqUtZ9/checking-kraken-the-cpu-model-in-awss-doppio-against-anthropics-rattle) on AWS Builder Center.
+>
 > **Results of 29 December 2026.** The full-size run is done and every claim has been through one [adversarial review](notes/REVIEW.md) by a separate AI agent. H4 is still open. Every change to the rules is dated in [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md).
 
 ## Results
