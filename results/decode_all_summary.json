@@ -1,0 +1,24 @@
+{
+ "binary_sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+ "instructions": 62626,
+ "distinct_encodings": 17662,
+ "stops": [],
+ "forms": 171,
+ "forms_equal_to_FORMS.tsv": true,
+ "verdicts": {
+  "amd: same": 62626,
+  "intel: same": 62626
+ },
+ "planted": 200,
+ "planted_seed": 20261229,
+ "planted_reported": 200,
+ "planted_by_kind": {
+  "condition: meaning": 48,
+  "displacement: meaning": 44,
+  "immediate: meaning": 116,
+  "length: length": 26,
+  "register: meaning": 86,
+  "width: meaning": 78,
+  "width: only-doppio": 2
+ }
+}

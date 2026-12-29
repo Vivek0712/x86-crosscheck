@@ -1,0 +1,172 @@
+mnemonic,operands,status,theorem,uses,encodings_in_binary,note
+adcq,"imm,r64",proved for all states,adcq_imm_r64,40,4,"all states, registers and immediates, from bytes"
+adcq,"m64,r64",not attempted,,5,,memory operand
+adcq,"r64,m64",not attempted,,1,,memory operand
+adcq,"r64,r64",proved for all states,adcq_r64_r64,2,2,"all states, registers and immediates, from bytes"
+addl,"imm,m32",not attempted,,65,,memory operand
+addl,"imm,r32",proved for all states,addl_imm_r32,86,29,"all states, registers and immediates, from bytes"
+addl,"r32,m32",not attempted,,2,,memory operand
+addl,"r32,r32",proved for all states,addl_r32_r32,13,4,"all states, registers and immediates, from bytes"
+addq,"imm,m64",not attempted,,139,,memory operand
+addq,"imm,r64",proved for all states,addq_imm_r64,1662,205,"all states, registers and immediates, from bytes"
+addq,"m64,r64",not attempted,,245,,memory operand
+addq,"r64,m64",not attempted,,24,,memory operand
+addq,"r64,r64",proved for all states,addq_r64_r64,592,94,"all states, registers and immediates, from bytes"
+addw,"imm,r16",proved for all states,addw_imm_r16,77,2,"all states, registers and immediates, from bytes"
+andb,"imm,m8",not attempted,,3,,memory operand
+andl,"imm,r32",proved for all states,andl_imm_r32,363,79,"all states, registers and immediates, from bytes"
+andl,"m32,r32",not attempted,,1,,memory operand
+andl,"r32,m32",not attempted,,2,,memory operand
+andl,"r32,r32",proved for all states,andl_r32_r32,6,5,"all states, registers and immediates, from bytes"
+andq,"imm,r64",proved for all states,andq_imm_r64,168,34,"all states, registers and immediates, from bytes"
+andq,"m64,r64",not attempted,,146,,memory operand
+andq,"r64,r64",proved for all states,andq_r64_r64,198,9,"all states, registers and immediates, from bytes"
+bsrl,"r32,r32",proved for all states,bsrl_r32_r32,4,1,"all states, registers and immediates, from bytes; except a zero source under a profile that may clear the upper half (difference 1)"
+bsrq,"r64,r64",proved for all states,bsrq_r64_r64,82,8,"all states, registers and immediates, from bytes"
+bswapl,r32,proved for all states,bswapl_r32,4,1,"all states, registers and immediates, from bytes"
+bswapq,r64,proved for all states,bswapq_r64,49,3,"all states, registers and immediates, from bytes"
+callq,label,not attempted,,3219,,uses the stack in memory
+cmovael,"r32,r32",proved for all states,cmovael_r32_r32,33,3,"all states, registers and immediates, from bytes"
+cmovaeq,"r64,r64",proved for all states,cmovaeq_r64_r64,2,2,"all states, registers and immediates, from bytes"
+cmoval,"r32,r32",proved for all states,cmoval_r32_r32,7,5,"all states, registers and immediates, from bytes"
+cmovaq,"r64,r64",proved for all states,cmovaq_r64_r64,48,12,"all states, registers and immediates, from bytes"
+cmovbl,"m32,r32",not attempted,,77,,memory operand
+cmovbl,"r32,r32",proved for all states,cmovbl_r32_r32,209,21,"all states, registers and immediates, from bytes"
+cmovbq,"r64,r64",proved for all states,cmovbq_r64_r64,31,9,"all states, registers and immediates, from bytes"
+cmovel,"r32,r32",proved for all states,cmovel_r32_r32,3,3,"all states, registers and immediates, from bytes"
+cmoveq,"m64,r64",not attempted,,1,,memory operand
+cmoveq,"r64,r64",proved for all states,cmoveq_r64_r64,1,1,"all states, registers and immediates, from bytes"
+cmovnel,"r32,r32",proved for all states,cmovnel_r32_r32,1,1,"all states, registers and immediates, from bytes"
+cmovneq,"r64,r64",proved for all states,cmovneq_r64_r64,3,2,"all states, registers and immediates, from bytes"
+cmpb,"imm,m8",not attempted,,909,,memory operand
+cmpb,"imm,r8",proved for all states,cmpb_imm_r8,438,28,"all states, registers and immediates, from bytes"
+cmpb,"m8,r8",not attempted,,17,,memory operand
+cmpb,"r8,m8",not attempted,,20,,memory operand
+cmpb,"r8,r8",proved for all states,cmpb_r8_r8,3,2,"all states, registers and immediates, from bytes"
+cmpl,"imm,m32",not attempted,,273,,memory operand
+cmpl,"imm,r32",proved for all states,cmpl_imm_r32,1239,219,"all states, registers and immediates, from bytes"
+cmpl,"m32,r32",not attempted,,353,,memory operand
+cmpl,"r32,m32",not attempted,,173,,memory operand
+cmpl,"r32,r32",proved for all states,cmpl_r32_r32,337,65,"all states, registers and immediates, from bytes"
+cmpq,"imm,m64",not attempted,,217,,memory operand
+cmpq,"imm,r64",proved for all states,cmpq_imm_r64,359,152,"all states, registers and immediates, from bytes"
+cmpq,"m64,r64",not attempted,,943,,memory operand
+cmpq,"r64,m64",not attempted,,408,,memory operand
+cmpq,"r64,r64",proved for all states,cmpq_r64_r64,853,112,"all states, registers and immediates, from bytes"
+cmpw,"imm,m16",not attempted,,93,,memory operand
+cmpw,"imm,r16",proved for all states,cmpw_imm_r16,11,2,"all states, registers and immediates, from bytes"
+cmpw,"r16,m16",not attempted,,147,,memory operand
+cmpw,"r16,r16",proved for all states,cmpw_r16_r16,77,3,"all states, registers and immediates, from bytes"
+decq,m64,not attempted,,7,,memory operand
+decq,r64,proved for all states,decq_r64,81,10,"all states, registers and immediates, from bytes"
+divl,r32,proved for all states,divl_r32,1,1,"all states, registers and immediates, from bytes"
+divq,r64,proved for all states,divq_r64,8,4,"all states, registers and immediates, from bytes"
+imull,"imm,r32,r32",proved for all states,imull_imm_r32_r32,18,6,"all states, registers and immediates, from bytes"
+imulq,"imm,m64,r64",not attempted,,6,,memory operand
+imulq,"imm,r64,r64",proved for all states,imulq_imm_r64_r64,362,81,"all states, registers and immediates, from bytes"
+imulq,"m64,r64",not attempted,,24,,memory operand
+imulq,"r64,r64",proved for all states,imulq_r64_r64,276,35,"all states, registers and immediates, from bytes"
+incq,r64,proved for all states,incq_r64,78,11,"all states, registers and immediates, from bytes"
+ja,label,proved for all states,ja_label,436,374,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jae,label,proved for all states,jae_label,654,416,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jb,label,proved for all states,jb_label,787,641,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jbe,label,proved for all states,jbe_label,364,119,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+je,label,proved for all states,je_label,3610,1162,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jg,label,proved for all states,jg_label,2,2,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jge,label,proved for all states,jge_label,12,12,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jl,label,proved for all states,jl_label,17,7,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jle,label,proved for all states,jle_label,9,5,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jmp,label,proved for all states,jmp_label,2635,1205,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jne,label,proved for all states,jne_label,3139,1409,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+jns,label,proved for all states,jns_label,15,15,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+js,label,proved for all states,js_label,26,19,"all states, registers and immediates, from bytes; except a target that is not canonical (difference 2)"
+leal,"m32,r32",partly,leal_m32_r32,167,41,"all states, any address from the decoded instruction; from bytes any distance, but only the choices of registers in the binary"
+leaq,"m64,r64",partly,leaq_m64_r64,1746,765,"all states, any address from the decoded instruction; from bytes any distance, but only the choices of registers in the binary"
+movabsq,"imm64,r64",proved for all states,movabsq_imm64_r64,1091,256,"all states, registers and immediates, from bytes"
+movb,"imm,m8",not attempted,,15,,memory operand
+movb,"m8,r8",not attempted,,1,,memory operand
+movb,"r8,m8",not attempted,,32,,memory operand
+movl,"imm,m32",not attempted,,197,,memory operand
+movl,"imm,r32",proved for all states,movl_imm_r32,968,223,"all states, registers and immediates, from bytes"
+movl,"m32,r32",not attempted,,4577,,memory operand
+movl,"r32,m32",not attempted,,1140,,memory operand
+movl,"r32,r32",proved for all states,movl_r32_r32,2446,118,"all states, registers and immediates, from bytes"
+movq,"imm,m64",not attempted,,412,,memory operand
+movq,"imm,r64",proved for all states,movq_imm_r64,37,11,"all states, registers and immediates, from bytes"
+movq,"m64,r64",not attempted,,3505,,memory operand
+movq,"r64,m64",not attempted,,2369,,memory operand
+movq,"r64,r64",proved for all states,movq_r64_r64,3230,160,"all states, registers and immediates, from bytes"
+movslq,"m32,r64",not attempted,,23,,memory operand
+movw,"imm,m16",not attempted,,8,,memory operand
+movw,"r16,m16",not attempted,,5,,memory operand
+movw,"r16,r16",proved for all states,movw_r16_r16,77,3,"all states, registers and immediates, from bytes"
+movzbl,"m8,r32",not attempted,,469,,memory operand
+movzbl,"r8,r32",proved for all states,movzbl_r8_r32,12,5,"all states, registers and immediates, from bytes"
+movzwl,"m16,r32",not attempted,,141,,memory operand
+movzwl,"r16,r32",proved for all states,movzwl_r16_r32,41,19,"all states, registers and immediates, from bytes"
+mulq,m64,not attempted,,63,,memory operand
+mulq,r64,proved for all states,mulq_r64,17,5,"all states, registers and immediates, from bytes"
+negl,r32,proved for all states,negl_r32,41,1,"all states, registers and immediates, from bytes"
+negq,r64,proved for all states,negq_r64,45,7,"all states, registers and immediates, from bytes"
+notl,r32,proved for all states,notl_r32,2,2,"all states, registers and immediates, from bytes"
+notq,r64,proved for all states,notq_r64,14,6,"all states, registers and immediates, from bytes"
+orl,"imm,r32",proved for all states,orl_imm_r32,59,36,"all states, registers and immediates, from bytes"
+orl,"m32,r32",not attempted,,17,,memory operand
+orl,"r32,m32",not attempted,,31,,memory operand
+orl,"r32,r32",proved for all states,orl_r32_r32,129,24,"all states, registers and immediates, from bytes"
+orq,"imm,m64",not attempted,,1,,memory operand
+orq,"imm,r64",proved for all states,orq_imm_r64,22,17,"all states, registers and immediates, from bytes"
+orq,"m64,r64",not attempted,,48,,memory operand
+orq,"r64,m64",not attempted,,5,,memory operand
+orq,"r64,r64",proved for all states,orq_r64_r64,275,61,"all states, registers and immediates, from bytes"
+orw,"m16,r16",not attempted,,1,,memory operand
+popq,r64,not attempted,,1897,,uses the stack in memory
+prefetcht0,m8,partly,prefetcht0_m8,3,1,"all states, any address from the decoded instruction; from bytes any distance, but only the choices of registers in the binary"
+pushq,imm,not attempted,,2,,uses the stack in memory
+pushq,m64,not attempted,,2,,uses the stack in memory
+pushq,r64,not attempted,,1823,,uses the stack in memory
+retq,-,not attempted,,1546,,uses the stack in memory
+sarq,"imm,r64",proved for all states,sarq_imm_r64,8,4,"all states, registers and immediates, from bytes"
+sbbq,"imm,r64",proved for all states,sbbq_imm_r64,15,3,"all states, registers and immediates, from bytes"
+sbbq,"m64,r64",not attempted,,5,,memory operand
+sbbq,"r64,r64",proved for all states,sbbq_r64_r64,2,2,"all states, registers and immediates, from bytes"
+setb,r8,proved for all states,setb_r8,2,1,"all states, registers and immediates, from bytes"
+sete,r8,proved for all states,sete_r8,23,5,"all states, registers and immediates, from bytes"
+setne,r8,proved for all states,setne_r8,20,6,"all states, registers and immediates, from bytes"
+shll,"cl,r32",proved for all states,shll_cl_r32,5,2,"all states, registers and immediates, from bytes"
+shll,"imm,r32",proved for all states,shll_imm_r32,36,17,"all states, registers and immediates, from bytes"
+shlq,"cl,r64",proved for all states,shlq_cl_r64,81,7,"all states, registers and immediates, from bytes"
+shlq,"imm,r64",proved for all states,shlq_imm_r64,511,78,"all states, registers and immediates, from bytes"
+shrl,"imm,r32",proved for all states,shrl_imm_r32,114,27,"all states, registers and immediates, from bytes"
+shrl,r32,proved for all states,shrl_r32,2,2,"all states, registers and immediates, from bytes"
+shrq,"cl,r64",proved for all states,shrq_cl_r64,42,7,"all states, registers and immediates, from bytes"
+shrq,"imm,r64",proved for all states,shrq_imm_r64,782,91,"all states, registers and immediates, from bytes"
+shrq,r64,proved for all states,shrq_r64,40,8,"all states, registers and immediates, from bytes"
+subl,"imm,m32",not attempted,,13,,memory operand
+subl,"imm,r32",proved for all states,subl_imm_r32,244,46,"all states, registers and immediates, from bytes"
+subl,"m32,r32",not attempted,,9,,memory operand
+subl,"r32,r32",proved for all states,subl_r32_r32,32,10,"all states, registers and immediates, from bytes"
+subq,"imm,m64",not attempted,,131,,memory operand
+subq,"imm,r64",proved for all states,subq_imm_r64,702,70,"all states, registers and immediates, from bytes"
+subq,"m64,r64",not attempted,,163,,memory operand
+subq,"r64,m64",not attempted,,15,,memory operand
+subq,"r64,r64",proved for all states,subq_r64_r64,369,74,"all states, registers and immediates, from bytes"
+syscall,-,not attempted,,6,,system call: Kraken gives it no meaning
+testb,"imm,m8",not attempted,,31,,memory operand
+testb,"imm,r8",proved for all states,testb_imm_r8,39,6,"all states, registers and immediates, from bytes"
+testb,"r8,r8",proved for all states,testb_r8_r8,78,1,"all states, registers and immediates, from bytes"
+testl,"imm,m32",not attempted,,281,,memory operand
+testl,"imm,r32",proved for all states,testl_imm_r32,104,40,"all states, registers and immediates, from bytes"
+testl,"r32,m32",not attempted,,4,,memory operand
+testl,"r32,r32",proved for all states,testl_r32_r32,815,17,"all states, registers and immediates, from bytes"
+testq,"imm,r64",proved for all states,testq_imm_r64,8,4,"all states, registers and immediates, from bytes"
+testq,"r64,m64",not attempted,,10,,memory operand
+testq,"r64,r64",proved for all states,testq_r64_r64,589,21,"all states, registers and immediates, from bytes"
+testw,"r16,r16",proved for all states,testw_r16_r16,2,2,"all states, registers and immediates, from bytes"
+xchgq,"r64,r64",proved for all states,xchgq_r64_r64,8,1,"all states, registers and immediates, from bytes"
+xorb,"r8,r8",proved for all states,xorb_r8_r8,2,1,"all states, registers and immediates, from bytes"
+xorl,"imm,r32",proved for all states,xorl_imm_r32,61,6,"all states, registers and immediates, from bytes"
+xorl,"r32,r32",proved for all states,xorl_r32_r32,1260,15,"all states, registers and immediates, from bytes"
+xorq,"imm,r64",proved for all states,xorq_imm_r64,5,4,"all states, registers and immediates, from bytes"
+xorq,"m64,r64",not attempted,,62,,memory operand
+xorq,"r64,r64",proved for all states,xorq_r64_r64,92,18,"all states, registers and immediates, from bytes"

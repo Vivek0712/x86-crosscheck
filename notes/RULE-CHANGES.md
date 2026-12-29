@@ -11,3 +11,17 @@ Reason for all: the methods review in notes/PRIOR-ART.md. Every change is strict
 - **C3 (H3), planted errors in the meaning.** Besides flipped outputs, plant at least 12 errors in a separate COPY of the semantics, at least 5 per model, that act only on rare inputs (shift count 0, `bsr` of 0, all-ones with carry in, one operand size, one register), plus at least 3 modelled on real past bugs in x86 models, with a source for each. Never edit src/. Report survivors, how many cases each needed, and why any was missed.
 - **C4 (referee).** Every distinct difference, and a seeded sample of agreements for every form, runs on a real Intel and a real AMD processor. Agreement between the models cannot reveal a mistake they share.
 - **C5 (wording).** Say "locked locally before results", not "preregistered". Say that independence is partial: both models follow the Intel SDM, and Rattle's decode tables derive from Intel XED.
+
+## Corner cases: changes to compare/gen_corners.py after a first full run (29 Dec 2026)
+No locked rule changed. The first run (119,012 cases, not kept) had been looked at when these changes were made. No case was removed because of its result.
+- `bsr` of zero and faulting divisions that arose by chance inside other classes were labelled `main`. They now get the strata `bsr-zero` and `divide`, as RULES.md section 6 says. This moved one Intel conflict of `bsrl` out of `main`.
+- `movzbq` with ah, ch, dh or bh cannot be encoded; the generator's text was wrong in 4 cases. It now uses the low byte.
+- The class `end-of-code` was added. `two-faults` was cut down to divisions with a memory operand and now sets the upper half of the dividend.
+- The causes in compare/corners.py were written after seeing the differences, from the two sources. `corners.py check` tests that they do not explain planted wrong answers.
+
+## Broad sweep: a generator change, logged late by the lead (29 Dec 2026)
+No locked rule changed. After a small trial stopped with an error, `compare/gen_sweep.py` was changed once, because its grid of edge values could never give `bsr` a source that is not zero. No case was removed because of its result.
+
+## Set 2: 29 Dec 2026, after the preliminary results were seen
+- **C6 (H1), full read-back.** The release run reads back all mapped memory for every case, without `--fast`. Reason: planted errors K12 and K19 showed that `--fast` sees fewer stray writes (notes/HARNESS-BUGS.md, B1). Stricter.
+- **The 1% limit on not-compared cases stays.** 69 of 340 pairs are above it, all through unaligned accesses in the stratum `shape`. They are reported as undecided, not as supported.

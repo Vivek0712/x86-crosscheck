@@ -1,0 +1,1551 @@
+{
+ "note": "Chosen cases. They are not a random sample, and no bound follows from them. A case under two profiles counts twice.",
+ "binary_forms": 170,
+ "forms_without_a_case": [
+  "syscall -"
+ ],
+ "binary": {
+  "cases": 148360,
+  "same": 142354,
+  "both-fault": 15427,
+  "kraken-allows-more": 1991,
+  "rattle-allows-more": 18,
+  "conflict": 3814,
+  "not-compared": 183,
+  "decode-differs": 0,
+  "kraken-frame": 0,
+  "rattle-frame": 0
+ },
+ "extra": {
+  "cases": 90264,
+  "same": 82801,
+  "both-fault": 16197,
+  "kraken-allows-more": 5525,
+  "rattle-allows-more": 16,
+  "conflict": 1612,
+  "not-compared": 310,
+  "decode-differs": 0,
+  "kraken-frame": 0,
+  "rattle-frame": 0
+ },
+ "unexplained_or_wrong_text": 0,
+ "h5": {
+  "bsr of zero: bsrl r32,r32, amd": 1192,
+  "bsr of zero: bsrl r32,r32, intel": 1192,
+  "bsr of zero: bsrq r64,r64, amd": 1192,
+  "bsr of zero: bsrq r64,r64, intel": 1192,
+  "div by zero: divl r32, amd": 1121,
+  "div by zero: divl r32, intel": 1121,
+  "div by zero: divq r64, amd": 1121,
+  "div by zero: divq r64, intel": 1121,
+  "div overflow: divl r32, amd": 1322,
+  "div overflow: divl r32, intel": 1322,
+  "div overflow: divq r64, amd": 1322,
+  "div overflow: divq r64, intel": 1322,
+  "rip: cmpq m64,r64, amd": 1008,
+  "rip: cmpq m64,r64, intel": 1008,
+  "rip: leaq m64,r64, amd": 1000,
+  "rip: leaq m64,r64, intel": 1000,
+  "rip: movq m64,r64, amd": 1008,
+  "rip: movq m64,r64, intel": 1008
+ },
+ "differences": [
+  {
+   "profile": "amd",
+   "stratum": "main",
+   "group": "kraken-allows-more",
+   "causes": "narrow-shift-carry",
+   "records": 1899,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "amd",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "bswap16",
+   "records": 88,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "amd",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "bytes",
+   "records": 42,
+   "binary_forms": [],
+   "extra_forms": 41
+  },
+  {
+   "profile": "amd",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "syscall",
+   "records": 1,
+   "binary_forms": [],
+   "extra_forms": 1
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "conflict",
+   "causes": "address",
+   "records": 1189,
+   "binary_forms": [
+    "adcq m64,r64",
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq m64,r64",
+    "addq r64,m64",
+    "andb imm,m8",
+    "andl m32,r32",
+    "andl r32,m32",
+    "andq m64,r64",
+    "callq label",
+    "cmovbl m32,r32",
+    "cmoveq m64,r64",
+    "cmpb imm,m8",
+    "cmpb m8,r8",
+    "cmpb r8,m8",
+    "cmpl imm,m32",
+    "cmpl m32,r32",
+    "cmpl r32,m32",
+    "cmpq imm,m64",
+    "cmpq m64,r64",
+    "cmpq r64,m64",
+    "cmpw imm,m16",
+    "cmpw r16,m16",
+    "decq m64",
+    "imulq imm,m64,r64",
+    "imulq m64,r64",
+    "movb imm,m8",
+    "movb m8,r8",
+    "movb r8,m8",
+    "movl imm,m32",
+    "movl m32,r32",
+    "movl r32,m32",
+    "movq imm,m64",
+    "movq m64,r64",
+    "movq r64,m64",
+    "movslq m32,r64",
+    "movw imm,m16",
+    "movw r16,m16",
+    "movzbl m8,r32",
+    "movzwl m16,r32",
+    "mulq m64",
+    "orl m32,r32",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq m64,r64",
+    "orq r64,m64",
+    "orw m16,r16",
+    "popq r64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "retq -",
+    "sbbq m64,r64",
+    "subl imm,m32",
+    "subl m32,r32",
+    "subq imm,m64",
+    "subq m64,r64",
+    "subq r64,m64",
+    "testb imm,m8",
+    "testl imm,m32",
+    "testl r32,m32",
+    "testq r64,m64",
+    "xorq m64,r64"
+   ],
+   "extra_forms": 16
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "conflict",
+   "causes": "target",
+   "records": 295,
+   "binary_forms": [
+    "callq label",
+    "ja label",
+    "jae label",
+    "jb label",
+    "jbe label",
+    "je label",
+    "jg label",
+    "jge label",
+    "jl label",
+    "jle label",
+    "jmp label",
+    "jne label",
+    "jns label",
+    "js label",
+    "retq -"
+   ],
+   "extra_forms": 4
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "kraken-allows-more",
+   "causes": "address",
+   "records": 13,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "kraken-allows-more",
+   "causes": "cmov-skip",
+   "records": 24,
+   "binary_forms": [
+    "cmovbl m32,r32",
+    "cmoveq m64,r64"
+   ],
+   "extra_forms": 1
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "kraken-allows-more",
+   "causes": "narrow-shift-carry",
+   "records": 1,
+   "binary_forms": [],
+   "extra_forms": 1
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "not-compared",
+   "causes": "bswap16",
+   "records": 2,
+   "binary_forms": [],
+   "extra_forms": 1
+  },
+  {
+   "profile": "amd",
+   "stratum": "noncanonical",
+   "group": "rattle-allows-more",
+   "causes": "cmov-skip+address",
+   "records": 22,
+   "binary_forms": [
+    "cmovbl m32,r32",
+    "cmoveq m64,r64"
+   ],
+   "extra_forms": 1
+  },
+  {
+   "profile": "amd",
+   "stratum": "rights",
+   "group": "conflict",
+   "causes": "write-right",
+   "records": 432,
+   "binary_forms": [
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq r64,m64",
+    "andb imm,m8",
+    "andl r32,m32",
+    "callq label",
+    "decq m64",
+    "movb imm,m8",
+    "movb r8,m8",
+    "movl imm,m32",
+    "movl r32,m32",
+    "movq imm,m64",
+    "movq r64,m64",
+    "movw imm,m16",
+    "movw r16,m16",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq r64,m64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "subl imm,m32",
+    "subq imm,m64",
+    "subq r64,m64"
+   ],
+   "extra_forms": 11
+  },
+  {
+   "profile": "amd",
+   "stratum": "rights",
+   "group": "rattle-allows-more",
+   "causes": "shift-zero-store+write-right",
+   "records": 6,
+   "binary_forms": [],
+   "extra_forms": 3
+  },
+  {
+   "profile": "amd",
+   "stratum": "shape",
+   "group": "not-compared",
+   "causes": "budget",
+   "records": 132,
+   "binary_forms": [
+    "adcq m64,r64",
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq m64,r64",
+    "addq r64,m64",
+    "andl r32,m32",
+    "andq m64,r64",
+    "callq label",
+    "cmoveq m64,r64",
+    "cmpq imm,m64",
+    "cmpq m64,r64",
+    "cmpq r64,m64",
+    "decq m64",
+    "imulq imm,m64,r64",
+    "imulq m64,r64",
+    "movq imm,m64",
+    "movq m64,r64",
+    "movq r64,m64",
+    "mulq m64",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq m64,r64",
+    "orq r64,m64",
+    "popq r64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "retq -",
+    "sbbq m64,r64",
+    "subl imm,m32",
+    "subq imm,m64",
+    "subq m64,r64",
+    "subq r64,m64",
+    "testq r64,m64",
+    "xorq m64,r64"
+   ],
+   "extra_forms": 10
+  },
+  {
+   "profile": "amd",
+   "stratum": "unmapped",
+   "group": "kraken-allows-more",
+   "causes": "cmov-skip",
+   "records": 58,
+   "binary_forms": [
+    "cmovbl m32,r32",
+    "cmoveq m64,r64"
+   ],
+   "extra_forms": 1
+  },
+  {
+   "profile": "intel",
+   "stratum": "bsr-zero",
+   "group": "conflict",
+   "causes": "bsr-upper+bsr-flags",
+   "records": 1572,
+   "binary_forms": [
+    "bsrl r32,r32"
+   ],
+   "extra_forms": 1
+  },
+  {
+   "profile": "intel",
+   "stratum": "bsr-zero",
+   "group": "kraken-allows-more",
+   "causes": "bsr-flags",
+   "records": 4394,
+   "binary_forms": [
+    "bsrl r32,r32",
+    "bsrq r64,r64"
+   ],
+   "extra_forms": 3
+  },
+  {
+   "profile": "intel",
+   "stratum": "main",
+   "group": "kraken-allows-more",
+   "causes": "bsr-flags",
+   "records": 1022,
+   "binary_forms": [
+    "bsrl r32,r32",
+    "bsrq r64,r64"
+   ],
+   "extra_forms": 3
+  },
+  {
+   "profile": "intel",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "bswap16",
+   "records": 88,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "intel",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "bytes",
+   "records": 42,
+   "binary_forms": [],
+   "extra_forms": 41
+  },
+  {
+   "profile": "intel",
+   "stratum": "main",
+   "group": "not-compared",
+   "causes": "syscall",
+   "records": 1,
+   "binary_forms": [],
+   "extra_forms": 1
+  },
+  {
+   "profile": "intel",
+   "stratum": "noncanonical",
+   "group": "conflict",
+   "causes": "address",
+   "records": 1211,
+   "binary_forms": [
+    "adcq m64,r64",
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq m64,r64",
+    "addq r64,m64",
+    "andb imm,m8",
+    "andl m32,r32",
+    "andl r32,m32",
+    "andq m64,r64",
+    "callq label",
+    "cmovbl m32,r32",
+    "cmoveq m64,r64",
+    "cmpb imm,m8",
+    "cmpb m8,r8",
+    "cmpb r8,m8",
+    "cmpl imm,m32",
+    "cmpl m32,r32",
+    "cmpl r32,m32",
+    "cmpq imm,m64",
+    "cmpq m64,r64",
+    "cmpq r64,m64",
+    "cmpw imm,m16",
+    "cmpw r16,m16",
+    "decq m64",
+    "imulq imm,m64,r64",
+    "imulq m64,r64",
+    "movb imm,m8",
+    "movb m8,r8",
+    "movb r8,m8",
+    "movl imm,m32",
+    "movl m32,r32",
+    "movl r32,m32",
+    "movq imm,m64",
+    "movq m64,r64",
+    "movq r64,m64",
+    "movslq m32,r64",
+    "movw imm,m16",
+    "movw r16,m16",
+    "movzbl m8,r32",
+    "movzwl m16,r32",
+    "mulq m64",
+    "orl m32,r32",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq m64,r64",
+    "orq r64,m64",
+    "orw m16,r16",
+    "popq r64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "retq -",
+    "sbbq m64,r64",
+    "subl imm,m32",
+    "subl m32,r32",
+    "subq imm,m64",
+    "subq m64,r64",
+    "subq r64,m64",
+    "testb imm,m8",
+    "testl imm,m32",
+    "testl r32,m32",
+    "testq r64,m64",
+    "xorq m64,r64"
+   ],
+   "extra_forms": 16
+  },
+  {
+   "profile": "intel",
+   "stratum": "noncanonical",
+   "group": "conflict",
+   "causes": "target",
+   "records": 295,
+   "binary_forms": [
+    "callq label",
+    "ja label",
+    "jae label",
+    "jb label",
+    "jbe label",
+    "je label",
+    "jg label",
+    "jge label",
+    "jl label",
+    "jle label",
+    "jmp label",
+    "jne label",
+    "jns label",
+    "js label",
+    "retq -"
+   ],
+   "extra_forms": 4
+  },
+  {
+   "profile": "intel",
+   "stratum": "noncanonical",
+   "group": "kraken-allows-more",
+   "causes": "address",
+   "records": 13,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "intel",
+   "stratum": "noncanonical",
+   "group": "kraken-allows-more",
+   "causes": "bsr-flags",
+   "records": 22,
+   "binary_forms": [
+    "bsrl r32,r32",
+    "bsrq r64,r64"
+   ],
+   "extra_forms": 3
+  },
+  {
+   "profile": "intel",
+   "stratum": "noncanonical",
+   "group": "not-compared",
+   "causes": "bswap16",
+   "records": 2,
+   "binary_forms": [],
+   "extra_forms": 1
+  },
+  {
+   "profile": "intel",
+   "stratum": "rights",
+   "group": "conflict",
+   "causes": "write-right",
+   "records": 432,
+   "binary_forms": [
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq r64,m64",
+    "andb imm,m8",
+    "andl r32,m32",
+    "callq label",
+    "decq m64",
+    "movb imm,m8",
+    "movb r8,m8",
+    "movl imm,m32",
+    "movl r32,m32",
+    "movq imm,m64",
+    "movq r64,m64",
+    "movw imm,m16",
+    "movw r16,m16",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq r64,m64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "subl imm,m32",
+    "subq imm,m64",
+    "subq r64,m64"
+   ],
+   "extra_forms": 11
+  },
+  {
+   "profile": "intel",
+   "stratum": "rights",
+   "group": "rattle-allows-more",
+   "causes": "shift-zero-store+write-right",
+   "records": 6,
+   "binary_forms": [],
+   "extra_forms": 3
+  },
+  {
+   "profile": "intel",
+   "stratum": "rip",
+   "group": "kraken-allows-more",
+   "causes": "bsr-flags",
+   "records": 64,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "intel",
+   "stratum": "shape",
+   "group": "kraken-allows-more",
+   "causes": "bsr-flags",
+   "records": 6,
+   "binary_forms": [],
+   "extra_forms": 2
+  },
+  {
+   "profile": "intel",
+   "stratum": "shape",
+   "group": "not-compared",
+   "causes": "budget",
+   "records": 95,
+   "binary_forms": [
+    "adcq m64,r64",
+    "adcq r64,m64",
+    "addl imm,m32",
+    "addl r32,m32",
+    "addq imm,m64",
+    "addq m64,r64",
+    "addq r64,m64",
+    "andl r32,m32",
+    "andq m64,r64",
+    "callq label",
+    "cmoveq m64,r64",
+    "cmpq imm,m64",
+    "cmpq m64,r64",
+    "cmpq r64,m64",
+    "decq m64",
+    "imulq imm,m64,r64",
+    "imulq m64,r64",
+    "movq imm,m64",
+    "movq m64,r64",
+    "movq r64,m64",
+    "mulq m64",
+    "orl r32,m32",
+    "orq imm,m64",
+    "orq m64,r64",
+    "orq r64,m64",
+    "popq r64",
+    "pushq imm",
+    "pushq m64",
+    "pushq r64",
+    "retq -",
+    "sbbq m64,r64",
+    "subl imm,m32",
+    "subq imm,m64",
+    "subq m64,r64",
+    "subq r64,m64",
+    "testq r64,m64",
+    "xorq m64,r64"
+   ],
+   "extra_forms": 10
+  }
+ ],
+ "causes": {
+  "bsr-upper": {
+   "title": "32-bit bsr of zero may clear the upper half of its destination",
+   "kraken": "Kraken/X64/Semantics.lean:801",
+   "rattle": "X86/Insn/General/BitOps.lean:53",
+   "rule": "choice zeroScanClearsUpperHalf",
+   "standing": "Intel only; never on the Intel chips tested",
+   "suspected": "by-design"
+  },
+  "bsr-flags": {
+   "title": "bsr leaves CF AF SF OF PF open in Kraken; Rattle's Intel profile clears CF AF SF OF, or keeps all but ZF",
+   "kraken": "Kraken/X64/Semantics.lean:799",
+   "rattle": "X86/Insn/General/BitOps.lean:56-63",
+   "rule": "choice scanKeepsFlags, and no quirk scanFreesFlags",
+   "standing": "keeping them: Intel only, never on the Intel chips tested",
+   "suspected": "by-design"
+  },
+  "write-right": {
+   "title": "a write to a page without the right to write",
+   "kraken": "Kraken/X64/Semantics.lean:282-287, 865 and 479; Kraken/Effects.lean:43-60",
+   "rattle": "X86/Insn/ReadWrite.lean:237, Sem/Access.lean",
+   "rule": "page fault",
+   "standing": "-",
+   "suspected": "by-design"
+  },
+  "shift-zero-store": {
+   "title": "a shift of memory by zero may skip its store, so it need not fault",
+   "kraken": "Kraken/X64/Semantics.lean:683",
+   "rattle": "X86/Insn/General/Shift.lean:60",
+   "rule": "choice shiftByZeroSkipsStore",
+   "standing": "never on any chip tested",
+   "suspected": "by-design"
+  },
+  "address": {
+   "title": "a data or stack address that is not canonical",
+   "kraken": "Kraken/X64/Semantics.lean:254-292",
+   "rattle": "X86/Sem/Segmentation.lean:77",
+   "rule": "#GP, or #SS through rsp and rbp",
+   "standing": "-",
+   "suspected": "by-design"
+  },
+  "target": {
+   "title": "a jump, call or return to an address that is not canonical",
+   "kraken": "Kraken/X64/Semantics.lean:862-871",
+   "rattle": "X86/Sem/Stack.lean:64-71",
+   "rule": "#GP at the jump",
+   "standing": "-",
+   "suspected": "by-design"
+  },
+  "cmov-skip": {
+   "title": "cmov with a false condition may skip its load, so a bad address need not fault",
+   "kraken": "Kraken/X64/Semantics.lean:506-509",
+   "rattle": "X86/Insn/General/Move.lean:69",
+   "rule": "choice cmovSkipsLoad",
+   "standing": "AMD only; never on the AMD chips tested",
+   "suspected": "by-design"
+  },
+  "narrow-shift-carry": {
+   "title": "CF after a 16-bit shift by 16 or more is open in Kraken and fixed in Rattle's AMD profile",
+   "kraken": "Kraken/X64/Semantics.lean:686 and 695",
+   "rattle": "X86/Insn/General/Shift.lean:34",
+   "rule": "quirk longShiftFreesCarry, Intel only",
+   "standing": "-",
+   "suspected": "by-design"
+  },
+  "budget": "more paths than the budget of 20,000",
+  "bswap16": "Kraken leaves a whole register open",
+  "syscall": "Doppio uses its own contract",
+  "bytes": "Doppio's decoder has no meaning for the bytes"
+ },
+ "decoding": [
+  {
+   "what": "14 bytes",
+   "profile": "amd",
+   "bytes": "66666666666666666666664889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "14 bytes",
+   "profile": "intel",
+   "bytes": "66666666666666666666664889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "15 bytes",
+   "profile": "amd",
+   "bytes": "6666666666666666666666666689d8",
+   "kraken": null,
+   "rattle": "mov.16 ax, bx",
+   "group": "not-compared"
+  },
+  {
+   "what": "15 bytes",
+   "profile": "intel",
+   "bytes": "6666666666666666666666666689d8",
+   "kraken": null,
+   "rattle": "mov.16 ax, bx",
+   "group": "not-compared"
+  },
+  {
+   "what": "16 bytes",
+   "profile": "amd",
+   "bytes": "666666666666666666666666666689d8",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "16 bytes",
+   "profile": "intel",
+   "bytes": "666666666666666666666666666689d8",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "66 je",
+   "profile": "amd",
+   "bytes": "667400",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 je",
+   "profile": "intel",
+   "bytes": "667400",
+   "kraken": null,
+   "rattle": "jz rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 jmp",
+   "profile": "amd",
+   "bytes": "66e900000000",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 jmp",
+   "profile": "intel",
+   "bytes": "66e900000000",
+   "kraken": null,
+   "rattle": "jmp rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 prefetcht0",
+   "profile": "amd",
+   "bytes": "660f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 prefetcht0",
+   "profile": "intel",
+   "bytes": "660f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 with REX.W",
+   "profile": "amd",
+   "bytes": "664889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "66 with REX.W",
+   "profile": "intel",
+   "bytes": "664889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "67 mov",
+   "profile": "amd",
+   "bytes": "678b06",
+   "kraken": null,
+   "rattle": "mov.32 eax, addr32 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "67 mov",
+   "profile": "intel",
+   "bytes": "678b06",
+   "kraken": null,
+   "rattle": "mov.32 eax, addr32 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "67 prefetcht0",
+   "profile": "amd",
+   "bytes": "670f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 addr32 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "67 prefetcht0",
+   "profile": "intel",
+   "bytes": "670f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 addr32 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "REX before 66",
+   "profile": "amd",
+   "bytes": "486689d8",
+   "kraken": null,
+   "rattle": "mov.16 ax, bx",
+   "group": "not-compared"
+  },
+  {
+   "what": "REX before 66",
+   "profile": "intel",
+   "bytes": "486689d8",
+   "kraken": null,
+   "rattle": "mov.16 ax, bx",
+   "group": "not-compared"
+  },
+  {
+   "what": "REX.W prefetcht0",
+   "profile": "amd",
+   "bytes": "480f180e",
+   "kraken": "prefetcht0 [rsi]",
+   "rattle": "prefetcht0 [rsi]",
+   "group": "same"
+  },
+  {
+   "what": "REX.W prefetcht0",
+   "profile": "intel",
+   "bytes": "480f180e",
+   "kraken": "prefetcht0 [rsi]",
+   "rattle": "prefetcht0 [rsi]",
+   "group": "same"
+  },
+  {
+   "what": "REX.W push",
+   "profile": "amd",
+   "bytes": "4850",
+   "kraken": "push.64 rax",
+   "rattle": "push.64 rax",
+   "group": "same"
+  },
+  {
+   "what": "REX.W push",
+   "profile": "intel",
+   "bytes": "4850",
+   "kraken": "push.64 rax",
+   "rattle": "push.64 rax",
+   "group": "same"
+  },
+  {
+   "what": "absolute address",
+   "profile": "amd",
+   "bytes": "488b042500000300",
+   "kraken": "mov.64 rax, [196608]",
+   "rattle": "mov.64 rax, [196608]",
+   "group": "same"
+  },
+  {
+   "what": "absolute address",
+   "profile": "intel",
+   "bytes": "488b042500000300",
+   "kraken": "mov.64 rax, [196608]",
+   "rattle": "mov.64 rax, [196608]",
+   "group": "same"
+  },
+  {
+   "what": "bnd jmp",
+   "profile": "amd",
+   "bytes": "f2e900000000",
+   "kraken": null,
+   "rattle": "jmp rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "bnd jmp",
+   "profile": "intel",
+   "bytes": "f2e900000000",
+   "kraken": null,
+   "rattle": "jmp rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "bswap ax",
+   "profile": "amd",
+   "bytes": "660fc8",
+   "kraken": "bswap.16 ax",
+   "rattle": "bswap.16 ax",
+   "group": "not-compared"
+  },
+  {
+   "what": "bswap ax",
+   "profile": "intel",
+   "bytes": "660fc8",
+   "kraken": "bswap.16 ax",
+   "rattle": "bswap.16 ax",
+   "group": "not-compared"
+  },
+  {
+   "what": "cs je",
+   "profile": "amd",
+   "bytes": "2e7400",
+   "kraken": null,
+   "rattle": "jz rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "cs je",
+   "profile": "intel",
+   "bytes": "2e7400",
+   "kraken": null,
+   "rattle": "jz rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "cs prefetcht0",
+   "profile": "amd",
+   "bytes": "2e0f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "cs prefetcht0",
+   "profile": "intel",
+   "bytes": "2e0f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "cut short",
+   "profile": "amd",
+   "bytes": "488b",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "cut short",
+   "profile": "intel",
+   "bytes": "488b",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "ds je",
+   "profile": "amd",
+   "bytes": "3e7400",
+   "kraken": null,
+   "rattle": "jz rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "ds je",
+   "profile": "intel",
+   "bytes": "3e7400",
+   "kraken": null,
+   "rattle": "jz rel=0",
+   "group": "not-compared"
+  },
+  {
+   "what": "far ret",
+   "profile": "amd",
+   "bytes": "cb",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "far ret",
+   "profile": "intel",
+   "bytes": "cb",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "fs mov",
+   "profile": "amd",
+   "bytes": "64488b06",
+   "kraken": null,
+   "rattle": "mov.64 rax, fs:[rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "fs mov",
+   "profile": "intel",
+   "bytes": "64488b06",
+   "kraken": null,
+   "rattle": "mov.64 rax, fs:[rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "lea of a register",
+   "profile": "amd",
+   "bytes": "8dc0",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "lea of a register",
+   "profile": "intel",
+   "bytes": "8dc0",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "lock add",
+   "profile": "amd",
+   "bytes": "f0480106",
+   "kraken": null,
+   "rattle": "add.64 lock [rsi], rax",
+   "group": "not-compared"
+  },
+  {
+   "what": "lock add",
+   "profile": "intel",
+   "bytes": "f0480106",
+   "kraken": null,
+   "rattle": "add.64 lock [rsi], rax",
+   "group": "not-compared"
+  },
+  {
+   "what": "lock prefetcht0",
+   "profile": "amd",
+   "bytes": "f00f180e",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "lock prefetcht0",
+   "profile": "intel",
+   "bytes": "f00f180e",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "lzcnt",
+   "profile": "amd",
+   "bytes": "f30fbdc6",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "lzcnt",
+   "profile": "intel",
+   "bytes": "f30fbdc6",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "lzcnt 64",
+   "profile": "amd",
+   "bytes": "f3480fbdc6",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "lzcnt 64",
+   "profile": "intel",
+   "bytes": "f3480fbdc6",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "movsxd without REX.W",
+   "profile": "amd",
+   "bytes": "63c0",
+   "kraken": null,
+   "rattle": "movsx.32.32 eax, eax",
+   "group": "not-compared"
+  },
+  {
+   "what": "movsxd without REX.W",
+   "profile": "intel",
+   "bytes": "63c0",
+   "kraken": null,
+   "rattle": "movsx.32.32 eax, eax",
+   "group": "not-compared"
+  },
+  {
+   "what": "movzx eax, ah",
+   "profile": "amd",
+   "bytes": "0fb6c4",
+   "kraken": "movzx.32.8 eax, ah",
+   "rattle": "movzx.32.8 eax, ah",
+   "group": "same"
+  },
+  {
+   "what": "movzx eax, ah",
+   "profile": "intel",
+   "bytes": "0fb6c4",
+   "kraken": "movzx.32.8 eax, ah",
+   "rattle": "movzx.32.8 eax, ah",
+   "group": "same"
+  },
+  {
+   "what": "movzx rax, spl",
+   "profile": "amd",
+   "bytes": "480fb6c4",
+   "kraken": "movzx.64.8 rax, spl",
+   "rattle": "movzx.64.8 rax, spl",
+   "group": "same"
+  },
+  {
+   "what": "movzx rax, spl",
+   "profile": "intel",
+   "bytes": "480fb6c4",
+   "kraken": "movzx.64.8 rax, spl",
+   "rattle": "movzx.64.8 rax, spl",
+   "group": "same"
+  },
+  {
+   "what": "no bytes",
+   "profile": "amd",
+   "bytes": "",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "no bytes",
+   "profile": "intel",
+   "bytes": "",
+   "kraken": null,
+   "rattle": null,
+   "group": "not-compared"
+  },
+  {
+   "what": "nop",
+   "profile": "amd",
+   "bytes": "90",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "nop",
+   "profile": "intel",
+   "bytes": "90",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "pause",
+   "profile": "amd",
+   "bytes": "f390",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "pause",
+   "profile": "intel",
+   "bytes": "f390",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "pop by 8F /0",
+   "profile": "amd",
+   "bytes": "8fc0",
+   "kraken": null,
+   "rattle": "pop.64 rax",
+   "group": "not-compared"
+  },
+  {
+   "what": "pop by 8F /0",
+   "profile": "intel",
+   "bytes": "8fc0",
+   "kraken": null,
+   "rattle": "pop.64 rax",
+   "group": "not-compared"
+  },
+  {
+   "what": "pop to memory",
+   "profile": "amd",
+   "bytes": "8f06",
+   "kraken": null,
+   "rattle": "pop.64 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "pop to memory",
+   "profile": "intel",
+   "bytes": "8f06",
+   "kraken": null,
+   "rattle": "pop.64 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "prefetcht0 of a register",
+   "profile": "amd",
+   "bytes": "0f18c8",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "prefetcht0 of a register",
+   "profile": "intel",
+   "bytes": "0f18c8",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "push ax",
+   "profile": "amd",
+   "bytes": "6650",
+   "kraken": null,
+   "rattle": "push.16 ax",
+   "group": "not-compared"
+  },
+  {
+   "what": "push ax",
+   "profile": "intel",
+   "bytes": "6650",
+   "kraken": null,
+   "rattle": "push.16 ax",
+   "group": "not-compared"
+  },
+  {
+   "what": "push by FF /6",
+   "profile": "amd",
+   "bytes": "fff0",
+   "kraken": "push.64 rax",
+   "rattle": "push.64 rax",
+   "group": "same"
+  },
+  {
+   "what": "push by FF /6",
+   "profile": "intel",
+   "bytes": "fff0",
+   "kraken": "push.64 rax",
+   "rattle": "push.64 rax",
+   "group": "same"
+  },
+  {
+   "what": "push imm32",
+   "profile": "amd",
+   "bytes": "68ffffffff",
+   "kraken": null,
+   "rattle": "push.64 0xffffffffffffffff",
+   "group": "not-compared"
+  },
+  {
+   "what": "push imm32",
+   "profile": "intel",
+   "bytes": "68ffffffff",
+   "kraken": null,
+   "rattle": "push.64 0xffffffffffffffff",
+   "group": "not-compared"
+  },
+  {
+   "what": "push r8",
+   "profile": "amd",
+   "bytes": "4150",
+   "kraken": "push.64 r8",
+   "rattle": "push.64 r8",
+   "group": "same"
+  },
+  {
+   "what": "push r8",
+   "profile": "intel",
+   "bytes": "4150",
+   "kraken": "push.64 r8",
+   "rattle": "push.64 r8",
+   "group": "same"
+  },
+  {
+   "what": "rep prefetcht0",
+   "profile": "amd",
+   "bytes": "f30f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "rep prefetcht0",
+   "profile": "intel",
+   "bytes": "f30f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "rep ret",
+   "profile": "amd",
+   "bytes": "f3c3",
+   "kraken": null,
+   "rattle": "ret",
+   "group": "not-compared"
+  },
+  {
+   "what": "rep ret",
+   "profile": "intel",
+   "bytes": "f3c3",
+   "kraken": null,
+   "rattle": "ret",
+   "group": "not-compared"
+  },
+  {
+   "what": "repne prefetcht0",
+   "profile": "amd",
+   "bytes": "f20f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "repne prefetcht0",
+   "profile": "intel",
+   "bytes": "f20f180e",
+   "kraken": null,
+   "rattle": "prefetcht0 [rsi]",
+   "group": "not-compared"
+  },
+  {
+   "what": "ret 8",
+   "profile": "amd",
+   "bytes": "c20800",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "ret 8",
+   "profile": "intel",
+   "bytes": "c20800",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "sete with reg field 1",
+   "profile": "amd",
+   "bytes": "0f94c8",
+   "kraken": "setz.8 al",
+   "rattle": "setz.8 al",
+   "group": "same"
+  },
+  {
+   "what": "sete with reg field 1",
+   "profile": "intel",
+   "bytes": "0f94c8",
+   "kraken": "setz.8 al",
+   "rattle": "setz.8 al",
+   "group": "same"
+  },
+  {
+   "what": "sete with reg field 7",
+   "profile": "amd",
+   "bytes": "0f94f8",
+   "kraken": "setz.8 al",
+   "rattle": "setz.8 al",
+   "group": "same"
+  },
+  {
+   "what": "sete with reg field 7",
+   "profile": "intel",
+   "bytes": "0f94f8",
+   "kraken": "setz.8 al",
+   "rattle": "setz.8 al",
+   "group": "same"
+  },
+  {
+   "what": "shift group /6",
+   "profile": "amd",
+   "bytes": "c1f005",
+   "kraken": null,
+   "rattle": "shl.32 eax, 0x5",
+   "group": "not-compared"
+  },
+  {
+   "what": "shift group /6",
+   "profile": "intel",
+   "bytes": "c1f005",
+   "kraken": null,
+   "rattle": "shl.32 eax, 0x5",
+   "group": "not-compared"
+  },
+  {
+   "what": "shift group /6 by one",
+   "profile": "amd",
+   "bytes": "d1f0",
+   "kraken": null,
+   "rattle": "shl.32 eax, 0x1",
+   "group": "not-compared"
+  },
+  {
+   "what": "shift group /6 by one",
+   "profile": "intel",
+   "bytes": "d1f0",
+   "kraken": null,
+   "rattle": "shl.32 eax, 0x1",
+   "group": "not-compared"
+  },
+  {
+   "what": "syscall",
+   "profile": "amd",
+   "bytes": "0f05",
+   "kraken": "syscall",
+   "rattle": "syscall",
+   "group": "not-compared"
+  },
+  {
+   "what": "syscall",
+   "profile": "intel",
+   "bytes": "0f05",
+   "kraken": "syscall",
+   "rattle": "syscall",
+   "group": "not-compared"
+  },
+  {
+   "what": "test by /1",
+   "profile": "amd",
+   "bytes": "f7c801000000",
+   "kraken": null,
+   "rattle": "test.32 eax, 0x1",
+   "group": "not-compared"
+  },
+  {
+   "what": "test by /1",
+   "profile": "intel",
+   "bytes": "f7c801000000",
+   "kraken": null,
+   "rattle": "test.32 eax, 0x1",
+   "group": "not-compared"
+  },
+  {
+   "what": "two REX",
+   "profile": "amd",
+   "bytes": "404889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "two REX",
+   "profile": "intel",
+   "bytes": "404889d8",
+   "kraken": null,
+   "rattle": "mov.64 rax, rbx",
+   "group": "not-compared"
+  },
+  {
+   "what": "ud2",
+   "profile": "amd",
+   "bytes": "0f0b",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "ud2",
+   "profile": "intel",
+   "bytes": "0f0b",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "xchg rax, rax by 90",
+   "profile": "amd",
+   "bytes": "4890",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  },
+  {
+   "what": "xchg rax, rax by 90",
+   "profile": "intel",
+   "bytes": "4890",
+   "kraken": null,
+   "rattle": "outside the forms",
+   "group": "not-compared"
+  }
+ ]
+}

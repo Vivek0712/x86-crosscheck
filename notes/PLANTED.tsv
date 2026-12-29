@@ -1,0 +1,78 @@
+id	side	layer	category	rare	real_source	description	trigger	forms	expected
+K01	kraken	semantics-copy	flags	yes	-	adc: CF is result < destination, so the carry is lost when the source is all ones	source all ones and CF set	adcq	conflict
+K02	kraken	semantics-copy	flags	yes	-	sbb: CF is destination < source, so the borrow is lost when both are equal	operands equal and CF set	sbbq	conflict
+K03	kraken	semantics-copy	zero-extension	yes	arxiv.org/abs/2611.40606	32-bit shift with masked count 0 does not clear the upper half	count 0 mod 32, upper half not zero	shll shrl	conflict
+K04	kraken	semantics-copy	shift-mask	no	-	64-bit shifts mask the count to 5 bits	count bit 5 set	shlq shrq sarq	conflict
+K05	kraken	semantics-copy	corner-value	yes	-	bsr of zero writes all ones	source zero	bsrl bsrq	conflict
+K06	kraken	semantics-copy	flags	no	-	dec sets CF as sub does	CF differs from borrow	decq	conflict
+K07	kraken	semantics-copy	flags	yes	-	neg always clears OF	operand is the least signed number	negl negq	conflict
+K08	kraken	semantics-copy	narrow-undefined	no	-	test clears AF instead of leaving it undefined	always	test*	rattle-allows-more
+K09	kraken	semantics-copy	narrow-undefined	no	-	imul: undefined ZF always equals undefined SF	always	imul*	rattle-allows-more
+K10	kraken	semantics-copy	operand-order	no	-	cmp with memory on the left subtracts the wrong way round	operands differ	cmp* imm,mem and reg,mem	conflict
+K11	kraken	semantics-copy	stack-pointer	yes	8086 behaviour (textbook, no link checked)	push rsp stores the pointer after the decrement	register is rsp	pushq r64	conflict
+K12	kraken	semantics-copy	memory-width	no	-	32-bit store writes 8 bytes	the 4 bytes above differ from the sign	* to m32	conflict
+K13	kraken	semantics-copy	missing-fault	no	-	a load that touches unmapped memory reads zero	operand not wholly mapped	* from memory	conflict
+K14	kraken	semantics-copy	missing-fault	no	-	div does not check that the quotient fits	quotient too large	divl divq	conflict
+K15	kraken	semantics-copy	extra-fault	yes	-	div refuses the largest quotient that fits	quotient is all ones	divl divq	kraken-allows-more
+K16	kraken	semantics-copy	address	no	-	rip operands count from the start of the instruction	rip operand	cmpq leaq movq m64,r64	conflict
+K17	kraken	semantics-copy	zero-extension	yes	-	a 32-bit write to r13 keeps the upper half	destination r13d, upper half not zero	all 32-bit register writes	conflict
+K18	kraken	semantics-copy	condition	yes	-	condition g ignores ZF	ZF set and SF = OF	jg	conflict
+K19	kraken	semantics-copy	memory-address	yes	-	an 8-byte store across a page end wraps to the start of the same page	store crosses a page end	* to m64, pushq, callq	conflict
+K20	kraken	semantics-copy	flags	yes	-	imul: CF and OF clear for least number times -1	both operands at that value	imul*	conflict
+K21	kraken	semantics-copy	zero-extension	no	lore.kernel.org/1427719163-5429-2-git-send-email-namit@cs.technion.ac.il (KVM; seen in a search result only)	32-bit cmov that is not taken keeps the upper half	condition false, upper half not zero	cmov*l	conflict
+R01	rattle	semantics-copy	flags	yes	-	sbb: AF ignores the borrow in	low four bits equal and CF set	sbbq	conflict
+R02	rattle	semantics-copy	flags	yes	-	shr: CF is taken one bit too high when the count is width - 1	count 31 or 63, top bits differ	shrl shrq	conflict
+R03	rattle	semantics-copy	shift-mask	no	-	32-bit shifts mask the count to 6 bits	count bit 5 set	shll shrl	conflict
+R04	rattle	semantics-copy	flags	no	-	PF counts 16 result bits instead of 8	parity of bits 8 to 15 odd	arithmetic wider than 8 bits	conflict
+R05	rattle	semantics-copy	corner-value	yes	-	64-bit bsr of zero writes zero	source zero, destination not zero	bsrq	conflict
+R06	rattle	semantics-copy	zero-extension	no	-	movslq zero-extends	bit 31 set	movslq	conflict
+R07	rattle	semantics-copy	stack-pointer	yes	-	pop rsp adds 8 to the loaded value	register is rsp	popq r64	conflict
+R08	rattle	semantics-copy	missing-fault	no	-	32-bit div does not fault on overflow of the quotient	quotient too large, divisor not zero	divl	kraken-allows-more
+R09	rattle	semantics-copy	narrow-undefined	no	-	and, or, xor, test keep AF instead of leaving it undefined	always	and* or* xor* test*	kraken-allows-more
+R10	rattle	semantics-copy	wide-undefined	yes	-	shift by one leaves OF undefined	masked count 1	shl* shr* sar*	rattle-allows-more
+R11	rattle	semantics-copy	flags	yes	-	dec always clears OF	operand is the least signed number	decq	conflict
+R12	rattle	semantics-copy	memory-width	no	-	16-bit mov to memory writes one byte	high byte differs from memory	movw to m16	conflict
+R13	rattle	semantics-copy	address	no	-	index scale 8 is taken as 4	index register not zero	* with memory, leal leaq	conflict
+R14	rattle	semantics-copy	stack-pointer	yes	-	call with distance 0 pushes nothing	distance 0	callq	conflict
+R15	rattle	semantics-copy	stack-pointer	yes	-	push of memory addressed by rsp uses the decremented rsp	base rsp	pushq m64	conflict
+R16	rattle	semantics-copy	zero-extension	no	-	32-bit bswap keeps the upper half	upper half not zero	bswapl	conflict
+R17	rattle	semantics-copy	extra-fault	yes	github.com/acl2/acl2/issues/2123	pop raises a stack fault when the new rsp is not canonical, though the load is	rsp = 2^47 - 8	popq	conflict
+D01	kraken	decoder-copy	decoder	yes	-	r12 as index is read as no index	index r12	* with memory	conflict
+D02	kraken	decoder-copy	decoder	yes	-	spl bpl sil dil (with REX) are read as ah ch dh bh	byte register 4 to 7 with REX	* with r8	conflict
+D03	kraken	decoder-copy	decoder	yes	-	8-bit displacement 0x80 is read as +128	displacement -128 in one byte	* with memory	conflict
+D04	kraken	decoder-copy	decoder	no	-	length of mov with a 64-bit immediate is one too large	always	movabsq	conflict
+D05	kraken	decoder-copy	decoder	no	github.com/NationalSecurityAgency/ghidra/pull/6521	64-bit sbb zero-extends its 32-bit immediate	negative imm32	sbbq imm,r64	conflict
+D06	rattle	decoder-copy	decoder	yes	-	SIB with no base (mod 0, base 5) and REX.B set still adds r13	that encoding	* with memory	conflict
+D07	rattle	decoder-copy	decoder	yes	-	conditions le and g are swapped	always in these forms	jle jg	conflict
+D08	rattle	decoder-copy	decoder	no	-	8-bit immediates are zero-extended	negative imm8 on a wider operand	* with imm	conflict
+D09	rattle	decoder-copy	decoder	yes	-	ah ch dh bh (no REX) are read as spl bpl sil dil	byte register 4 to 7 without REX	* with r8	conflict
+OK01	kraken	output	wrong-register	no	-	a changed register value goes to the next register	every case that has such an output	all	conflict
+OR01	rattle	output	wrong-register	no	-	a changed register value goes to the next register	every case that has such an output	all	conflict
+OK02	kraken	output	zero-extension	no	-	a register whose upper half was cleared keeps it	every case that has such an output	all	conflict
+OR02	rattle	output	zero-extension	no	-	a register whose upper half was cleared keeps it	every case that has such an output	all	conflict
+OK03	kraken	output	flags	no	-	SF is flipped in every outcome	every case that has such an output	all	conflict
+OR03	rattle	output	flags	no	-	SF is flipped in every outcome	every case that has such an output	all	conflict
+OK04	kraken	output	narrow-undefined	no	-	if both values of AF are allowed only 0 is kept	every case that has such an output	all	rattle-allows-more
+OR04	rattle	output	narrow-undefined	no	-	if both values of AF are allowed only 0 is kept	every case that has such an output	all	kraken-allows-more
+OK05	kraken	output	outcome-dropped	no	-	the first flag value of a set of two or more is dropped	every case that has such an output	all	rattle-allows-more
+OR05	rattle	output	outcome-dropped	no	-	the first flag value of a set of two or more is dropped	every case that has such an output	all	kraken-allows-more
+OK06	kraken	output	outcome-added	no	-	one flag value that is not allowed is added	every case that has such an output	all	kraken-allows-more
+OR06	rattle	output	outcome-added	no	-	one flag value that is not allowed is added	every case that has such an output	all	rattle-allows-more
+OK07	kraken	output	memory-address	no	-	the first changed byte is reported one address higher	every case that has such an output	all	conflict
+OR07	rattle	output	memory-address	no	-	the first changed byte is reported one address higher	every case that has such an output	all	conflict
+OK08	kraken	output	missing-fault	no	-	a fault is replaced by going on with nothing changed	every case that has such an output	all	conflict
+OR08	rattle	output	missing-fault	no	-	a fault is replaced by going on with nothing changed	every case that has such an output	all	kraken-allows-more
+OK09	kraken	output	wrong-fault	no	-	divide faults become memory faults and the reverse	every case that has such an output	all	kraken-allows-more
+OR09	rattle	output	wrong-fault	no	-	divide faults become memory faults and the reverse	every case that has such an output	all	kraken-allows-more
+OK10	kraken	output	frame	no	-	a register outside the shared state is reported changed	every case that has such an output	all	conflict
+OR10	rattle	output	frame	no	-	a register outside the shared state is reported changed	every case that has such an output	all	conflict
+OK11	kraken	output	rip	no	-	rip is one too large	every case that has such an output	all	conflict
+OR11	rattle	output	rip	no	-	rip is one too large	every case that has such an output	all	conflict
+FK-reg	kraken	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of the first changed register (rax if none)	one planted error for each form that has the output	each form	conflict
+FK-byte	kraken	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of the first changed byte	one planted error for each form that has the output	each form	conflict
+FK-rip	kraken	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of rip	one planted error for each form that has the output	each form	conflict
+FK-flag	kraken	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: a flag with one value: that value	one planted error for each form that has the output	each form	conflict
+FR-reg	rattle	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of the first changed register (rax if none)	one planted error for each form that has the output	each form	conflict
+FR-byte	rattle	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of the first changed byte	one planted error for each form that has the output	each form	conflict
+FR-rip	rattle	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: lowest bit of rip	one planted error for each form that has the output	each form	conflict
+FR-flag	rattle	output-per-form	one-bit-flip	no	-	flip one bit in the output of one form: a flag with one value: that value	one planted error for each form that has the output	each form	conflict

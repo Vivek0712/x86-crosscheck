@@ -1,0 +1,78 @@
+== own: 21720 cases, sha256 3808b757a63a6285b01eb8ab407209a43e460bc539e1735dedb22ef5769dfa6a
+the unchanged program again: byte-identical, sha256 d09ae3e052f5d6cc61c261b1dcefb7af8cc2052abcef106054d2633f93007aab
+asleep, the changed copies give the groups of the unchanged program: True (21720 cases)
+21720 cases, 170 forms; {'caught': 76, 'NEVER ACTED': 1}
+R15 NEVER ACTED 
+== sweep: 48840 cases, sha256 e69cef866058ca93b964e91c7fbf1fa49dfb2b7ff8dcc11b2ede1907e7d57705
+asleep, the changed copies give the groups of the unchanged program: True (48840 cases)
+48840 cases, 171 forms; {'caught': 76, 'NEVER ACTED': 1}
+R17 NEVER ACTED 
+== corners: 100912 cases, sha256 045856303454d063d3534f1353f8c9e9ab8dc55ee94817597bf61677f2f40c07
+== own-fast: 21720 cases, sha256 3808b757a63a6285b01eb8ab407209a43e460bc539e1735dedb22ef5769dfa6a
+asleep, the changed copies give the groups of the unchanged program: True (21720 cases)
+21720 cases, 170 forms; {'caught': 76, 'NEVER ACTED': 1}
+R15 NEVER ACTED 
+== corners: 100577 cases, sha256 df216cc71cb778a9692d57ee50e672323af524f1ed8bc31c1efee593199f2e09
+one-bit errors: 170 forms; 1068 pairs of form and error acted; pairs never caught: []; forms with a caught error on both sides: 170
+asleep, the changed copies give the groups of the unchanged program: True (100577 cases)
+100577 cases, 297 forms; {'caught': 75, 'NEVER ACTED': 2}
+R17 NEVER ACTED 
+D06 NEVER ACTED 
+== rsp-base: 480 cases, sha256 7cd0d53e9451b80a78f7c40616a12ba29e670cd18ab44365edd8f2b8b41d11d7
+asleep, the changed copies give the groups of the unchanged program: True (480 cases)
+480 cases, 1 forms; {'NEVER ACTED': 47, 'MISSED': 2, 'caught': 27, 'caught, other direction': 1}
+K01 NEVER ACTED 
+K02 NEVER ACTED 
+K03 NEVER ACTED 
+K04 NEVER ACTED 
+K05 NEVER ACTED 
+K06 NEVER ACTED 
+K07 NEVER ACTED 
+K08 NEVER ACTED 
+K09 NEVER ACTED 
+K10 NEVER ACTED 
+K11 NEVER ACTED 
+K12 NEVER ACTED 
+K13 MISSED 
+K14 NEVER ACTED 
+K15 NEVER ACTED 
+K16 NEVER ACTED 
+K17 NEVER ACTED 
+K18 NEVER ACTED 
+K19 MISSED 
+K20 NEVER ACTED 
+K21 NEVER ACTED 
+R01 NEVER ACTED 
+R02 NEVER ACTED 
+R03 NEVER ACTED 
+R04 NEVER ACTED 
+R05 NEVER ACTED 
+R06 NEVER ACTED 
+R07 NEVER ACTED 
+R08 NEVER ACTED 
+R09 NEVER ACTED 
+R10 NEVER ACTED 
+R11 NEVER ACTED 
+R12 NEVER ACTED 
+R14 NEVER ACTED 
+R16 NEVER ACTED 
+R17 NEVER ACTED 
+D01 caught, other direction kraken-allows-more:1
+D02 NEVER ACTED 
+D03 NEVER ACTED 
+D04 NEVER ACTED 
+D05 NEVER ACTED 
+D07 NEVER ACTED 
+D08 NEVER ACTED 
+D09 NEVER ACTED 
+OK02 NEVER ACTED 
+OR02 NEVER ACTED 
+OK04 NEVER ACTED 
+OR04 NEVER ACTED 
+OK05 NEVER ACTED 
+OR05 NEVER ACTED 
+end 2026-12-29T06:40:58Z
+own: 76 of 77; missed ['R15']
+sweep: 76 of 77; missed ['R17']
+corners: 75 of 77; missed ['R17', 'D06']
+in any of the three: 77 of 77

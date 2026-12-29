@@ -1,0 +1,16 @@
+what,threads,clock,unit,repeats,cases,median,least,most,half_quartile_range
+kraken-fast,1,inside,cases/s,7,5760,5466.4,4699.4,7345.9,204.6
+kraken-full,1,inside,cases/s,7,5760,562.7,504.0,721.5,20.3
+rattle-intel,1,inside,cases/s,7,5760,19899.3,17015.7,25654.0,2003.4
+rattle-amd,1,inside,cases/s,7,5760,19368.1,15595.4,24205.6,3025.4
+pair-fast,1,inside,cases/s,7,5760,3527.0,3106.6,4502.3,670.2
+start-up,1,wall,ms,21,0,44.3,33.7,277.4,6.1
+start-up,1,cpu,ms,21,0,39.2,29.9,78.6,2.4
+pair --fast,1,wall,cases/s,7,5760,2896.1,2730.7,3005.2,102.9
+pair --fast,1,cpu,cases/s,7,5760,2904.2,2754.2,3017.6,92.8
+pair --fast,2,wall,cases/s,7,5760,5506.3,5057.4,5960.0,432.2
+pair --fast,2,cpu,cases/s,7,5760,2879.4,2672.5,3086.2,169.5
+pair --fast,4,wall,cases/s,7,5760,8522.6,7967.1,9029.9,439.5
+pair --fast,4,cpu,cases/s,7,5760,2488.8,2278.1,2585.6,81.2
+pair full read-back,4,wall,cases/s,7,5760,1519.3,1485.9,1561.7,26.5
+pair full read-back,4,cpu,cases/s,7,5760,404.3,397.5,418.9,5.5

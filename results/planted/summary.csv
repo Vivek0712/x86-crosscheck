@@ -1,0 +1,78 @@
+error,side,layer,category,rare,real_source,description,caught_own,caught_sweep,caught_corners,caught_as_expected_in_any
+K01,kraken,semantics-copy,flags,yes,-,"adc: CF is result < destination, so the carry is lost when the source is all ones",8,12,126,yes
+K02,kraken,semantics-copy,flags,yes,-,"sbb: CF is destination < source, so the borrow is lost when both are equal",22,78,97,yes
+K03,kraken,semantics-copy,zero-extension,yes,arxiv.org/abs/2611.40606,32-bit shift with masked count 0 does not clear the upper half,31,23,262,yes
+K04,kraken,semantics-copy,shift-mask,no,-,64-bit shifts mask the count to 5 bits,232,311,2792,yes
+K05,kraken,semantics-copy,corner-value,yes,-,bsr of zero writes all ones,38,118,1901,yes
+K06,kraken,semantics-copy,flags,no,-,dec sets CF as sub does,99,234,121,yes
+K07,kraken,semantics-copy,flags,yes,-,neg always clears OF,9,7,8,yes
+K08,kraken,semantics-copy,narrow-undefined,no,-,test clears AF instead of leaving it undefined,1232,2455,4408,yes
+K09,kraken,semantics-copy,narrow-undefined,no,-,imul: undefined ZF always equals undefined SF,588,1135,5454,yes
+K10,kraken,semantics-copy,operand-order,no,-,cmp with memory on the left subtracts the wrong way round,725,2009,2963,yes
+K11,kraken,semantics-copy,stack-pointer,yes,"8086 behaviour (textbook, no link checked)",push rsp stores the pointer after the decrement,19,8,1,yes
+K12,kraken,semantics-copy,memory-width,no,-,32-bit store writes 8 bytes,578,1857,2850,yes
+K13,kraken,semantics-copy,missing-fault,no,-,a load that touches unmapped memory reads zero,1411,3539,1941,yes
+K14,kraken,semantics-copy,missing-fault,no,-,div does not check that the quotient fits,16,120,2691,yes
+K15,kraken,semantics-copy,extra-fault,yes,-,div refuses the largest quotient that fits,9,34,172,yes
+K16,kraken,semantics-copy,address,no,-,rip operands count from the start of the instruction,59,3432,2537,yes
+K17,kraken,semantics-copy,zero-extension,yes,-,a 32-bit write to r13 keeps the upper half,119,196,947,yes
+K18,kraken,semantics-copy,condition,yes,-,condition g ignores ZF,26,70,153,yes
+K19,kraken,semantics-copy,memory-address,yes,-,an 8-byte store across a page end wraps to the start of the same page,120,422,347,yes
+K20,kraken,semantics-copy,flags,yes,-,imul: CF and OF clear for least number times -1,4,3,17,yes
+K21,kraken,semantics-copy,zero-extension,no,lore.kernel.org/1427719163-5429-2-git-send-email-namit@cs.technion.ac.il (KVM; seen in a search result only),32-bit cmov that is not taken keeps the upper half,162,395,1514,yes
+R01,rattle,semantics-copy,flags,yes,-,sbb: AF ignores the borrow in,37,110,284,yes
+R02,rattle,semantics-copy,flags,yes,-,shr: CF is taken one bit too high when the count is width - 1,8,5,159,yes
+R03,rattle,semantics-copy,shift-mask,no,-,32-bit shifts mask the count to 6 bits,190,159,3090,yes
+R04,rattle,semantics-copy,flags,no,-,PF counts 16 result bits instead of 8,2644,4838,4810,yes
+R05,rattle,semantics-copy,corner-value,yes,-,64-bit bsr of zero writes zero,16,48,741,yes
+R06,rattle,semantics-copy,zero-extension,no,-,movslq zero-extends,30,88,73,yes
+R07,rattle,semantics-copy,stack-pointer,yes,-,pop rsp adds 8 to the loaded value,22,8,1,yes
+R08,rattle,semantics-copy,missing-fault,no,-,32-bit div does not fault on overflow of the quotient,10,60,1097,yes
+R09,rattle,semantics-copy,narrow-undefined,no,-,"and, or, xor, test keep AF instead of leaving it undefined",3907,7998,15063,yes
+R10,rattle,semantics-copy,wide-undefined,yes,-,shift by one leaves OF undefined,341,449,1224,yes
+R11,rattle,semantics-copy,flags,yes,-,dec always clears OF,6,7,6,yes
+R12,rattle,semantics-copy,memory-width,no,-,16-bit mov to memory writes one byte,185,419,307,yes
+R13,rattle,semantics-copy,address,no,-,index scale 8 is taken as 4,780,1458,3343,yes
+R14,rattle,semantics-copy,stack-pointer,yes,-,call with distance 0 pushes nothing,11,5,24,yes
+R15,rattle,semantics-copy,stack-pointer,yes,-,push of memory addressed by rsp uses the decremented rsp,0,3,13,yes
+R16,rattle,semantics-copy,zero-extension,no,-,32-bit bswap keeps the upper half,40,120,48,yes
+R17,rattle,semantics-copy,extra-fault,yes,github.com/acl2/acl2/issues/2123,"pop raises a stack fault when the new rsp is not canonical, though the load is",2,0,0,yes
+D01,kraken,decoder-copy,decoder,yes,-,r12 as index is read as no index,222,256,1044,yes
+D02,kraken,decoder-copy,decoder,yes,-,spl bpl sil dil (with REX) are read as ah ch dh bh,295,360,1608,yes
+D03,kraken,decoder-copy,decoder,yes,-,8-bit displacement 0x80 is read as +128,280,89,1461,yes
+D04,kraken,decoder-copy,decoder,no,-,length of mov with a 64-bit immediate is one too large,140,200,48,yes
+D05,kraken,decoder-copy,decoder,no,github.com/NationalSecurityAgency/ghidra/pull/6521,64-bit sbb zero-extends its 32-bit immediate,38,20,11,yes
+D06,rattle,decoder-copy,decoder,yes,-,"SIB with no base (mod 0, base 5) and REX.B set still adds r13",387,251,0,yes
+D07,rattle,decoder-copy,decoder,yes,-,conditions le and g are swapped,181,446,1159,yes
+D08,rattle,decoder-copy,decoder,no,-,8-bit immediates are zero-extended,363,852,1446,yes
+D09,rattle,decoder-copy,decoder,yes,-,ah ch dh bh (no REX) are read as spl bpl sil dil,159,185,597,yes
+OK01,kraken,output,wrong-register,no,-,a changed register value goes to the next register,10019,20431,57438,yes
+OR01,rattle,output,wrong-register,no,-,a changed register value goes to the next register,10019,20431,57443,yes
+OK02,kraken,output,zero-extension,no,-,a register whose upper half was cleared keeps it,2780,6418,21011,yes
+OR02,rattle,output,zero-extension,no,-,a register whose upper half was cleared keeps it,2789,6456,21537,yes
+OK03,kraken,output,flags,no,-,SF is flipped in every outcome,17395,36528,77535,yes
+OR03,rattle,output,flags,no,-,SF is flipped in every outcome,17395,36528,77535,yes
+OK04,kraken,output,narrow-undefined,no,-,if both values of AF are allowed only 0 is kept,6212,12448,47377,yes
+OR04,rattle,output,narrow-undefined,no,-,if both values of AF are allowed only 0 is kept,6212,12448,47377,yes
+OK05,kraken,output,outcome-dropped,no,-,the first flag value of a set of two or more is dropped,6212,12448,47377,yes
+OR05,rattle,output,outcome-dropped,no,-,the first flag value of a set of two or more is dropped,6212,12448,47377,yes
+OK06,kraken,output,outcome-added,no,-,one flag value that is not allowed is added,18426,38650,89072,yes
+OR06,rattle,output,outcome-added,no,-,one flag value that is not allowed is added,18426,38625,89044,yes
+OK07,kraken,output,memory-address,no,-,the first changed byte is reported one address higher,2349,6208,8723,yes
+OR07,rattle,output,memory-address,no,-,the first changed byte is reported one address higher,2349,6208,8723,yes
+OK08,kraken,output,missing-fault,no,-,a fault is replaced by going on with nothing changed,2403,6066,7859,yes
+OR08,rattle,output,missing-fault,no,-,a fault is replaced by going on with nothing changed,2429,6127,8041,yes
+OK09,kraken,output,wrong-fault,no,-,divide faults become memory faults and the reverse,2403,6066,7859,yes
+OR09,rattle,output,wrong-fault,no,-,divide faults become memory faults and the reverse,2403,6066,7859,yes
+OK10,kraken,output,frame,no,-,a register outside the shared state is reported changed,18626,39050,90669,yes
+OR10,rattle,output,frame,no,-,a register outside the shared state is reported changed,18626,39050,90669,yes
+OK11,kraken,output,rip,no,-,rip is one too large,18626,39050,90669,yes
+OR11,rattle,output,rip,no,-,rip is one too large,18626,39050,90669,yes
+FK-reg,kraken,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of the first changed register (rax if none),18626,39050,90669,yes
+FK-byte,kraken,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of the first changed byte,2349,6208,8723,yes
+FK-rip,kraken,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of rip,18626,39050,90669,yes
+FK-flag,kraken,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: a flag with one value: that value,18426,38650,89072,yes
+FR-reg,rattle,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of the first changed register (rax if none),18626,39050,90669,yes
+FR-byte,rattle,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of the first changed byte,2349,6208,8723,yes
+FR-rip,rattle,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: lowest bit of rip,18626,39050,90669,yes
+FR-flag,rattle,output-per-form,one-bit-flip,no,-,flip one bit in the output of one form: a flag with one value: that value,18426,38650,89072,yes

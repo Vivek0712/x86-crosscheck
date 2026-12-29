@@ -1,0 +1,78 @@
+id	side	layer	category	rare	real	cases	acted	caught	caught_as_expected	acted_not_caught	text_differs	forms_acted	forms_caught	groups	forms_acted_but_never_caught	status
+K01	kraken	semantics-copy	flags	yes	False	48840	12	12	12	0	0	4	4	conflict:12		caught
+K02	kraken	semantics-copy	flags	yes	False	48840	78	78	78	0	0	3	3	conflict:78		caught
+K03	kraken	semantics-copy	zero-extension	yes	True	48840	23	23	23	0	0	3	3	conflict:23		caught
+K04	kraken	semantics-copy	shift-mask	no	False	48840	365	311	311	54	0	5	5	conflict:311		caught
+K05	kraken	semantics-copy	corner-value	yes	False	48840	120	118	118	2	0	2	2	conflict:118		caught
+K06	kraken	semantics-copy	flags	no	False	48840	275	234	234	41	0	2	2	conflict:234		caught
+K07	kraken	semantics-copy	flags	yes	False	48840	7	7	7	0	0	2	2	conflict:7		caught
+K08	kraken	semantics-copy	narrow-undefined	no	False	48840	2557	2455	2455	102	0	11	11	rattle-allows-more:2455		caught
+K09	kraken	semantics-copy	narrow-undefined	no	False	48840	1182	1135	1135	47	0	5	5	rattle-allows-more:1135		caught
+K10	kraken	semantics-copy	operand-order	no	False	48840	2190	2009	2009	181	0	8	8	conflict:2009		caught
+K11	kraken	semantics-copy	stack-pointer	yes	True	48840	13	8	8	5	0	1	1	conflict:8		caught
+K12	kraken	semantics-copy	memory-width	no	False	48840	2452	1857	1857	595	0	7	7	conflict:1857		caught
+K13	kraken	semantics-copy	missing-fault	no	False	48840	4783	3539	3539	1244	0	54	40	conflict:3539 rattle-allows-more:93	adcq r64,m64;addl imm,m32;addl r32,m32;addq imm,m64;addq r64,m64;andb imm,m8;andl r32,m32;decq m64;orl r32,m32;orq imm,m64;orq r64,m64;subl imm,m32;subq imm,m64;subq r64,m64	caught
+K14	kraken	semantics-copy	missing-fault	no	False	48840	120	120	120	0	0	2	2	conflict:120		caught
+K15	kraken	semantics-copy	extra-fault	yes	False	48840	34	34	34	0	0	2	2	kraken-allows-more:34		caught
+K16	kraken	semantics-copy	address	no	False	48840	3720	3432	3421	288	0	62	62	conflict:3421 kraken-allows-more:11		caught
+K17	kraken	semantics-copy	zero-extension	yes	False	48840	201	196	196	5	0	36	36	conflict:196		caught
+K18	kraken	semantics-copy	condition	yes	False	48840	71	70	70	1	0	1	1	conflict:70		caught
+K19	kraken	semantics-copy	memory-address	yes	False	48840	608	422	422	186	0	14	14	conflict:422		caught
+K20	kraken	semantics-copy	flags	yes	False	48840	3	3	3	0	0	3	3	conflict:3		caught
+K21	kraken	semantics-copy	zero-extension	no	True	48840	395	395	395	0	0	6	6	conflict:395		caught
+R01	rattle	semantics-copy	flags	yes	False	48840	110	110	110	0	0	3	3	conflict:110		caught
+R02	rattle	semantics-copy	flags	yes	False	48840	5	5	5	0	0	3	3	conflict:5		caught
+R03	rattle	semantics-copy	shift-mask	no	False	48840	159	159	145	0	0	3	3	conflict:145 rattle-allows-more:20		caught
+R04	rattle	semantics-copy	flags	no	False	48840	4838	4838	4838	0	0	75	75	conflict:4838		caught
+R05	rattle	semantics-copy	corner-value	yes	False	48840	48	48	48	0	0	1	1	conflict:48		caught
+R06	rattle	semantics-copy	zero-extension	no	False	48840	88	88	88	0	0	1	1	conflict:88		caught
+R07	rattle	semantics-copy	stack-pointer	yes	False	48840	8	8	8	0	0	1	1	conflict:8		caught
+R08	rattle	semantics-copy	missing-fault	no	False	48840	60	60	60	0	0	1	1	kraken-allows-more:60		caught
+R09	rattle	semantics-copy	narrow-undefined	no	False	48840	7998	7998	7998	0	0	35	35	kraken-allows-more:7998		caught
+R10	rattle	semantics-copy	wide-undefined	yes	False	48840	449	449	449	0	0	10	10	rattle-allows-more:449		caught
+R11	rattle	semantics-copy	flags	yes	False	48840	7	7	7	0	0	2	2	conflict:7		caught
+R12	rattle	semantics-copy	memory-width	no	False	48840	880	419	405	461	0	2	2	conflict:405 kraken-allows-more:12 same:2		caught
+R13	rattle	semantics-copy	address	no	False	48840	2477	1458	1450	1019	0	62	62	conflict:1450 rattle-allows-more:11 kraken-allows-more:7 same:1		caught
+R14	rattle	semantics-copy	stack-pointer	yes	False	48840	5	5	2	0	0	1	1	kraken-allows-more:3 conflict:2		caught
+R15	rattle	semantics-copy	stack-pointer	yes	False	48840	4	3	3	1	0	1	1	conflict:3		caught
+R16	rattle	semantics-copy	zero-extension	no	False	48840	120	120	120	0	0	1	1	conflict:120		caught
+R17	rattle	semantics-copy	extra-fault	yes	True	48840	0	0	0	0	0	0	0			NEVER ACTED
+D01	kraken	decoder-copy	decoder	yes	False	48840	379	256	83	123	379	63	62	kraken-allows-more:137 conflict:83 same:36	prefetcht0 m8	caught
+D02	kraken	decoder-copy	decoder	yes	False	48840	463	360	360	103	463	13	13	conflict:360		caught
+D03	kraken	decoder-copy	decoder	yes	False	48840	156	89	81	67	156	60	48	conflict:81 kraken-allows-more:6 same:2	addq imm,m64;andb imm,m8;cmpb m8,r8;cmpl imm,m32;cmpq m64,r64;decq m64;orl m32,r32;orq imm,m64;orq r64,m64;pushq m64;sbbq m64,r64;subl imm,m32	caught
+D04	kraken	decoder-copy	decoder	no	False	48840	200	200	200	0	200	1	1	conflict:200		caught
+D05	kraken	decoder-copy	decoder	no	True	48840	20	20	20	0	20	1	1	conflict:20		caught
+D06	rattle	decoder-copy	decoder	yes	False	48840	393	251	251	142	393	63	61	conflict:251 rattle-allows-more:3	mulq m64;prefetcht0 m8	caught
+D07	rattle	decoder-copy	decoder	yes	False	48840	520	446	446	74	520	2	2	conflict:446		caught
+D08	rattle	decoder-copy	decoder	no	False	48840	1111	852	852	259	1111	28	28	conflict:852		caught
+D09	rattle	decoder-copy	decoder	yes	False	48840	224	185	185	39	224	13	13	conflict:185		caught
+OK01	kraken	output	wrong-register	no	False	48840	21308	20431	20431	877	0	104	104	conflict:20431		caught
+OR01	rattle	output	wrong-register	no	False	48840	20497	20431	20431	66	0	104	104	conflict:20431		caught
+OK02	kraken	output	zero-extension	no	False	48840	6580	6418	6418	162	0	89	89	conflict:6418		caught
+OR02	rattle	output	zero-extension	no	False	48840	6484	6456	6418	28	0	89	89	conflict:6418 kraken-allows-more:38		caught
+OK03	kraken	output	flags	no	False	48840	42574	36528	36528	6046	0	170	159	conflict:36528	bsrl r32,r32;bsrq r64,r64;divl r32;divq r64;imull imm,r32,r32;imulq imm,m64,r64;imulq imm,r64,r64;imulq m64,r64;imulq r64,r64;mulq m64;mulq r64	caught
+OR03	rattle	output	flags	no	False	48840	39143	36528	36528	2615	0	170	159	conflict:36528	bsrl r32,r32;bsrq r64,r64;divl r32;divq r64;imull imm,r32,r32;imulq imm,m64,r64;imulq imm,r64,r64;imulq m64,r64;imulq r64,r64;mulq m64;mulq r64	caught
+OK04	kraken	output	narrow-undefined	no	False	48840	13161	12448	12448	713	0	56	56	rattle-allows-more:12448 conflict:243		caught
+OR04	rattle	output	narrow-undefined	no	False	48840	12448	12448	12448	0	0	56	56	kraken-allows-more:12448		caught
+OK05	kraken	output	outcome-dropped	no	False	48840	13161	12448	12448	713	0	56	56	rattle-allows-more:12448 conflict:482		caught
+OR05	rattle	output	outcome-dropped	no	False	48840	12448	12448	12448	0	0	56	56	kraken-allows-more:12448		caught
+OK06	kraken	output	outcome-added	no	False	48840	42174	38650	38625	3524	0	168	168	kraken-allows-more:38625 conflict:25		caught
+OR06	rattle	output	outcome-added	no	False	48840	38743	38625	38625	118	0	168	168	rattle-allows-more:38625 conflict:82		caught
+OK07	kraken	output	memory-address	no	False	48840	8249	6208	6208	2041	0	26	26	conflict:6208		caught
+OR07	rattle	output	memory-address	no	False	48840	6208	6208	6208	0	0	26	26	conflict:6208		caught
+OK08	kraken	output	missing-fault	no	False	48840	6066	6066	6066	0	0	67	67	conflict:6066 rattle-allows-more:65		caught
+OR08	rattle	output	missing-fault	no	False	48840	9615	6127	6074	3488	0	80	67	kraken-allows-more:6074 same:44 conflict:9	ja label;jae label;jb label;jbe label;je label;jg label;jge label;jl label;jle label;jmp label;jne label;jns label;js label	caught
+OK09	kraken	output	wrong-fault	no	False	48840	6066	6066	6066	0	0	67	67	kraken-allows-more:6066		caught
+OR09	rattle	output	wrong-fault	no	False	48840	9615	6066	6066	3549	0	80	67	kraken-allows-more:6066	ja label;jae label;jb label;jbe label;je label;jg label;jge label;jl label;jle label;jmp label;jne label;jns label;js label	caught
+OK10	kraken	output	frame	no	False	48840	42574	39050	39050	3524	0	170	170	conflict:39050		caught
+OR10	rattle	output	frame	no	False	48840	39143	39050	39050	93	0	170	170	conflict:39050		caught
+OK11	kraken	output	rip	no	False	48840	42574	39050	39050	3524	0	170	170	conflict:39050		caught
+OR11	rattle	output	rip	no	False	48840	39143	39050	39050	93	0	170	170	conflict:39050		caught
+FK-reg	kraken	output-per-form	one-bit-flip	no	False	48840	42574	39050	39050	3524	0	170	170	conflict:39050		caught
+FK-byte	kraken	output-per-form	one-bit-flip	no	False	48840	8249	6208	6208	2041	0	26	26	conflict:6208		caught
+FK-rip	kraken	output-per-form	one-bit-flip	no	False	48840	42574	39050	39050	3524	0	170	170	conflict:39050		caught
+FK-flag	kraken	output-per-form	one-bit-flip	no	False	48840	42174	38650	38650	3524	0	168	168	conflict:38650		caught
+FR-reg	rattle	output-per-form	one-bit-flip	no	False	48840	39143	39050	39050	93	0	170	170	conflict:39050		caught
+FR-byte	rattle	output-per-form	one-bit-flip	no	False	48840	6208	6208	6208	0	0	26	26	conflict:6208		caught
+FR-rip	rattle	output-per-form	one-bit-flip	no	False	48840	39143	39050	39050	93	0	170	170	conflict:39050		caught
+FR-flag	rattle	output-per-form	one-bit-flip	no	False	48840	38743	38650	38650	93	0	168	168	conflict:38650		caught

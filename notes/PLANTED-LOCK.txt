@@ -1,0 +1,18 @@
+2026-12-29T05:52:58Z  sha256 7b0b16652ebf0f5c55e56bfc2cb2ec9cf556a38fcacb2ba905a3eaeebef086b8  notes/PLANTED.tsv
+Chosen by reading both sources and past bug reports, before any planted error was built or run, before my case generator
+existed. W/compare did not exist when I started the list; one file (x86enc.py) appeared there minutes before I saved it,
+and I have not read it. Seen beforehand: the hand cases of results/smoke and their summary counts.
+The time is from the local clock. It proves nothing to outsiders. Changes to the list go below this line, with reasons.
+---
+2026-12-29T06:02:16Z  my generator as it stood after the first trial runs (20 cases per form), sha256 1b341a1874f3aed4480b5cd159c8f312e4105da3819cf2bbf43d4e707b18f4d0  planted/gen.py
+Before this, trial runs led to two changes, neither chosen to catch an error: rip operands of lea overflowed, and the slow stratum
+shape became an option. In the trial R15 (push of memory addressed by rsp) never acted, because this generator fixes rsp before it
+picks the address. The generator is left like that for the main run, and R15 is reported as missed by it.
+Building note: 16 of the K errors first never acted, because Lean puts copies of the semantics into the adapter's object file.
+KrakenSide.lean is therefore compiled again, unchanged but for its theorems, against the changed semantics (build_planted.py).
+2026-12-29T06:10:13Z  the main run was started for 10 seeds; it is cut to 5 for time, on a machine with load above 30. Decided after seed 1 was seen
+(76 of 77 caught, R15 not). Detection on the cases of compare/ is run once, on compare/gen_sweep.py and gen_corners.py output, after that.
+2026-12-29T06:12:27Z  planted/gen.py got the option --rsp-base, off by default (default output unchanged), to reach R15. Made after R15 was seen
+missed, so its result with that option is reported apart from the main run and does not turn the miss into a hit.
+2026-12-29T06:32:24Z  the planted run on compare/gen_corners.py was stopped after 51,890 of 100,912 cases: 335 cases of the stratum shape made it stall.
+It is run again without that stratum. No planted error is aimed at it. Result so far: R15 missed by my cases, R17 missed by the sweep's.

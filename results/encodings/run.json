@@ -1,0 +1,50 @@
+{
+ "name": "encodings",
+ "options": [
+  "--each-encoding",
+  "4"
+ ],
+ "jobs": 4,
+ "seconds_generate": 3.6,
+ "seconds_run": 7.9,
+ "system": "Darwin arm64",
+ "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "sources_sha256": {
+  "harness/Common.lean": "180983bf8419bb5ed9dfe96298c8dc565ee3efa5511c749d1cdf2a45a3c1b59c",
+  "harness/DoppioDecode.lean": "228bca372bfc3e6ba46b4f99b70c3e2e95e0810e01b47595086b20338ead95f6",
+  "harness/KrakenSide.lean": "992f052e89b89f72a71d295ee4e39f443b29e83bdb4ecae1de0de87247b362e5",
+  "harness/RattleSide.lean": "f287e142d98696f5839c8fb31d20498bb4239f5f2fa7217f8ba733349cb7d4e3",
+  "harness/Run.lean": "ca79896ea9cf6c95661468bd6c1f3a53ad9901f480737564951962d2673c24b0",
+  "compare/gen_sweep.py": "04eafd60d652d9081c6d82db7a04370b879a5dbcc6ba2207a939c2100c834d92",
+  "compare/x86enc.py": "07eb91623c3feba0ab9bd7cbd5d523a5c00a234b992cde9b114fd08ec2b2e275",
+  "notes/FORMS.tsv": "fa7654f676d878130866ca048f88dd23891873bd6bd02d17bdb9be7ffafbb0ec"
+ },
+ "parts": [
+  {
+   "cases": 17662,
+   "cases_sha256": "5e7cd35553090593d53f35ed4b21adf2a3bdf69e4a2263c8b638c1e20c60b320",
+   "records_sha256": "1dc265cae1161f273b6d38303f14c5a1c616a377f47eea3aa0a46255fcd2a4eb",
+   "counts": "same 35313, kraken-allows-more 9, rattle-allows-more 0, conflict 0, not-compared 2, unreadable lines 0"
+  },
+  {
+   "cases": 17662,
+   "cases_sha256": "c0411138763c86cc455892dd0c35ed5f93b838fbddb84492f8afc03a1170994e",
+   "records_sha256": "8836d7769b89cf576cf4a0785d2f31d047db1247ad1e122e8b960dbdc351ed8b",
+   "counts": "same 35313, kraken-allows-more 9, rattle-allows-more 0, conflict 0, not-compared 2, unreadable lines 0"
+  },
+  {
+   "cases": 17662,
+   "cases_sha256": "c55fcc7f8f63631b439caa78cc03e9a13e3514ebac998865797e995f021c16a8",
+   "records_sha256": "67ad30d46a56c7b7ad45510f62c9bcc3faeadb90f0ab470617d1ac0ef75d1dc4",
+   "counts": "same 35313, kraken-allows-more 9, rattle-allows-more 0, conflict 0, not-compared 2, unreadable lines 0"
+  },
+  {
+   "cases": 17662,
+   "cases_sha256": "aaa818b1cc8944a8ab74b1f72c1594bf835af88f24a1415755d8576b1f27da82",
+   "records_sha256": "e7b5b678a425b0aeb340715ac5e8ef4cec39a724efc017784396037e48474525",
+   "counts": "same 35313, kraken-allows-more 9, rattle-allows-more 0, conflict 0, not-compared 2, unreadable lines 0"
+  }
+ ],
+ "read_back_sample": 2020,
+ "read_back_equal": true
+}

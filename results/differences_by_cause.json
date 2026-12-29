@@ -1,0 +1,1741 @@
+[
+ {
+  "group": "conflict",
+  "stratum": "bsr-zero",
+  "reason": "kraken 1 end states; rattle 2 end states; rattle has other registers or memory; kraken has more flag values",
+  "tags": "",
+  "records": 593,
+  "records_by_vendor": {
+   "intel": 593,
+   "amd": 0
+  },
+  "instructions": [
+   "bsr.32"
+  ],
+  "example": {
+   "bytes": "0fbdca",
+   "case": 8,
+   "form": "bsrl r32,r32",
+   "group": "conflict",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0xff00ff00ff00ff00",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0xffffffff00000100",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "ktext": "bsr.32 ecx, edx",
+   "profile": "intel",
+   "rattle": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x500",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0xffffffff00000100",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     },
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x500",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x100",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "rtext": "bsr.32 ecx, edx",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0xffffffff00000100",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "bsr-zero",
+   "tags": [],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "conflict",
+    "instruction": "bsr.32",
+    "reason": "kraken 1 end states; rattle 2 end states; rattle has other registers or memory; kraken has more flag values",
+    "stratum": "bsr-zero",
+    "tags": "",
+    "vendor": "intel"
+   },
+   "count": 593,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "conflict",
+  "stratum": "noncanonical",
+  "reason": "kraken 1 end states; rattle memory",
+  "tags": "rattle-gp",
+  "records": 10990,
+  "records_by_vendor": {
+   "intel": 5519,
+   "amd": 5471
+  },
+  "instructions": [
+   "adc.64",
+   "add.32",
+   "add.64",
+   "and.32",
+   "and.64",
+   "and.8",
+   "call",
+   "cmovc.32",
+   "cmovz.64",
+   "cmp.16",
+   "cmp.32",
+   "cmp.64",
+   "cmp.8",
+   "dec.64",
+   "imul.64",
+   "ja",
+   "jbe",
+   "jc",
+   "jg",
+   "jge",
+   "jl",
+   "jle",
+   "jmp",
+   "jnc",
+   "jns",
+   "jnz",
+   "js",
+   "jz",
+   "mov.16",
+   "mov.32",
+   "mov.64",
+   "mov.8",
+   "movsx.64.32",
+   "movzx.32.16",
+   "movzx.32.8",
+   "mul.64",
+   "or.16",
+   "or.32",
+   "or.64",
+   "push.64",
+   "ret",
+   "sbb.64",
+   "sub.32",
+   "sub.64",
+   "test.32",
+   "test.64",
+   "test.8",
+   "xor.64"
+  ],
+  "example": {
+   "bytes": "c3",
+   "case": 4,
+   "form": "retq -",
+   "group": "conflict",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x1059b1f1368"
+      },
+      "rip": "0xe3e3e3e3e3e3e3e3"
+     }
+    ]
+   },
+   "ktext": "ret",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "rtext": "ret",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [
+     {
+      "base": "0x1059b1f1000",
+      "fill": 227,
+      "over": [],
+      "perm": "rw-"
+     }
+    ],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x1059b1f1360"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "rattle-gp"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "conflict",
+    "instruction": "ret",
+    "reason": "kraken 1 end states; rattle memory",
+    "stratum": "noncanonical",
+    "tags": "rattle-gp",
+    "vendor": "amd"
+   },
+   "count": 105,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "conflict",
+  "stratum": "noncanonical",
+  "reason": "kraken 1 end states; rattle memory",
+  "tags": "rattle-ss",
+  "records": 2222,
+  "records_by_vendor": {
+   "intel": 1124,
+   "amd": 1098
+  },
+  "instructions": [
+   "adc.64",
+   "add.32",
+   "add.64",
+   "and.32",
+   "and.64",
+   "and.8",
+   "call",
+   "cmovc.32",
+   "cmovz.64",
+   "cmp.16",
+   "cmp.32",
+   "cmp.64",
+   "cmp.8",
+   "dec.64",
+   "imul.64",
+   "mov.16",
+   "mov.32",
+   "mov.64",
+   "mov.8",
+   "movsx.64.32",
+   "movzx.32.16",
+   "movzx.32.8",
+   "mul.64",
+   "or.16",
+   "or.32",
+   "or.64",
+   "pop.64",
+   "push.64",
+   "ret",
+   "sbb.64",
+   "sub.32",
+   "sub.64",
+   "test.32",
+   "test.64",
+   "test.8",
+   "xor.64"
+  ],
+  "example": {
+   "bytes": "57",
+   "case": 0,
+   "form": "pushq r64",
+   "group": "conflict",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x1000000000030"
+      },
+      "rip": "0x401001"
+     }
+    ]
+   },
+   "ktext": "push.64 rdi",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "rtext": "push.64 rdi",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [
+     {
+      "base": "0x1000000000000",
+      "fill": 0,
+      "over": [],
+      "perm": "rw-"
+     }
+    ],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x1000000000038"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "rattle-ss"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "conflict",
+    "instruction": "push.64",
+    "reason": "kraken 1 end states; rattle memory",
+    "stratum": "noncanonical",
+    "tags": "rattle-ss",
+    "vendor": "amd"
+   },
+   "count": 180,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "conflict",
+  "stratum": "rights",
+  "reason": "kraken 1 end states; rattle memory",
+  "tags": "rattle-pf",
+  "records": 10400,
+  "records_by_vendor": {
+   "intel": 5200,
+   "amd": 5200
+  },
+  "instructions": [
+   "adc.64",
+   "add.32",
+   "add.64",
+   "and.32",
+   "and.8",
+   "call",
+   "dec.64",
+   "mov.16",
+   "mov.32",
+   "mov.64",
+   "mov.8",
+   "or.32",
+   "or.64",
+   "push.64",
+   "sub.32",
+   "sub.64"
+  ],
+  "example": {
+   "bytes": "50",
+   "case": 0,
+   "form": "pushq r64",
+   "group": "conflict",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0xd1d02ecbae0"
+      },
+      "rip": "0x401001"
+     }
+    ]
+   },
+   "ktext": "push.64 rax",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "rtext": "push.64 rax",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [
+     {
+      "base": "0xd1d02ecb000",
+      "fill": 0,
+      "over": [],
+      "perm": "r--"
+     }
+    ],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0xd1d02ecbae8"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "rights",
+   "tags": [
+    "rattle-pf"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "conflict",
+    "instruction": "push.64",
+    "reason": "kraken 1 end states; rattle memory",
+    "stratum": "rights",
+    "tags": "rattle-pf",
+    "vendor": "amd"
+   },
+   "count": 600,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "bsr-zero",
+  "reason": "kraken 1 end states; rattle 1 end states; kraken has more flag values",
+  "tags": "",
+  "records": 1407,
+  "records_by_vendor": {
+   "intel": 1407,
+   "amd": 0
+  },
+  "instructions": [
+   "bsr.32",
+   "bsr.64"
+  ],
+  "example": {
+   "bytes": "0fbdec",
+   "case": 12,
+   "form": "bsrl r32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0xff00ff00ff00ff00",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "ktext": "bsr.32 ebp, esp",
+   "profile": "intel",
+   "rattle": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x500",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "rtext": "bsr.32 ebp, esp",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "bsr-zero",
+   "tags": [],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "bsr.32",
+    "reason": "kraken 1 end states; rattle 1 end states; kraken has more flag values",
+    "stratum": "bsr-zero",
+    "tags": "",
+    "vendor": "intel"
+   },
+   "count": 407,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "main",
+  "reason": "kraken 1 end states; rattle 1 end states; kraken has more flag values",
+  "tags": "",
+  "records": 2548,
+  "records_by_vendor": {
+   "intel": 2548,
+   "amd": 0
+  },
+  "instructions": [
+   "bsr.32",
+   "bsr.64"
+  ],
+  "example": {
+   "bytes": "0fbdcc",
+   "case": 12,
+   "form": "bsrl r32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0xff00ff00ff00ff",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x1d",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0xffffffff2c53c6cf"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "ktext": "bsr.32 ecx, esp",
+   "profile": "intel",
+   "rattle": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x5",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x1d",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0xffffffff2c53c6cf"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "rtext": "bsr.32 ecx, esp",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0xffffffff2c53c6cf"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "main",
+   "tags": [],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "bsr.32",
+    "reason": "kraken 1 end states; rattle 1 end states; kraken has more flag values",
+    "stratum": "main",
+    "tags": "",
+    "vendor": "intel"
+   },
+   "count": 1260,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-gp",
+  "records": 29,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 29
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "0f4212",
+   "case": 67,
+   "form": "cmovbl m32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovc.32 edx, [rdx]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x8",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "rtext": "cmovc.32 edx, [rdx]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x8000000000000008",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "kraken-refuses",
+    "rattle-gp"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovc.32",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "kraken-refuses rattle-gp",
+    "vendor": "amd"
+   },
+   "count": 20,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-pf",
+  "records": 32,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 32
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "0f4214a4",
+   "case": 97,
+   "form": "cmovbl m32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovc.32 edx, [rsp]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "rtext": "cmovc.32 edx, [rsp]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "kraken-refuses",
+    "rattle-pf"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovc.32",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "kraken-refuses rattle-pf",
+    "vendor": "amd"
+   },
+   "count": 18,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-pf rattle-gp",
+  "records": 13,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 13
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "0f4256d2",
+   "case": 135,
+   "form": "cmovbl m32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovc.32 edx, [rsi-46]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x80000000002c",
+       "rsp": "0x0"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "rtext": "cmovc.32 edx, [rsi-46]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x80000000002c",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "kraken-refuses",
+    "rattle-pf",
+    "rattle-gp"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovc.32",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "kraken-refuses rattle-pf rattle-gp",
+    "vendor": "amd"
+   },
+   "count": 7,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-pf rattle-ss",
+  "records": 9,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 9
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "480f4455f0",
+   "case": 16,
+   "form": "cmoveq m64,r64",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovz.64 rdx, [rbp-16]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x80000000000e",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401005"
+     }
+    ]
+   },
+   "rtext": "cmovz.64 rdx, [rbp-16]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x80000000000e",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "kraken-refuses",
+    "rattle-pf",
+    "rattle-ss"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovz.64",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "kraken-refuses rattle-pf rattle-ss",
+    "vendor": "amd"
+   },
+   "count": 8,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-ss",
+  "records": 13,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 13
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "480f4455f0",
+   "case": 68,
+   "form": "cmoveq m64,r64",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovz.64 rdx, [rbp-16]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x9e0acf9b0efb294a",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401005"
+     }
+    ]
+   },
+   "rtext": "cmovz.64 rdx, [rbp-16]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x9e0acf9b0efb294a",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "kraken-refuses",
+    "rattle-ss"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovz.64",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "kraken-refuses rattle-ss",
+    "vendor": "amd"
+   },
+   "count": 12,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "kraken-allows-more",
+  "stratum": "unmapped",
+  "reason": "kraken memory; rattle memory+1 end states",
+  "tags": "kraken-refuses rattle-pf",
+  "records": 208,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 208
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "0f4217",
+   "case": 122,
+   "form": "cmovbl m32,r32",
+   "group": "kraken-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": []
+   },
+   "ktext": "cmovc.32 edx, [rdi]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401003"
+     }
+    ]
+   },
+   "rtext": "cmovc.32 edx, [rdi]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "unmapped",
+   "tags": [
+    "kraken-refuses",
+    "rattle-pf"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "kraken-allows-more",
+    "instruction": "cmovc.32",
+    "reason": "kraken memory; rattle memory+1 end states",
+    "stratum": "unmapped",
+    "tags": "kraken-refuses rattle-pf",
+    "vendor": "amd"
+   },
+   "count": 100,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "rattle-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken 1 end states; rattle memory+1 end states",
+  "tags": "rattle-gp",
+  "records": 48,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 48
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "4b0f4418",
+   "case": 120,
+   "form": "cmoveq m64,r64",
+   "group": "rattle-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x7ffffffffffb",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "ktext": "cmovz.64 rbx, [r8]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x7ffffffffffb",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x0"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "rtext": "cmovz.64 rbx, [r8]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [
+     {
+      "base": "0x7ffffffff000",
+      "fill": 0,
+      "over": [],
+      "perm": "rw-"
+     },
+     {
+      "base": "0x800000000000",
+      "fill": 0,
+      "over": [],
+      "perm": "rw-"
+     }
+    ],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x7ffffffffffb",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x0"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "rattle-gp"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "rattle-allows-more",
+    "instruction": "cmovz.64",
+    "reason": "kraken 1 end states; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "rattle-gp",
+    "vendor": "amd"
+   },
+   "count": 14,
+   "run": "sweep"
+  }
+ },
+ {
+  "group": "rattle-allows-more",
+  "stratum": "noncanonical",
+  "reason": "kraken 1 end states; rattle memory+1 end states",
+  "tags": "rattle-ss",
+  "records": 26,
+  "records_by_vendor": {
+   "intel": 0,
+   "amd": 26
+  },
+  "instructions": [
+   "cmovc.32",
+   "cmovz.64"
+  ],
+  "example": {
+   "bytes": "0f422ce4",
+   "case": 71,
+   "form": "cmovbl m32,r32",
+   "group": "rattle-allows-more",
+   "kraken": {
+    "complete": true,
+    "faults": [],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x655f798645142486"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "ktext": "cmovc.32 ebp, [rsp]",
+   "profile": "amd",
+   "rattle": {
+    "complete": true,
+    "faults": [
+     "memory"
+    ],
+    "nexts": [
+     {
+      "changed": [],
+      "df": false,
+      "flagset": "0x1",
+      "frame": true,
+      "regs": {
+       "r10": "0x0",
+       "r11": "0x0",
+       "r12": "0x0",
+       "r13": "0x0",
+       "r14": "0x0",
+       "r15": "0x0",
+       "r8": "0x0",
+       "r9": "0x0",
+       "rax": "0x0",
+       "rbp": "0x0",
+       "rbx": "0x0",
+       "rcx": "0x0",
+       "rdi": "0x0",
+       "rdx": "0x0",
+       "rsi": "0x0",
+       "rsp": "0x655f798645142486"
+      },
+      "rip": "0x401004"
+     }
+    ]
+   },
+   "rtext": "cmovc.32 ebp, [rsp]",
+   "seed": 20261229,
+   "state": {
+    "df": false,
+    "flags": 0,
+    "mem": [
+     {
+      "base": "0x655f798645142000",
+      "fill": 0,
+      "over": [],
+      "perm": "rw-"
+     }
+    ],
+    "regs": {
+     "r10": "0x0",
+     "r11": "0x0",
+     "r12": "0x0",
+     "r13": "0x0",
+     "r14": "0x0",
+     "r15": "0x0",
+     "r8": "0x0",
+     "r9": "0x0",
+     "rax": "0x0",
+     "rbp": "0x0",
+     "rbx": "0x0",
+     "rcx": "0x0",
+     "rdi": "0x0",
+     "rdx": "0x0",
+     "rsi": "0x0",
+     "rsp": "0x655f798645142486"
+    },
+    "rip": "0x401000"
+   },
+   "stratum": "noncanonical",
+   "tags": [
+    "rattle-ss"
+   ],
+   "v": 1,
+   "why": null,
+   "difference": {
+    "group": "rattle-allows-more",
+    "instruction": "cmovc.32",
+    "reason": "kraken 1 end states; rattle memory+1 end states",
+    "stratum": "noncanonical",
+    "tags": "rattle-ss",
+    "vendor": "amd"
+   },
+   "count": 3,
+   "run": "sweep"
+  }
+ }
+]

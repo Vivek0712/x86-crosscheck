@@ -1,0 +1,31 @@
+{
+ "seed": 20261229,
+ "count": 1000,
+ "parts": 4,
+ "system": "Darwin",
+ "machine": "arm64",
+ "sources": {
+  "compare/gen_corners.py": "603fedcd9943a25e1262e48b52033ac8de468883b1f96f39e835aaac19f8338c",
+  "notes/FORMS.tsv": "fa7654f676d878130866ca048f88dd23891873bd6bd02d17bdb9be7ffafbb0ec",
+  "harness/Common.lean": "180983bf8419bb5ed9dfe96298c8dc565ee3efa5511c749d1cdf2a45a3c1b59c",
+  "harness/DoppioDecode.lean": "228bca372bfc3e6ba46b4f99b70c3e2e95e0810e01b47595086b20338ead95f6",
+  "harness/KrakenSide.lean": "992f052e89b89f72a71d295ee4e39f443b29e83bdb4ecae1de0de87247b362e5",
+  "harness/RattleSide.lean": "f287e142d98696f5839c8fb31d20498bb4239f5f2fa7217f8ba733349cb7d4e3",
+  "harness/Run.lean": "ca79896ea9cf6c95661468bd6c1f3a53ad9901f480737564951962d2673c24b0"
+ },
+ "cases": {
+  "0/4": "434e8ac29e3c65c3171834f845eb683d15ca976f42165e3a7dfa013f09380472",
+  "1/4": "0a5196fe958f8747cd78ff4c4e8060390338852a84f09a8a0b61768ac712ae1d",
+  "2/4": "c31022a649c4acec7e8477b47dd35e29b670afb65e1f13717f219106fcc1fab4",
+  "3/4": "2510ad21b0bc0ea6161f37e221b5a673f5fd77278238bc0b29d241ed5675a395"
+ },
+ "raw": {
+  "raw-0.jsonl": "d291dd198808cb6a1014b597730772cc0eb0145340aacb25ebb03da51a51f71c",
+  "raw-1.jsonl": "dc145a30f3cc1fc95743e26b65c5df33753f621307b4d53fe7b3d9a956fac4df",
+  "raw-2.jsonl": "d9383037f819253ef1cb4a1210ee17e552a3f0df5c0671774d2cd84f84eeec47",
+  "raw-3.jsonl": "67bf43c00f03b19eb38172c37b56e32c59a30ba7f5b4ce9787988f2d691056dd"
+ },
+ "different_cases": 119312,
+ "repeated_cases": 0,
+ "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)"
+}

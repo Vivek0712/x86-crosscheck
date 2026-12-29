@@ -1,0 +1,47 @@
+{
+ "name": "sweep",
+ "options": [],
+ "jobs": 4,
+ "seconds_generate": 7.5,
+ "seconds_run": 894.5,
+ "system": "Darwin arm64",
+ "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "sources_sha256": {
+  "harness/Common.lean": "180983bf8419bb5ed9dfe96298c8dc565ee3efa5511c749d1cdf2a45a3c1b59c",
+  "harness/DoppioDecode.lean": "228bca372bfc3e6ba46b4f99b70c3e2e95e0810e01b47595086b20338ead95f6",
+  "harness/KrakenSide.lean": "992f052e89b89f72a71d295ee4e39f443b29e83bdb4ecae1de0de87247b362e5",
+  "harness/RattleSide.lean": "f287e142d98696f5839c8fb31d20498bb4239f5f2fa7217f8ba733349cb7d4e3",
+  "harness/Run.lean": "ca79896ea9cf6c95661468bd6c1f3a53ad9901f480737564951962d2673c24b0",
+  "compare/gen_sweep.py": "04eafd60d652d9081c6d82db7a04370b879a5dbcc6ba2207a939c2100c834d92",
+  "compare/x86enc.py": "07eb91623c3feba0ab9bd7cbd5d523a5c00a234b992cde9b114fd08ec2b2e275",
+  "notes/FORMS.tsv": "fa7654f676d878130866ca048f88dd23891873bd6bd02d17bdb9be7ffafbb0ec"
+ },
+ "parts": [
+  {
+   "cases": 71919,
+   "cases_sha256": "5ac458f3ca5d20aa2676c09f1cbc5a92bef70d82fcfda1d3191a1b7949043c03",
+   "records_sha256": "d7060cb01956c9a21b557d1b314912c830fa8cac15e6c9b0593c338acdeb4bb2",
+   "counts": "same 135172, kraken-allows-more 1054, rattle-allows-more 19, conflict 6080, not-compared 1513, unreadable lines 0"
+  },
+  {
+   "cases": 71919,
+   "cases_sha256": "b92cd4dc5247da8a530e49b1a1f833483b513f21fba033f87b78340ffbceb74a",
+   "records_sha256": "f333c79bbc39a7212929cf2ca33d4a2dcd2995414b33045ca7857be6a13d5df1",
+   "counts": "same 135226, kraken-allows-more 1052, rattle-allows-more 14, conflict 6033, not-compared 1513, unreadable lines 0"
+  },
+  {
+   "cases": 71919,
+   "cases_sha256": "ce5f8c41dd3ffb4cd4f849bc91aadba3ee3a5810bfa9bd0d4cebc32b89587b70",
+   "records_sha256": "8cfed87276aea60ad02221a98961b00152350f339209bb51e1cf40d2531508d2",
+   "counts": "same 135252, kraken-allows-more 1053, rattle-allows-more 23, conflict 5997, not-compared 1513, unreadable lines 0"
+  },
+  {
+   "cases": 71919,
+   "cases_sha256": "f9993fa6ab0dd57d68a7c9c07b994f8bbd99dc27814f71f31151ee48a87809bb",
+   "records_sha256": "b29cd956cf86585591407a110b526bbc765e5e249502fc2ad4e38af4f3a88e25",
+   "counts": "same 135148, kraken-allows-more 1064, rattle-allows-more 18, conflict 6095, not-compared 1513, unreadable lines 0"
+  }
+ ],
+ "read_back_sample": 1912,
+ "read_back_equal": true
+}
