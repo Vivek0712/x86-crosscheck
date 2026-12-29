@@ -1,0 +1,6 @@
+x86-crosscheck
+Copyright 2026 Vivek Raja
+
+harness/DoppioDecode.lean is Doppio/Bytes/Decode.lean from https://github.com/leanprover/doppio at commit 83734e6,
+under the Apache License 2.0. notes/FORMS.tsv is checker/forms/FORMS.tsv from the same commit.
+Neither model is included in this repository. scripts/fetch-models.sh fetches them under their own licences.

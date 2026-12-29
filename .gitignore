@@ -1,0 +1,19 @@
+# model sources are fetched, not copied: scripts/fetch-models.sh
+/src/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
+*.o
+*.c.bc
+harness/*.c
+/build/
+/harness/run
+__pycache__/
+.DS_Store
+# internal working files
+/BRIEF.md
+/cloud/LAUNCH-LOG.txt
+/results/smoke/
+/results/cloud/

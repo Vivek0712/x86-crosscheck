@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="The same instruction and state go into Kraken, Rattle's model and a real processor, and the allowed outcomes are compared">
+<rect width="960" height="330" rx="14" fill="#0d1117"/>
+<g fill="#151b23" stroke="#59636e" stroke-width="1.5">
+<rect x="30" y="112" width="210" height="106" rx="10"/><rect x="345" y="28" width="250" height="76" rx="10"/><rect x="345" y="127" width="250" height="76" rx="10"/><rect x="345" y="226" width="250" height="76" rx="10"/><rect x="700" y="112" width="230" height="106" rx="10"/></g>
+<g fill="none" stroke="#59636e" stroke-width="2"><path d="M240 165H290V66H338M290 165H338M290 165V264H338"/><path d="M595 66H645V165M595 165H693M595 264H645V165"/></g>
+<g fill="#59636e"><path d="M338 61l8 5-8 5zM338 160l8 5-8 5zM338 259l8 5-8 5zM692 160l8 5-8 5z"/></g>
+<rect x="345" y="28" width="6" height="76" fill="#4493f8"/><rect x="345" y="127" width="6" height="76" fill="#ab7df8"/><rect x="345" y="226" width="6" height="76" fill="#3fb950"/>
+<g fill="#f0f6fc" font-size="17" font-weight="600"><text x="50" y="145">One instruction,</text><text x="50" y="167">one starting state</text><text x="368" y="60">Kraken</text><text x="368" y="159">Rattle's x86 model</text><text x="368" y="258">Intel and AMD processors</text><text x="720" y="145">Compare the sets of</text><text x="720" y="167">allowed outcomes</text></g>
+<g fill="#9198a1" font-size="13.5"><text x="50" y="194" font-family="ui-monospace,Menlo,monospace">48 01 d8  add rax, rbx</text><text x="368" y="83">what Doppio's proof assumes</text><text x="368" y="182">written separately, in Lean</text><text x="368" y="281">the referee</text><text x="720" y="194">does Kraken cover Rattle?</text></g>
+</svg>

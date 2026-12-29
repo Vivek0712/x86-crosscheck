@@ -1,0 +1,94 @@
+<h1 align="center">x86-crosscheck</h1>
+
+<p align="center"><b>Do two formal models of x86-64 agree on the instructions a verified program depends on?</b></p>
+
+<p align="center">
+<img alt="status: in progress" src="https://img.shields.io/badge/status-in_progress-bf8700">
+<img alt="Lean 4.37.0" src="https://img.shields.io/badge/Lean-4.37.0-0969da">
+<a href="LICENSE"><img alt="licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache_2.0-59636e"></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/overview-dark.svg">
+  <img alt="The same instruction and state go into Kraken, Rattle's model and a real processor, and the sets of allowed outcomes are compared" src="docs/img/overview-light.svg">
+</picture>
+
+> [!NOTE]
+> **No results yet.** The rules and hypotheses are fixed. The comparison is being built, and this page will not show a number before it has been checked.
+
+## The question
+
+[Doppio](https://leanprover.github.io/doppio/) is a proof checker written in x86-64 assembly and proved correct in Lean. The proof assumes that [Kraken](https://github.com/AeneasVerif/kraken), a formal model of the processor, describes each instruction correctly. If Kraken were wrong about an instruction, the proof would still pass and the program could still misbehave.
+
+[Rattle](https://github.com/anthropics/rattle) comes with a separately written Lean model of the same processors. So we ask, for each instruction form Doppio uses:
+
+> From the same registers, flags and memory, do both models allow the same outcomes?
+
+Doppio's authors posed this question and plan their own check. This is an independent one.
+
+**Direction matters.** If Rattle allows an outcome that Kraken forbids, that is a possible hole in what Doppio's proof assumes. If Kraken allows more, the proof is only more cautious.
+
+## Three kinds of evidence, kept apart
+
+| | Evidence | What it can show | What it cannot |
+|---|---|---|---|
+| **Proof** | Lean theorems over both models | Kraken covers Rattle for *every* input to that form | that either model matches a real chip |
+| **Tests** | recorded, seeded cases run through both models | a difference, with an example | that there are no others |
+| **Referee** | the same cases on Intel and AMD processors | that a model forbids what a chip does | everything a chip might do |
+
+## What would prove us wrong
+
+Each hypothesis has a threshold and a way to refute it, fixed before the main comparison. Full text: [HYPOTHESES.md](HYPOTHESES.md).
+
+| | Hypothesis | Refuted by | Status |
+|---|---|---|---|
+| **H1** | Kraken covers Rattle on every form | one outcome Rattle allows and Kraken forbids | pending |
+| **H2** | Doppio's decoder and Rattle's agree on Doppio's real binary | one instruction read differently | pending |
+| **H3** | The harness catches every planted error | one planted error missed | pending |
+| **H4** | Building Rattle on a newer Lean changed no result | one result that differs | pending |
+| **H5** | The cases reach inputs that Doppio's own processor test leaves out | one listed input class not reached | pending |
+
+## Check it yourself
+
+What works today: fetch both models at the pinned commits.
+
+```sh
+git clone https://github.com/Vivek0712/x86-crosscheck
+cd x86-crosscheck
+scripts/fetch-models.sh
+```
+
+A single command that reruns every case, proof and control comes with the results, together with one that takes any instruction and starting state and shows what each model allows.
+
+**Found a case where we are wrong?** That is the most useful thing you can send. Open a [counterexample](.github/ISSUE_TEMPLATE/counterexample.yml).
+
+## Limits
+
+- One instruction at a time, in 64-bit user code, on one processor core. No memory ordering between cores, paging, interrupts, timing or vector instructions.
+- `syscall` is not compared: Kraken gives it no meaning, and Doppio describes it separately.
+- The models are only partly independent. Both follow Intel's manual, so a shared misreading would look like agreement. Rattle's decoding tables also derive from Intel XED.
+- Nothing here changes Doppio's theorem. It tests one of the theorem's assumptions.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| [RULES.md](RULES.md) | How states, outcomes, faults and undefined flags are compared |
+| [HYPOTHESES.md](HYPOTHESES.md) | Claims, thresholds and what refutes them |
+| [notes/RULE-CHANGES.md](notes/RULE-CHANGES.md) | Every change to the rules, with its time and reason |
+| [notes/PRIOR-ART.md](notes/PRIOR-ART.md) | Earlier work, usable test sets, and how independent the models are |
+| [harness/Common.lean](harness/Common.lean) | The comparison itself, which imports neither model |
+| [proofs/](proofs) | Theorems over both models |
+| [cloud/](cloud) | The scripts that run a job on a fresh machine |
+
+## Pinned versions
+
+| Project | Commit | Licence |
+|---|---|---|
+| [Doppio](https://github.com/leanprover/doppio) | `83734e6` | Apache-2.0 |
+| [Kraken](https://github.com/AeneasVerif/kraken), as bundled with Doppio | `f354d1e3` | MIT |
+| [Rattle](https://github.com/anthropics/rattle) x86 model | `3237c14` | Apache-2.0 |
+
+## Licence and citation
+
+Apache-2.0. See [NOTICE](NOTICE) for the parts that come from other projects and [CITATION.cff](CITATION.cff) to cite this work. This project is not affiliated with the authors of Doppio, Kraken or Rattle.

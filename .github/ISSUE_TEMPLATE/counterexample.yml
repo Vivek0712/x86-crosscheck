@@ -1,0 +1,19 @@
+name: Counterexample
+description: An instruction and state for which a reported result is wrong
+labels: [counterexample]
+body:
+  - type: input
+    id: bytes
+    attributes: { label: Instruction bytes, placeholder: "48 01 d8" }
+    validations: { required: true }
+  - type: textarea
+    id: state
+    attributes: { label: Starting state, description: "Registers, flags and memory that matter. A case line in JSON is ideal." }
+    validations: { required: true }
+  - type: textarea
+    id: outcome
+    attributes: { label: What you see and what we report, description: "Which model or processor, and the outcome." }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Commit and processor }

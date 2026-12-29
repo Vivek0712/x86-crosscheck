@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "x86-crosscheck: comparing two formal models of x86-64"
+type: software
+authors:
+  - family-names: Raja
+    given-names: Vivek
+repository-code: "https://github.com/Vivek0712/x86-crosscheck"
+license: Apache-2.0
