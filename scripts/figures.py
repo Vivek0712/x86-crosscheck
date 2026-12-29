@@ -178,26 +178,50 @@ def poster(w, h, name):
     return draw
 
 
-def portrait(c):
-    """1080 x 1350 (4:5) for LinkedIn and Instagram feeds. Everything sits inside the middle 1000 x 1200."""
-    import numbers_ as N
-    n = N.numbers(); w, h = 1080, 1350
-    sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{y}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
-    b = ['<defs><radialGradient id="g" cx="0.95" cy="0" r="1"><stop offset="0" stop-color="#10406b"/><stop offset="0.6" stop-color="#0a1a2c"/><stop offset="1" stop-color="#060b14"/></radialGradient>'
-         '<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>', f'<rect width="{w}" height="{h}" fill="url(#g)"/>']
-    b += [f'<circle cx="{x}" cy="{y}" r="1.4" fill="#ffffff" opacity=".07"/>' for x in range(20, w, 36) for y in range(18, h, 36)]
-    b += [sp(70, 128, "A CHECK FROM DOPPIO'S NEXT-STEPS LIST", "#ffb648", 25, 700, 1.5),
-          sp(66, 236, "Kraken, AWS Doppio's", "#ffffff", 88, 800, -3), sp(66, 334, "CPU model, checked", "#ffffff", 88, 800, -3),
-          sp(66, 432, "against Anthropic's", "url(#t)", 88, 800, -3), sp(66, 530, "Rattle", "url(#t)", 88, 800, -3)]
-    tiles = [("1 gap", "in bsrl, which does", "not affect Doppio", "#ffb21f", "#e08600", "#241500"), ("100%", "of instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"),
-             ("102", "of 171 instruction", "forms proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"), (n["chip_neither"], "Intel or AMD results", "outside both models", "#17283c", "#101d2d", "#ffffff")]
-    for i, (big, l1, l2, a, z, ink) in enumerate(tiles):
-        x, y = 70 + i % 2 * 480, 600 + i // 2 * 290
-        b += [f'<defs><linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs>',
-              f'<rect x="{x}" y="{y}" width="460" height="270" rx="30" fill="url(#t{i})"' + (' stroke="#3a5674" stroke-width="2"' if i == 3 else "") + "/>",
-              sp(x + 36, y + 122, big, ink, 100, 800, -3), sp(x + 36, y + 184, l1, ink, 35, 600), sp(x + 36, y + 228, l2, ink, 35, 600)]
-    b += [sp(70, 1252, "Vivek Raja", "#ffffff", 34, 700), sp(256, 1252, "AWS AI Hero", "#9fb3c8", 28, 400), sp(1010, 1252, "Independent check", "#a9d7ff", 28, 600, 0, "end")]
-    return svg(w, h, "Kraken, AWS Doppio's CPU model, checked against Anthropic's Rattle: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
+def flat(w, h):
+    """Picture for social posts: the finding itself, drawn as the 64-bit register that bsrl writes."""
+    tall = h > w
+    def draw(c):
+        ink, paper, bg = "#111111", "#ffffff", "#ff9900"
+        face = "'Avenir Next Condensed','Helvetica Neue',Arial,sans-serif"
+        t = lambda x, y, s, size, weight=600, col=ink, anchor="start", font=face: f'<text x="{x}" y="{y}" fill="{col}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" font-family="{font}">{esc(s)}</text>'
+        def register(x, y, cell, high, low, size):
+            """Two halves of the register; a half that differs is black."""
+            half, tallc = cell * 8, cell * 1.3; out = []
+            for k, (digits, odd) in enumerate(((high, high != "FFFFFFFF"), (low, False))):
+                x0 = x + k * (half + 8)
+                out.append(f'<rect x="{x0}" y="{y}" width="{half}" height="{tallc}" fill="{ink if odd else paper}"/>')
+                out += [t(x0 + cell * (q + .5), y + tallc * .69, d, size, 700, paper if odd else ink, "middle", "Menlo,Consolas,monospace") for q, d in enumerate(digits)]
+            return out
+        b = [f'<rect width="{w}" height="{h}" fill="{bg}"/>']
+        same, cleared = ("FFFFFFFF", "FFFFFFFF"), ("00000000", "FFFFFFFF")
+        if tall:
+            m, cell = 64, 59
+            b += [t(m, 142, "Kraken, the CPU model in AWS's", 74, 700), t(m, 222, "Doppio, checked against", 74, 700), t(m, 302, "Anthropic's Rattle", 74, 700),
+                  f'<rect x="{m}" y="344" width="{w - 2 * m}" height="4" fill="{ink}"/>',
+                  t(m, 410, "A register holds all Fs. What may bsrl of 0 leave in it?", 40, 600)]
+            b += [t(m, 496, "Kraken allows", 40, 700)] + register(m, 516, cell, *same, 44)
+            b += [t(m, 668, "Rattle allows the same, or", 40, 700)] + register(m, 688, cell, *cleared, 44)
+            b += [t(m, 818, "Intel's manual documents this for some older processors.", 36, 500),
+                  t(m, 938, "This is the one gap I found.", 62, 700), t(m, 1008, "Doppio never runs bsrl on 0.", 62, 700),
+                  f'<rect x="{m}" y="1052" width="{w - 2 * m}" height="4" fill="{ink}"/>',
+                  t(m, 1112, "62,626 of 62,626 instructions read the same by both", 36, 500), t(m, 1160, "102 of 171 instruction forms proved in Lean", 36, 500),
+                  t(m, 1208, "0 Intel or AMD chip results outside both models", 36, 500),
+                  t(m, 1290, "Vivek Raja, AWS AI Hero", 34, 700), t(w - m, 1290, "Independent check", 34, 500, ink, "end")]
+        else:
+            m, r, cell = 80, 830, 42
+            b += [t(m, 144, "Kraken, the CPU model", 70, 700), t(m, 222, "in AWS's Doppio,", 70, 700), t(m, 300, "checked against", 70, 700), t(m, 378, "Anthropic's Rattle", 70, 700),
+                  t(m, 660, "This is the one gap I found.", 46, 700), t(m, 716, "Doppio never runs bsrl on 0.", 46, 700),
+                  f'<rect x="{r - 45}" y="90" width="4" height="640" fill="{ink}"/>',
+                  t(r, 128, "A register holds all Fs.", 42, 600), t(r, 178, "What may bsrl of 0 leave in it?", 42, 600),
+                  t(r, 276, "Kraken allows", 38, 700), *register(r, 296, cell, *same, 32),
+                  t(r, 432, "Rattle allows the same, or", 38, 700), *register(r, 452, cell, *cleared, 32),
+                  t(r, 558, "Intel's manual documents this for some older processors.", 32, 500),
+                  t(r, 640, "62,626 of 62,626 instructions read the same by both", 32, 500), t(r, 682, "102 of 171 instruction forms proved in Lean", 32, 500),
+                  t(r, 724, "0 Intel or AMD chip results outside both models", 32, 500),
+                  t(m, 822, "Vivek Raja, AWS AI Hero", 34, 700), t(w - m, 822, "Independent check", 34, 500, ink, "end")]
+        return svg(w, h, "Kraken, the CPU model in AWS's Doppio, checked against Anthropic's Rattle. For bsrl with input 0 Kraken allows an unchanged register; Rattle also allows a cleared upper half. Doppio never runs bsrl on 0.", b, bg)
+    return draw
 
 
 def chrome():
@@ -211,19 +235,19 @@ def png(src, dst, scale=None):
     with tempfile.TemporaryDirectory() as t:
         page = pathlib.Path(t) / "p.html"; page.write_text(f'<body style="margin:0">{s}</body>')
         subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={t}/c", f"--screenshot={dst}",
-                        f"--window-size={w},{h}", f"--force-device-scale-factor={scale or (1 if 'cover' in src.name or 'portrait' in src.name else 2)}", page.as_uri()], check=True, capture_output=True, timeout=90)
+                        f"--window-size={w},{h}", f"--force-device-scale-factor={scale or (1 if 'cover' in src.name or 'portrait' in src.name or src.name.startswith('x-') else 2)}", page.as_uri()], check=True, capture_output=True, timeout=90)
 
 
 if __name__ == "__main__":
     out = W / "docs/terminal-bsrl.txt"
     cmd, body = out.read_text().split("\n", 1)
-    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": poster(1200, 675, "cover"), "portrait": portrait}
+    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": poster(1200, 675, "cover"), "portrait": flat(1080, 1350), "x": flat(1600, 900)}
     for name, f in figs.items():
         for m, c in MODES.items():
-            if name in ("cover", "portrait", "terminal-bsrl") and m == "dark": continue
+            if name in ("cover", "portrait", "x", "terminal-bsrl") and m == "dark": continue
             (IMG / f"{name}-{m}.svg").write_text(f(c))
     print(len(figs), "figures;", {s: list(pairs().values()).count(s) for s in ("proved", "tested", "undecided", "hole")})
     if "--png" in sys.argv:
         (W / "docs/article/img").mkdir(parents=True, exist_ok=True)
         for name in [*figs, "overview"]: png(IMG / f"{name}-light.svg", W / f"docs/article/img/{name}.png")
-        png(IMG / "cover-light.svg", W / "docs/article/img/x.png", 4 / 3)
+        png(IMG / "x-light.svg", W / "docs/article/img/cover-flat.png", .75)
