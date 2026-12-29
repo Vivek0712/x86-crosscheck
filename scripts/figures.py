@@ -178,29 +178,52 @@ def poster(w, h, name):
     return draw
 
 
+def portrait(c):
+    """1080 x 1350 (4:5) for LinkedIn and Instagram feeds. Everything sits inside the middle 1000 x 1200."""
+    import numbers_ as N
+    n = N.numbers(); w, h = 1080, 1350
+    sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{y}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
+    b = ['<defs><radialGradient id="g" cx="0.95" cy="0" r="1"><stop offset="0" stop-color="#10406b"/><stop offset="0.6" stop-color="#0a1a2c"/><stop offset="1" stop-color="#060b14"/></radialGradient>'
+         '<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>', f'<rect width="{w}" height="{h}" fill="url(#g)"/>']
+    b += [f'<circle cx="{x}" cy="{y}" r="1.4" fill="#ffffff" opacity=".07"/>' for x in range(20, w, 36) for y in range(18, h, 36)]
+    b += [sp(70, 128, "A CHECK FROM DOPPIO'S NEXT-STEPS LIST", "#ffb648", 25, 700, 1.5),
+          sp(66, 236, "Kraken, AWS Doppio's", "#ffffff", 88, 800, -3), sp(66, 334, "CPU model, checked", "#ffffff", 88, 800, -3),
+          sp(66, 432, "against Anthropic's", "url(#t)", 88, 800, -3), sp(66, 530, "Rattle", "url(#t)", 88, 800, -3)]
+    tiles = [("1 gap", "in bsrl, which does", "not affect Doppio", "#ffb21f", "#e08600", "#241500"), ("100%", "of instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"),
+             ("102", "of 171 instruction", "forms proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"), (n["chip_neither"], "Intel or AMD results", "outside both models", "#17283c", "#101d2d", "#ffffff")]
+    for i, (big, l1, l2, a, z, ink) in enumerate(tiles):
+        x, y = 70 + i % 2 * 480, 600 + i // 2 * 290
+        b += [f'<defs><linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs>',
+              f'<rect x="{x}" y="{y}" width="460" height="270" rx="30" fill="url(#t{i})"' + (' stroke="#3a5674" stroke-width="2"' if i == 3 else "") + "/>",
+              sp(x + 36, y + 122, big, ink, 100, 800, -3), sp(x + 36, y + 184, l1, ink, 35, 600), sp(x + 36, y + 228, l2, ink, 35, 600)]
+    b += [sp(70, 1252, "Vivek Raja", "#ffffff", 34, 700), sp(256, 1252, "AWS AI Hero", "#9fb3c8", 28, 400), sp(1010, 1252, "Independent check", "#a9d7ff", 28, 600, 0, "end")]
+    return svg(w, h, "Kraken, AWS Doppio's CPU model, checked against Anthropic's Rattle: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
+
+
 def chrome():
     for p in (os.environ.get("CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome"), shutil.which("chromium")):
         if p and pathlib.Path(p).exists(): return p
     sys.exit("PNG needs Chrome or Chromium; set CHROME")
 
 
-def png(src, dst):
+def png(src, dst, scale=None):
     s = src.read_text(); w, h = (int(float(s.split(k + '="')[1].split('"')[0])) for k in (" width", " height"))
     with tempfile.TemporaryDirectory() as t:
         page = pathlib.Path(t) / "p.html"; page.write_text(f'<body style="margin:0">{s}</body>')
         subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={t}/c", f"--screenshot={dst}",
-                        f"--window-size={w},{h}", f"--force-device-scale-factor={1 if 'cover' in src.name or 'social' in src.name else 2}", page.as_uri()], check=True, capture_output=True, timeout=90)
+                        f"--window-size={w},{h}", f"--force-device-scale-factor={scale or (1 if 'cover' in src.name or 'portrait' in src.name else 2)}", page.as_uri()], check=True, capture_output=True, timeout=90)
 
 
 if __name__ == "__main__":
     out = W / "docs/terminal-bsrl.txt"
     cmd, body = out.read_text().split("\n", 1)
-    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": poster(1200, 675, "cover"), "social": poster(1200, 627, "social")}
+    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": poster(1200, 675, "cover"), "portrait": portrait}
     for name, f in figs.items():
         for m, c in MODES.items():
-            if name in ("cover", "social", "terminal-bsrl") and m == "dark": continue
+            if name in ("cover", "portrait", "terminal-bsrl") and m == "dark": continue
             (IMG / f"{name}-{m}.svg").write_text(f(c))
     print(len(figs), "figures;", {s: list(pairs().values()).count(s) for s in ("proved", "tested", "undecided", "hole")})
     if "--png" in sys.argv:
         (W / "docs/article/img").mkdir(parents=True, exist_ok=True)
         for name in [*figs, "overview"]: png(IMG / f"{name}-light.svg", W / f"docs/article/img/{name}.png")
+        png(IMG / "cover-light.svg", W / "docs/article/img/x.png", 4 / 3)
