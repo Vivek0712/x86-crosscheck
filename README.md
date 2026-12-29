@@ -40,9 +40,9 @@ The one possible hole, in one command:
 
 ## The question
 
-[Doppio](https://leanprover.github.io/doppio/) is a proof checker written in x86-64 assembly and proved correct in Lean. The proof assumes that [Kraken](https://github.com/AeneasVerif/kraken), a formal model of the processor, describes each instruction correctly. If Kraken were wrong about an instruction, the proof would still pass and the program could still misbehave.
+[Doppio](https://leanprover.github.io/doppio/), by three authors at AWS, is a proof checker written in x86-64 assembly and proved correct in Lean. The proof assumes that [Kraken](https://github.com/AeneasVerif/kraken), a formal model of the processor, describes each instruction correctly. If Kraken were wrong about an instruction, the proof would still pass and the program could still misbehave.
 
-[Rattle](https://github.com/anthropics/rattle) comes with a separately written Lean model of the same processors. So we ask, for each instruction form Doppio uses:
+[Rattle](https://github.com/anthropics/rattle), from Anthropic, comes with a separately written Lean model of the same processors. So we ask, for each instruction form Doppio uses:
 
 > From the same registers, flags and memory, do both models allow the same outcomes?
 
@@ -137,4 +137,4 @@ scripts/build.sh                                      # builds both models and t
 
 Built with Claude, an AI model from Anthropic, which also publishes Rattle. The proofs are checked by Lean and everything else can be rerun.
 
-Apache-2.0. See [NOTICE](NOTICE) for the parts that come from other projects and [CITATION.cff](CITATION.cff) to cite this work. This project is not affiliated with the authors of Doppio, Kraken or Rattle.
+Apache-2.0. See [NOTICE](NOTICE) for the parts that come from other projects and [CITATION.cff](CITATION.cff) to cite this work. This project is not affiliated with the authors of Doppio, Kraken or Rattle, and neither AWS nor Anthropic has reviewed or endorsed it.
