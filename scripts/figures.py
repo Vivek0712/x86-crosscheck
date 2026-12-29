@@ -166,7 +166,7 @@ def poster(w, h, name):
         sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{Y(y)}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
         b += [sp(64, 82, "DOPPIO  /  AUTOMATED REASONING ON AWS", "#ffb648", 18, 700, 2),
               f'<rect x="892" y="{Y(54)}" width="244" height="38" rx="19" fill="none" stroke="#7fc4ff" stroke-width="2"/>', sp(1014, 54 + 24.5 / k, "INDEPENDENT CHECK", "#a9d7ff", 15, 700, 1.5, "middle"),
-              sp(61, 176, "I stress-tested the CPU model", "#ffffff", 62, 800, -2), sp(61, 254, "behind Doppio's proof", "url(#t)", 74, 800, -2)]
+              sp(61, 176, "Doppio trusts Kraken.", "#ffffff", 74, 800, -2), sp(61, 254, "I sent Rattle to check.", "url(#t)", 74, 800, -2)]
         tiles = [("62,626", "instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"), (str(102), "instruction forms", "proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"),
                  (n["chip_total"], "runs on real Intel", "and AMD chips", "#ffb21f", "#e08600", "#241500"), ("1", "gap between models,", "never hit by Doppio", "#17283c", "#101d2d", "#ffffff")]
         for i, (big, l1, l2, a, z, ink) in enumerate(tiles):
@@ -174,8 +174,8 @@ def poster(w, h, name):
             b += [f'<defs><linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs>',
                   f'<rect x="{x}" y="{Y(310)}" width="256" height="{Y(200)}" rx="22" fill="url(#t{i})"' + (' stroke="#3a5674" stroke-width="1.5"' if i == 3 else "") + "/>",
                   sp(x + 24, 398, big, ink, 58, 800, -1.5), sp(x + 24, 446, l1, ink, 20, 600), sp(x + 24, 474, l2, ink, 20, 600)]
-        b += [sp(64, 612, "Vivek Raja", "#ffffff", 22, 700), sp(182, 612, "AWS AI Hero", "#9fb3c8", 18, 400), sp(1136, 612, "Kraken vs Rattle, x86-64, on Amazon EC2", "#9fb3c8", 17, 400, 0, "end")]
-        return svg(w, h, "I stress-tested the CPU model behind Doppio's proof: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
+        b += [sp(64, 612, "Vivek Raja", "#ffffff", 22, 700), sp(182, 612, "AWS AI Hero", "#9fb3c8", 18, 400), sp(1136, 612, "Two formal models of x86-64, tested on Amazon EC2", "#9fb3c8", 17, 400, 0, "end")]
+        return svg(w, h, "Doppio trusts Kraken. I sent Rattle to check. " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
     return draw
 
 
