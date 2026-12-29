@@ -164,7 +164,7 @@ def poster(w, h, name):
              f'<rect width="{w}" height="{h}" fill="url(#g)"/>']
         b += [f'<circle cx="{x}" cy="{y}" r="1.3" fill="#ffffff" opacity=".07"/>' for x in range(20, w, 34) for y in range(16, h, 34)]
         sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{Y(y)}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
-        b += [sp(64, 82, "DOPPIO  /  AUTOMATED REASONING ON AWS", "#ffb648", 18, 700, 2),
+        b += [sp(64, 82, "A CHECK FROM DOPPIO'S NEXT-STEPS LIST", "#ffb648", 18, 700, 2),
               f'<rect x="892" y="{Y(54)}" width="244" height="38" rx="19" fill="none" stroke="#7fc4ff" stroke-width="2"/>', sp(1014, 54 + 24.5 / k, "INDEPENDENT CHECK", "#a9d7ff", 15, 700, 1.5, "middle"),
               sp(61, 176, "How I tested Kraken,", "#ffffff", 74, 800, -2), sp(61, 254, "the CPU model behind Doppio", "url(#t)", 70, 800, -2)]
         tiles = [("62,626", "instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"), (str(102), "instruction forms", "proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"),

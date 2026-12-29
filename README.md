@@ -46,7 +46,7 @@ The one possible hole, in one command:
 
 > From the same registers, flags and memory, do both models allow the same outcomes?
 
-Doppio's authors posed this question and plan their own check. This check is not connected to theirs.
+Doppio's authors [list this check as a next step](https://leanprover.github.io/doppio/): "do both models allow the same outcomes for each instruction Doppio uses?" They plan to run their own. This one is independent and not connected to theirs.
 
 **Direction matters.** If Rattle allows an outcome that Kraken forbids, that is a possible hole in what Doppio's proof assumes. If Kraken allows more, the proof is only more cautious.
 
