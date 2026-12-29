@@ -126,13 +126,13 @@ def answers(c):
     import numbers_ as N
     n = N.numbers()
     rows = [("62,626", "instructions of Doppio's program, read the same way by both decoders", "every instruction in the file; 200 of 200 planted misreadings were reported", "s1"),
-            ("102", "of 171 instruction forms proved in Lean: Kraken allows whatever Rattle allows", "all register values and flags, one direction; two known kinds of state left out", "s1")]
+            ("102", "of 171 forms (all without memory operands) proved in Lean: Kraken covers Rattle", "all register values and flags, one direction; two known kinds of state left out", "s1")]
     if "chip_total" in n:
         chips = [v for v in ("intel", "amd") if f"{v}_ran" in n]
         rows.append((n["chip_total"], "cases run on " + " and ".join({"intel": "Intel", "amd": "AMD"}[v] for v in chips) + " chips: every result allowed by a model",
                      f"{n['chip_outside']} fit Rattle only, all writes to read-only memory", "s3"))
-    rows += [(n["h1_answers"], f"comparisons of the two models, {n['h1_same_pct']}% identical", f"in {n['h1_more']} Kraken allows more, which is harmless; {n['h1_open']} did not finish; {n['holes']} are the bsrl case below", "s1"),
-             (str(n["hole_pairs"]), "form where Kraken forbids a result that Rattle allows: bsrl of zero, Intel rules", "Doppio's notes say its program never runs it with zero", "bad"),
+    rows += [(n["h1_answers"], f"comparisons of the two models, {n['h1_same_pct']}% with the same answer", f"in {n['h1_more']} Kraken allows more, which is harmless; {n['h1_open']} did not finish; {n['holes']} are the bsrl case below", "s1"),
+             (str(n["hole_pairs"]), "form where Kraken forbids a result that Rattle allows: bsrl of zero, Intel rules", "documented by Intel for some older chips; Doppio's program never runs it with zero", "bad"),
              (str(n["undecided"]), "of 340 form and vendor pairs still undecided", "1% or more of their cases were too large to finish", "none")]
     b = [text(40, 50, "Doppio's processor model against a second one: the answers", c["ink"], 23, 600)]
     for i, (big, what, limit, col) in enumerate(rows):
@@ -154,16 +154,29 @@ def terminal(cmd, out):
     return draw
 
 
-def cover(c):
-    """1200 x 675, no text: two grids of outcomes laid over each other, with one square that differs."""
-    b = [f'<rect width="1200" height="675" fill="#101623"/>']
-    for k, (x0, col) in enumerate(((150, "#338ced"), (680, "#00a888"))):
-        for i in range(81):
-            r, q = divmod(i, 9); odd = (r, q) == (3, 5)
-            fill = "#ff6b6b" if odd and k else col
-            b.append(f'<rect x="{x0 + q * 42}" y="{150 + r * 42}" width="34" height="34" rx="7" fill="{fill}" opacity="{1 if odd else .35 + ((i * 37) % 50) / 100:.2f}"/>')
-    b.append('<path d="M394 293H890" stroke="#ffffff" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".85"/>')
-    return svg(1200, 675, "Two grids of squares side by side; one square differs", b, "#101623")
+def poster(w, h, name):
+    """The cover of the article and the picture for social posts."""
+    def draw(c):
+        import numbers_ as N
+        n = N.numbers(); k = h / 675; Y = lambda y: round(y * k, 1)
+        b = ['<defs><radialGradient id="g" cx="0.92" cy="0" r="0.95"><stop offset="0" stop-color="#10406b"/><stop offset="0.55" stop-color="#0a1a2c"/><stop offset="1" stop-color="#060b14"/></radialGradient>'
+             '<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>',
+             f'<rect width="{w}" height="{h}" fill="url(#g)"/>']
+        b += [f'<circle cx="{x}" cy="{y}" r="1.3" fill="#ffffff" opacity=".07"/>' for x in range(20, w, 34) for y in range(16, h, 34)]
+        sp = lambda x, y, t, col, size, weight=600, gap=0, anchor="start": f'<text x="{x}" y="{Y(y)}" fill="{col}" font-size="{size}" font-weight="{weight}" letter-spacing="{gap}" text-anchor="{anchor}">{esc(t)}</text>'
+        b += [sp(64, 82, "DOPPIO  /  AUTOMATED REASONING ON AWS", "#ffb648", 18, 700, 2),
+              f'<rect x="892" y="{Y(54)}" width="244" height="38" rx="19" fill="none" stroke="#7fc4ff" stroke-width="2"/>', sp(1014, 54 + 24.5 / k, "INDEPENDENT CHECK", "#a9d7ff", 15, 700, 1.5, "middle"),
+              sp(61, 176, "I stress-tested the CPU model", "#ffffff", 62, 800, -2), sp(61, 254, "behind Doppio's proof", "url(#t)", 74, 800, -2)]
+        tiles = [("62,626", "instructions read", "the same by both", "#2f8cf0", "#1c5fb5", "#ffffff"), (str(102), "instruction forms", "proved in Lean", "#7a5cf0", "#5236c2", "#ffffff"),
+                 (n["chip_total"], "runs on real Intel", "and AMD chips", "#ffb21f", "#e08600", "#241500"), ("1", "gap between models,", "never hit by Doppio", "#17283c", "#101d2d", "#ffffff")]
+        for i, (big, l1, l2, a, z, ink) in enumerate(tiles):
+            x = 64 + i * 270
+            b += [f'<defs><linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs>',
+                  f'<rect x="{x}" y="{Y(310)}" width="256" height="{Y(200)}" rx="22" fill="url(#t{i})"' + (' stroke="#3a5674" stroke-width="1.5"' if i == 3 else "") + "/>",
+                  sp(x + 24, 398, big, ink, 58, 800, -1.5), sp(x + 24, 446, l1, ink, 20, 600), sp(x + 24, 474, l2, ink, 20, 600)]
+        b += [sp(64, 612, "Vivek Raja", "#ffffff", 22, 700), sp(182, 612, "AWS AI Hero", "#9fb3c8", 18, 400), sp(1136, 612, "Kraken vs Rattle, x86-64, on Amazon EC2", "#9fb3c8", 17, 400, 0, "end")]
+        return svg(w, h, "I stress-tested the CPU model behind Doppio's proof: " + "; ".join(" ".join(t[:3]) for t in tiles), b, "#060b14")
+    return draw
 
 
 def chrome():
@@ -177,16 +190,16 @@ def png(src, dst):
     with tempfile.TemporaryDirectory() as t:
         page = pathlib.Path(t) / "p.html"; page.write_text(f'<body style="margin:0">{s}</body>')
         subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={t}/c", f"--screenshot={dst}",
-                        f"--window-size={w},{h}", f"--force-device-scale-factor={1 if 'cover' in src.name else 2}", page.as_uri()], check=True, capture_output=True, timeout=90)
+                        f"--window-size={w},{h}", f"--force-device-scale-factor={1 if 'cover' in src.name or 'social' in src.name else 2}", page.as_uri()], check=True, capture_output=True, timeout=90)
 
 
 if __name__ == "__main__":
     out = W / "docs/terminal-bsrl.txt"
     cmd, body = out.read_text().split("\n", 1)
-    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": cover}
+    figs = {"answers": answers, "agreement": agreement, "detection": detection, "cloud": cloud, "terminal-bsrl": terminal(cmd[2:], body), "cover": poster(1200, 675, "cover"), "social": poster(1200, 627, "social")}
     for name, f in figs.items():
         for m, c in MODES.items():
-            if name in ("cover", "terminal-bsrl") and m == "dark": continue
+            if name in ("cover", "social", "terminal-bsrl") and m == "dark": continue
             (IMG / f"{name}-{m}.svg").write_text(f(c))
     print(len(figs), "figures;", {s: list(pairs().values()).count(s) for s in ("proved", "tested", "undecided", "hole")})
     if "--png" in sys.argv:

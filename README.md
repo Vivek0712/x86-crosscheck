@@ -24,9 +24,9 @@
 </picture>
 
 - **The decoders agree** on all 62,626 instructions of Doppio's program.
-- **102 of 171 forms are proved:** for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
+- **102 of 171 forms are proved,** those without a memory operand: for every register value and flag, Kraken allows whatever Rattle allows. [Two kinds of state are left out](proofs/forms/README.md#what-is-assumed).
 - **On real chips, no result fell outside both models:** the same 168,320 cases ran on an Intel Xeon Platinum 8488C and an AMD EPYC 9R14. 5,200 results on each fit Rattle only. All are writes to read-only memory, which [Doppio's README](https://github.com/leanprover/doppio#what-you-trust) leaves out of its description on purpose, because such a write ends the process.
-- **One form has a possible hole:** `bsrl` with a zero input, under Intel's rules. Doppio's notes say its program never does this, and Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
+- **One form has a possible hole:** `bsrl` with a zero input, under Intel's rules. [Intel's manual](https://cdrdv2.intel.com/v1/dl/getContent/671199) (volume 2A, page 3-109, note 1) says some older processors behave as Rattle allows. Doppio is not affected: its program has four `bsrl`, and [at each the input is never zero](notes/REVIEW.md#claim-3-bsrl-of-zero-in-doppio). Kraken's [issue 375](https://github.com/AeneasVerif/kraken/issues/375) already lists a closely related item.
 - **69 of 340 form and vendor pairs are undecided.** Too many of their unaligned memory cases were too large to finish.
 
 <picture>
@@ -46,7 +46,7 @@ The one possible hole, in one command:
 
 > From the same registers, flags and memory, do both models allow the same outcomes?
 
-Doppio's authors posed this question and plan their own check. This is an independent one.
+Doppio's authors posed this question and plan their own check. This check is not connected to theirs.
 
 **Direction matters.** If Rattle allows an outcome that Kraken forbids, that is a possible hole in what Doppio's proof assumes. If Kraken allows more, the proof is only more cautious.
 
@@ -54,13 +54,13 @@ Doppio's authors posed this question and plan their own check. This is an indepe
 
 | | Evidence | What it can show | What it cannot |
 |---|---|---|---|
-| **Proof** | Lean theorems over both models | Kraken covers Rattle for *every* input to that form | that either model matches a real chip |
+| **Proof** | Lean theorems over both models | Kraken covers Rattle for every input to that form, apart from the listed exceptions | that either model matches a real chip |
 | **Tests** | recorded, seeded cases run through both models | a difference, with an example | that there are no others |
-| **Referee** | the same cases on Intel and AMD processors | that a model forbids what a chip does | everything a chip might do |
+| **Referee** | 168,320 of the seeded cases on one Intel and one AMD processor, without invalid addresses and without the `shape` cases that leave 69 pairs undecided | that a model forbids what a chip does | everything a chip might do |
 
 ## What would prove us wrong
 
-Each hypothesis has a threshold and a way to refute it, fixed before the main comparison. Full text: [HYPOTHESES.md](HYPOTHESES.md).
+Each hypothesis has a threshold and a way to refute it, fixed before the main comparison (by a commit in this repository, with no outside timestamp). Full text: [HYPOTHESES.md](HYPOTHESES.md).
 
 | | Hypothesis | Refuted by | Status |
 |---|---|---|---|
@@ -104,7 +104,7 @@ scripts/build.sh                                      # builds both models and t
 
 - One instruction at a time, in 64-bit user code, on one processor core. No memory ordering between cores, paging, interrupts, timing or vector instructions.
 - `syscall` is not compared: Kraken gives it no meaning, and Doppio describes it separately.
-- The models are only partly independent. Both follow Intel's manual, so a shared misreading would look like agreement. Rattle's decoding tables also derive from Intel XED.
+- The models are only partly independent. Both follow Intel's manual, so a shared misreading would look like agreement. An example of a shared choice: for `bsrq` of zero both keep the destination, as Intel's current manual says, while its older text left the result undefined. Our comparison cannot see that. Rattle's decoding tables also derive from Intel XED.
 - Nothing here changes Doppio's theorem. It tests one of the theorem's assumptions.
 
 ## Where things are
@@ -120,7 +120,8 @@ scripts/build.sh                                      # builds both models and t
 | [planted/](planted) | The errors planted to test the tests |
 | [cpu/](cpu) | Runs the same cases on a real processor |
 | [proofs/](proofs) | Theorems over both models |
-| [results/](results) | Tables and raw records |
+| [results/](results) | Tables. The raw records of the sweep are too large to ship; the seed and hashes to make them again are here |
+| [notes/REVIEW.md](notes/REVIEW.md) | An adversarial review of every claim, by a separate AI agent that wrote none of this work |
 | [cloud/](cloud) | The scripts that run a job on a fresh machine |
 | [scripts/figures.py](scripts/figures.py) | Draws every figure from `results/` |
 
