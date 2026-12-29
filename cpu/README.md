@@ -91,11 +91,13 @@ Flags that a model leaves undefined may have any value, because membership is te
 
 ## Tested so far
 
-There was no x86-64 processor where this was written. Everything below is OBSERVED on an ARM Mac, in emulators.
+**On real processors (OBSERVED, 29 December 2026).** One Intel Xeon Platinum 8488C and one AMD EPYC 9R14, both on Amazon EC2 with Ubuntu 24.04 and its gcc, running `job-cpu.sh`. 133 hand-written cases, 129 of them different, over 91 forms.
 
-- `runner.c` compiles without warnings with clang for x86-64 Linux. **Not tried: gcc on Ubuntu.**
-- The ptrace part (setting up the child, stepping, reading back) **has never run on x86-64**. The emulators at hand do not support it. Its sequence of steps ran as an ARM copy, `smoke/proto_arm64.c`, on a real Linux 6.10 kernel: the child ends up with exactly the wanted pages, a page without rights can be written and read back by the parent, and a normal step and a fault are told apart.
-- The rest of the runner ran with the engine in `smoke/` under QEMU's user mode: all 111 checks pass (`smoke/results/`). `job-cpu.sh` ran that way with stand-ins for gcc and apt, up to the judge, which refused the emulator as it should; it also stopped when a control was made to fail.
-- Under Rosetta the same controls report failures, all of them wrong AF or PF flags or a missing fault for a non-canonical address. That is a fault of the emulator that the controls caught, and the reason why no emulator can be the referee. `judge.py` refuses emulators unless `--smoke` is given.
-- The runner's decoder walked the whole Doppio binary: 62,626 instructions, and the count of each of the 171 forms equals `notes/FORMS.tsv` (`smoke/walk_binary.py`).
-- Speed on a real processor is unknown. The ARM copy did about 400 cases a second on one core of a busy machine; at that rate 100,000 cases, twice each, take about two minutes on four cores. The job measures its own speed first.
+| | Intel | AMD |
+|---|---|---|
+| Controls passed | 111 of 111 | 111 of 111 |
+| Result allowed by both models | 132 | 132 |
+| Allowed by Rattle only (write to a read-only page) | 1 | 1 |
+| Planted wrong answers missed by the judge | 0 | 0 |
+
+**Before that, on an ARM Mac:** under QEMU's user mode all 111 checks pass, and the judge refuses the emulator as it should. Under Rosetta the same controls report wrong AF or PF flags and a missing fault for a non-canonical address. That is a fault of the emulator, and the reason why no emulator can be the referee. The runner's decoder also walked Doppio's whole binary: 62,626 instructions, with the same count for each form as `notes/FORMS.tsv`.
